@@ -92,7 +92,7 @@ document.addEventListener('DOMContentLoaded', () => {
 // --- Tarifas por Categoría (USD por Kilo) ---
 const CATEGORY_RATES = {
     platos: 16.50,
-    fuentes: 16.50,
+    fuentes: 29.50,
     vasos: 29.50,
     tazas: 29.50,
     bowls: 29.50,
@@ -138,6 +138,69 @@ const CATALOG_ITEMS = [
         story: 'Plato playo de inspiración mediterránea con corona floral pincelada a mano en tonos coral y terracota.'
     },
     {
+        id: 'taza-tiramisu',
+        name: 'Taza Tiramisú',
+        shortName: 'Taza Tiramisú',
+        category: 'tazas',
+        weight: 0.285,
+        img: 'images/cutouts/taza-tiramisu.webp?v=20261127',
+        images: ['images/cutouts/taza-tiramisu.webp?v=20261127']
+    },
+    {
+        id: 'bowl-oliva-perlado',
+        name: 'Bowl Oliva Perlado',
+        shortName: 'Bowl Oliva Perlado',
+        category: 'bowls',
+        weight: 1.410,
+        img: 'images/cutouts/bowl-oliva-perlado.webp?v=20261127',
+        images: ['images/cutouts/bowl-oliva-perlado.webp?v=20261127']
+    },
+    {
+        id: 'plato-hondo-ave-vintage',
+        name: 'Plato Hondo Ave Vintage',
+        shortName: 'Plato Hondo Ave',
+        category: 'platos',
+        weight: 0.585,
+        img: 'images/cutouts/plato-hondo-ave-vintage.webp?v=20261127',
+        images: ['images/cutouts/plato-hondo-ave-vintage.webp?v=20261127']
+    },
+    {
+        id: 'vaso-galleta',
+        name: 'Vaso Galleta Rayas',
+        shortName: 'Vaso Galleta',
+        category: 'vasos',
+        weight: 0.385,
+        img: 'images/cutouts/vaso-galleta.webp?v=20261127',
+        images: ['images/cutouts/vaso-galleta.webp?v=20261127']
+    },
+    {
+        id: 'bowl-mini-lk-lutus-rojo',
+        name: 'Bowl Mini LK Lutus Rojo',
+        shortName: 'Bowl Mini LK Rojo',
+        category: 'bowls',
+        weight: 0.265,
+        img: 'images/cutouts/bowl-mini-lk-lutus-rojo.webp?v=20261127',
+        images: ['images/cutouts/bowl-mini-lk-lutus-rojo.webp?v=20261127']
+    },
+    {
+        id: 'plato-postre-egipto',
+        name: 'Plato Postre Egipto',
+        shortName: 'Plato Postre Egipto',
+        category: 'platos',
+        weight: 0.510,
+        img: 'images/cutouts/plato-postre-egipto.webp?v=20261127',
+        images: ['images/cutouts/plato-postre-egipto.webp?v=20261127']
+    },
+    {
+        id: 'bowl-nevado-rojo',
+        name: 'Bowl Nevado Rojo',
+        shortName: 'Bowl Nevado Rojo',
+        category: 'bowls',
+        weight: 0.978,
+        img: 'images/cutouts/bowl-nevado-rojo.webp?v=20261127',
+        images: ['images/cutouts/bowl-nevado-rojo.webp?v=20261127']
+    },
+    {
         id: 'taza-nautica',
         name: 'Taza Náutica',
         shortName: 'Taza Náutica',
@@ -148,6 +211,15 @@ const CATALOG_ITEMS = [
         dimensions: 'Ø 9 cm · Alto 11 cm',
         finish: 'Esmaltado Brillante Vítreo',
         story: 'Mug cerámico con asa ergonómica y franjas verticales azul marino, ideal para café, té o infusiones.'
+    },
+    {
+        id: 'plato-principal-burdeos-perlado',
+        name: 'Plato Principal Burdeos Perlado',
+        shortName: 'Plato Principal Burdeos',
+        category: 'platos',
+        weight: 0.900,
+        img: 'images/cutouts/plato-principal-burdeos-perlado.webp?v=20261127',
+        images: ['images/cutouts/plato-principal-burdeos-perlado.webp?v=20261127']
     },
     {
         id: 'bowl-galleta',
@@ -162,16 +234,79 @@ const CATALOG_ITEMS = [
         story: 'Bowl artesanal en tono rosa terracota con franjas crema verticales, cálido y versátil para servir o disfrutar en la mesa.'
     },
     {
-        id: 'panera-verde-perlada',
-        name: 'Panera Verde Perlada',
-        shortName: 'Panera Verde Perlada',
+        id: 'ensaladera-coral-bicolor',
+        name: 'Ensaladera Coral Bicolor',
+        shortName: 'Ensaladera Coral',
+        category: 'ensaladeras',
+        weight: 1.250,
+        img: 'images/cutouts/ensaladera-coral-bicolor.webp?v=20261127',
+        images: ['images/cutouts/ensaladera-coral-bicolor.webp?v=20261127']
+    },
+    {
+        id: 'plato-postre-nevado-rojo',
+        name: 'Plato Postre Nevado Rojo',
+        shortName: 'Plato Postre Nevado Rojo',
+        category: 'platos',
+        weight: 0.650,
+        img: 'images/cutouts/plato-postre-nevado-rojo.webp?v=20261127',
+        images: ['images/cutouts/plato-postre-nevado-rojo.webp?v=20261127']
+    },
+    {
+        id: 'bowl-hondo-tiramisu',
+        name: 'Bowl Hondo Tiramisú',
+        shortName: 'Bowl Hondo Tiramisú',
         category: 'bowls',
-        weight: 0.695,
-        img: 'images/cutouts/panera-verde-perlada.webp?v=20261125',
-        images: ['images/cutouts/panera-verde-perlada.webp?v=20261125'],
-        dimensions: 'Ø 19 cm · Alto 8.5 cm',
-        finish: 'Esmaltado Verde Salvia Perlado',
-        story: 'Panera y fuente honda en tono verde oliva suave con delicado borde perlado en relieve, ideal para panificados o servir en la mesa.'
+        weight: 0.540,
+        img: 'images/cutouts/bowl-hondo-tiramisu.webp?v=20261127',
+        images: ['images/cutouts/bowl-hondo-tiramisu.webp?v=20261127']
+    },
+    {
+        id: 'vaso-coral',
+        name: 'Vaso Coral',
+        shortName: 'Vaso Coral',
+        category: 'vasos',
+        weight: 0.325,
+        img: 'images/cutouts/vaso-coral.webp?v=20261127',
+        images: ['images/cutouts/vaso-coral.webp?v=20261127']
+    },
+    {
+        id: 'plato-principal-egipto',
+        name: 'Plato Principal Egipto',
+        shortName: 'Plato Principal Egipto',
+        category: 'platos',
+        weight: 0.770,
+        img: 'images/cutouts/plato-principal-egipto.webp?v=20261127',
+        images: ['images/cutouts/plato-principal-egipto.webp?v=20261127']
+    },
+    {
+        id: 'bowl-lk-lutus-blanco',
+        name: 'Bowl LK Lutus Blanco',
+        shortName: 'Bowl LK Lutus Blanco',
+        category: 'bowls',
+        weight: 0.630,
+        img: 'images/cutouts/bowl-lk-lutus-blanco.webp?v=20261127',
+        images: ['images/cutouts/bowl-lk-lutus-blanco.webp?v=20261127']
+    },
+    {
+        id: 'plato-hondo-oliva-perlado',
+        name: 'Plato Hondo Oliva Perlado',
+        shortName: 'Plato Hondo Oliva',
+        category: 'platos',
+        weight: 0.995,
+        img: 'images/cutouts/plato-hondo-oliva-perlado.webp?v=20261127',
+        images: ['images/cutouts/plato-hondo-oliva-perlado.webp?v=20261127']
+    },
+    {
+        id: 'bowl-tiramisu',
+        name: 'Bowl Tiramisú',
+        shortName: 'Bowl Tiramisú',
+        category: 'bowls',
+        weight: 0.380,
+        img: 'images/cutouts/bowl-tiramisu.webp?v=20261125',
+        images: ['images/cutouts/bowl-tiramisu.webp?v=20261125'],
+        dimensions: 'Ø 14.5 cm · Alto 7 cm',
+        finish: 'Esmaltado Brillante Vítreo',
+        story: 'Bowl cerámico de tonos cacao y crema con trazo ondulado artesanal en contraste, cálido y acogedor para desayunos o postres.'
     },
     {
         id: 'plato-postre-coral',
@@ -186,16 +321,160 @@ const CATALOG_ITEMS = [
         story: 'Plato de postre de inspiración mediterránea con flor central y trazos radiales pincelados a mano en tonos coral y terracota.'
     },
     {
-        id: 'bowl-tiramisu',
-        name: 'Bowl Tiramisú',
-        shortName: 'Bowl Tiramisú',
+        id: 'ensaladera-tiramisu',
+        name: 'Ensaladera Tiramisú',
+        shortName: 'Ensaladera Tiramisú',
+        category: 'ensaladeras',
+        weight: 1.150,
+        img: 'images/cutouts/ensaladera-tiramisu.webp?v=20261127',
+        images: ['images/cutouts/ensaladera-tiramisu.webp?v=20261127']
+    },
+    {
+        id: 'plato-principal-ave-vintage',
+        name: 'Plato Principal Ave Vintage',
+        shortName: 'Plato Principal Ave',
+        category: 'platos',
+        weight: 0.772,
+        img: 'images/cutouts/plato-principal-ave-vintage.webp?v=20261127',
+        images: ['images/cutouts/plato-principal-ave-vintage.webp?v=20261127']
+    },
+    {
+        id: 'bowl-nevado-verde',
+        name: 'Bowl Nevado Verde',
+        shortName: 'Bowl Nevado Verde',
         category: 'bowls',
-        weight: 0.380,
-        img: 'images/cutouts/bowl-tiramisu.webp?v=20261125',
-        images: ['images/cutouts/bowl-tiramisu.webp?v=20261125'],
-        dimensions: 'Ø 14.5 cm · Alto 7 cm',
-        finish: 'Esmaltado Brillante Vítreo',
-        story: 'Bowl cerámico de tonos cacao y crema con trazo ondulado artesanal en contraste, cálido y acogedor para desayunos o postres.'
+        weight: 0.445,
+        img: 'images/cutouts/bowl-nevado-verde.webp?v=20261127',
+        images: ['images/cutouts/bowl-nevado-verde.webp?v=20261127']
+    },
+    {
+        id: 'frutero-coral-bicolor',
+        name: 'Frutero Coral Líneas Bicolor',
+        shortName: 'Frutero Coral',
+        category: 'bowls',
+        weight: 0.315,
+        img: 'images/cutouts/frutero-coral-bicolor.webp?v=20261127',
+        images: ['images/cutouts/frutero-coral-bicolor.webp?v=20261127']
+    },
+    {
+        id: 'plato-postre-burdeos-perlado',
+        name: 'Plato Postre Burdeos Perlado',
+        shortName: 'Plato Postre Burdeos',
+        category: 'platos',
+        weight: 0.515,
+        img: 'images/cutouts/plato-postre-burdeos-perlado.webp?v=20261127',
+        images: ['images/cutouts/plato-postre-burdeos-perlado.webp?v=20261127']
+    },
+    {
+        id: 'bowl-grande-galleta',
+        name: 'Bowl Grande Galleta Rayas',
+        shortName: 'Bowl Grande Galleta',
+        category: 'bowls',
+        weight: 1.125,
+        img: 'images/cutouts/bowl-grande-galleta.webp?v=20261127',
+        images: ['images/cutouts/bowl-grande-galleta.webp?v=20261127']
+    },
+    {
+        id: 'plato-pan-oliva-perlado',
+        name: 'Plato de Pan Oliva Perlado',
+        shortName: 'Plato Pan Oliva',
+        category: 'platos',
+        weight: 0.445,
+        img: 'images/cutouts/plato-pan-oliva-perlado.webp?v=20261127',
+        images: ['images/cutouts/plato-pan-oliva-perlado.webp?v=20261127']
+    },
+    {
+        id: 'ensaladera-lk-lutus-rojo',
+        name: 'Ensaladera LK Lutus Rojo',
+        shortName: 'Ensaladera LK Rojo',
+        category: 'ensaladeras',
+        weight: 1.200,
+        img: 'images/cutouts/ensaladera-lk-lutus-rojo.webp?v=20261127',
+        images: ['images/cutouts/ensaladera-lk-lutus-rojo.webp?v=20261127']
+    },
+    {
+        id: 'plato-principal-nevado-rojo',
+        name: 'Plato Principal Nevado Rojo',
+        shortName: 'Plato Principal Nevado Rojo',
+        category: 'platos',
+        weight: 0.710,
+        img: 'images/cutouts/plato-principal-nevado-rojo.webp?v=20261127',
+        images: ['images/cutouts/plato-principal-nevado-rojo.webp?v=20261127']
+    },
+    {
+        id: 'bowl-mini-tiramisu',
+        name: 'Bowl Mini Tiramisú',
+        shortName: 'Bowl Mini Tiramisú',
+        category: 'bowls',
+        weight: 0.205,
+        img: 'images/cutouts/bowl-mini-tiramisu.webp?v=20261127',
+        images: ['images/cutouts/bowl-mini-tiramisu.webp?v=20261127']
+    },
+    {
+        id: 'plato-postre-tiramisu',
+        name: 'Plato Postre Tiramisú',
+        shortName: 'Plato Postre Tiramisú',
+        category: 'platos',
+        weight: 0.490,
+        img: 'images/cutouts/plato-postre-tiramisu.webp?v=20261127',
+        images: ['images/cutouts/plato-postre-tiramisu.webp?v=20261127']
+    },
+    {
+        id: 'panera-verde-perlada',
+        name: 'Panera Verde Perlada',
+        shortName: 'Panera Verde Perlada',
+        category: 'bowls',
+        weight: 0.695,
+        img: 'images/cutouts/panera-verde-perlada.webp?v=20261125',
+        images: ['images/cutouts/panera-verde-perlada.webp?v=20261125'],
+        dimensions: 'Ø 19 cm · Alto 8.5 cm',
+        finish: 'Esmaltado Verde Salvia Perlado',
+        story: 'Panera y fuente honda en tono verde oliva suave con delicado borde perlado en relieve, ideal para panificados o servir en la mesa.'
+    },
+    {
+        id: 'plato-postre-ave-vintage',
+        name: 'Plato Postre Ave Vintage',
+        shortName: 'Plato Postre Ave',
+        category: 'platos',
+        weight: 0.530,
+        img: 'images/cutouts/plato-postre-ave-vintage.webp?v=20261127',
+        images: ['images/cutouts/plato-postre-ave-vintage.webp?v=20261127']
+    },
+    {
+        id: 'bowl-burdeos-perlado',
+        name: 'Bowl Burdeos Perlado',
+        shortName: 'Bowl Burdeos Perlado',
+        category: 'bowls',
+        weight: 0.475,
+        img: 'images/cutouts/bowl-burdeos-perlado.webp?v=20261127',
+        images: ['images/cutouts/bowl-burdeos-perlado.webp?v=20261127']
+    },
+    {
+        id: 'plato-principal-tiramisu',
+        name: 'Plato Principal Tiramisú',
+        shortName: 'Plato Principal Tiramisú',
+        category: 'platos',
+        weight: 0.715,
+        img: 'images/cutouts/plato-principal-tiramisu.webp?v=20261127',
+        images: ['images/cutouts/plato-principal-tiramisu.webp?v=20261127']
+    },
+    {
+        id: 'bowl-mini-lk-lutus-blanco',
+        name: 'Bowl Mini LK Lutus Blanco',
+        shortName: 'Bowl Mini LK Blanco',
+        category: 'bowls',
+        weight: 0.265,
+        img: 'images/cutouts/bowl-mini-lk-lutus-blanco.webp?v=20261127',
+        images: ['images/cutouts/bowl-mini-lk-lutus-blanco.webp?v=20261127']
+    },
+    {
+        id: 'plato-postre-oliva-perlado',
+        name: 'Plato Postre Oliva Perlado',
+        shortName: 'Plato Postre Oliva',
+        category: 'platos',
+        weight: 0.507,
+        img: 'images/cutouts/plato-postre-oliva-perlado.webp?v=20261127',
+        images: ['images/cutouts/plato-postre-oliva-perlado.webp?v=20261127']
     }
 ];
 
@@ -244,23 +523,6 @@ const navScaleWeight = document.getElementById('nav-scale-weight');
 const alacenaShelvesStage = document.getElementById('alacena-shelves-stage');
 const alacenaFilterBar = document.getElementById('alacena-filter-bar');
 const alacenaRateBadge = document.getElementById('alacena-rate-badge');
-
-// Ficha Editorial Modal Elements
-const pieceDetailModal = document.getElementById('piece-detail-modal');
-const fichaCloseBtn = document.getElementById('ficha-close-btn');
-const fichaCategoryPill = document.getElementById('ficha-category-pill');
-const fichaPieceImg = document.getElementById('ficha-piece-img');
-const fichaThumbsBar = document.getElementById('ficha-thumbs-bar');
-const fichaTitle = document.getElementById('ficha-title');
-const fichaStory = document.getElementById('ficha-story');
-const fichaWeight = document.getElementById('ficha-weight');
-const fichaUnitPrice = document.getElementById('ficha-unit-price');
-const fichaDimensions = document.getElementById('ficha-dimensions');
-const fichaFinish = document.getElementById('ficha-finish');
-const fichaQtyMinus = document.getElementById('ficha-qty-minus');
-const fichaQtyPlus = document.getElementById('ficha-qty-plus');
-const fichaQtyVal = document.getElementById('ficha-qty-val');
-const fichaAddToScaleBtn = document.getElementById('ficha-add-to-scale-btn');
 
 // Checkout Modal Elements
 const checkoutModal = document.getElementById('checkout-modal');
@@ -314,23 +576,60 @@ const formatCurrency = (val) => {
     }).format(val);
 };
 
-// --- Active State for Alacena & Ficha ---
+// --- Active State for Alacena ---
 let activeCategory = 'todos';
-let currentFichaItem = null;
-let currentFichaQty = 1;
 let lastAddedItemId = null;
 
+const COLLECTION_MATCHERS = [
+    ['nautica', 'nautica'],
+    ['coral', 'coral'],
+    ['galleta', 'galleta'],
+    ['oliva-perlado', 'oliva-perlado'],
+    ['verde-perlada', 'oliva-perlado'],
+    ['tiramisu', 'tiramisu'],
+    ['ave-vintage', 'ave-vintage'],
+    ['nevado-rojo', 'nevado-rojo'],
+    ['nevado-verde', 'nevado-verde'],
+    ['egipto', 'egipto'],
+    ['burdeos-perlado', 'burdeos-perlado'],
+    ['lk-lutus', 'lucie-kaas']
+];
+
+const getItemCollection = (item) => {
+    const found = COLLECTION_MATCHERS.find(([key]) => item.id.includes(key));
+    return found ? found[1] : item.id;
+};
+
+const getPieceScaleTier = (item) => {
+    if (item.category === 'ensaladeras' || item.category === 'fuentes') {
+        return item.weight >= 1.0 ? 'xl' : 'lg';
+    }
+    if (item.category === 'platos') {
+        return item.weight >= 0.70 ? 'lg' : 'md';
+    }
+    if (item.category === 'bowls') {
+        if (item.weight >= 0.90) return 'lg';
+        return item.weight >= 0.35 ? 'md' : 'sm';
+    }
+    return 'sm'; // tazas y vasos
+};
+
 // --- Renderizado de Estantes en la Alacena Boutique ---
-// --- Renderizado de Estantes en la Alacena (Opción 2: Exactamente 3 artículos por fila) ---
 const renderAlacenaShelves = () => {
     if (!alacenaShelvesStage) return;
 
     const filtered = activeCategory === 'todos'
         ? CATALOG_ITEMS
-        : CATALOG_ITEMS.filter(item => item.category === activeCategory);
+        : CATALOG_ITEMS
+            .filter(item => item.category === activeCategory)
+            .sort((a, b) => {
+                const colCmp = getItemCollection(a).localeCompare(getItemCollection(b));
+                return colCmp !== 0 ? colCmp : a.name.localeCompare(b.name);
+            });
 
-    // 4 artículos por fila en escritorio para mayor distancia y aire; 3 en móvil
-    const ITEMS_PER_ROW = (typeof window !== 'undefined' && window.innerWidth <= 768) ? 3 : 4;
+    // 4 artículos por fila en escritorio; 3 en móvil; 2 en pantallas muy angostas
+    const winW = typeof window !== 'undefined' ? window.innerWidth : 1200;
+    const ITEMS_PER_ROW = winW <= 420 ? 2 : (winW <= 768 ? 3 : 4);
     const shelves = [];
     for (let i = 0; i < filtered.length; i += ITEMS_PER_ROW) {
         shelves.push(filtered.slice(i, i + ITEMS_PER_ROW));
@@ -348,39 +647,50 @@ const renderAlacenaShelves = () => {
         const itemsTrack = document.createElement('div');
         itemsTrack.className = 'boutique-shelf-track';
 
+        const labelsTrack = document.createElement('div');
+        labelsTrack.className = 'boutique-shelf-labels';
+
         shelfItems.forEach((item) => {
-            const rate = getRateForCategory(item.category);
-            const unitPrice = item.weight * rate;
             const inBasket = basket.find(b => b.id === item.id);
             const qtyInBasket = inBasket ? inBasket.qty : 0;
+            const scaleTier = getPieceScaleTier(item);
 
             const slot = document.createElement('div');
             slot.className = `shelf-piece-tile${qtyInBasket > 0 ? ' has-qty' : ''}`;
             slot.setAttribute('data-id', item.id);
+            slot.setAttribute('data-category', item.category);
+            slot.setAttribute('data-scale-tier', scaleTier);
             slot.setAttribute('role', 'button');
             slot.setAttribute('tabindex', '0');
-            slot.setAttribute('aria-label', `Saber más sobre ${item.name}`);
+            slot.setAttribute('aria-label', `Agregar ${item.name} a la báscula`);
 
             slot.innerHTML = `
-                <div class="gallery-piece-frame" data-action="open-ficha" data-id="${item.id}">
+                <div class="gallery-piece-frame" data-id="${item.id}">
                     <div class="passepartout-container">
                         ${qtyInBasket > 0 ? `<span class="piece-qty-badge" title="En tu balanza">×${qtyInBasket}</span>` : ''}
+                        <span class="shelf-contact-shadow" aria-hidden="true"></span>
                         <img src="${item.img}" alt="${item.name} — Cerámica artesanal portuguesa por kilo en BasKula" class="gallery-photo" loading="lazy" decoding="async" draggable="false" width="320" height="320">
-                        <span class="gallery-view-hint"><i data-lucide="eye"></i> Saber más</span>
-                    </div>
-                    <div class="gallery-caption">
-                        <div class="gallery-caption-meta">
-                            <span class="gallery-item-name">${item.shortName}</span>
-                            <span class="gallery-item-price">${Math.round(item.weight * 1000)}g</span>
-                        </div>
-                        <button type="button" class="gallery-quick-add-btn" data-action="quick-add" data-id="${item.id}" aria-label="Agregar ${item.name} directo a la báscula" title="Poner en la báscula">
-                            <i data-lucide="plus"></i>
-                        </button>
                     </div>
                 </div>
             `;
 
+            const labelTag = document.createElement('div');
+            labelTag.className = `shelf-label-tag${qtyInBasket > 0 ? ' has-qty' : ''}`;
+            labelTag.setAttribute('data-id', item.id);
+            labelTag.innerHTML = `
+                <div class="gallery-caption">
+                    <div class="gallery-caption-meta">
+                        <span class="gallery-item-name">${item.shortName}</span>
+                        <span class="gallery-item-price">${Math.round(item.weight * 1000)}g</span>
+                    </div>
+                    <button type="button" class="gallery-quick-add-btn" data-action="quick-add" data-id="${item.id}" aria-label="Agregar ${item.name} directo a la báscula" title="Poner en la báscula">
+                        <i data-lucide="plus"></i>
+                    </button>
+                </div>
+            `;
+
             itemsTrack.appendChild(slot);
+            labelsTrack.appendChild(labelTag);
         });
 
         const plankEl = document.createElement('div');
@@ -388,6 +698,7 @@ const renderAlacenaShelves = () => {
 
         rowEl.appendChild(itemsTrack);
         rowEl.appendChild(plankEl);
+        rowEl.appendChild(labelsTrack);
         alacenaShelvesStage.appendChild(rowEl);
     });
 
@@ -396,7 +707,7 @@ const renderAlacenaShelves = () => {
     }
 };
 
-// --- Interacción en el Estante (Click en foto abre Ficha, '+' agrega a báscula) ---
+// --- Interacción en el Estante (Click en foto, etiqueta o '+' agrega directo a la báscula) ---
 if (alacenaShelvesStage) {
     alacenaShelvesStage.addEventListener('click', (e) => {
         if (e.target.closest('.card-heart-btn')) return;
@@ -410,14 +721,10 @@ if (alacenaShelvesStage) {
             return;
         }
 
-        // Abrir la ficha únicamente cuando se hace clic en la imagen
-        const imgFrame = e.target.closest('.passepartout-container');
-        if (imgFrame) {
-            const tile = imgFrame.closest('.shelf-piece-tile');
-            if (tile) {
-                const id = tile.getAttribute('data-id');
-                openPieceFicha(id);
-            }
+        const tileOrLabel = e.target.closest('.shelf-piece-tile, .shelf-label-tag');
+        if (tileOrLabel) {
+            const id = tileOrLabel.getAttribute('data-id');
+            addItemToScale(id, 1, tileOrLabel);
         }
     });
 
@@ -426,7 +733,7 @@ if (alacenaShelvesStage) {
             const tile = e.target.closest('.shelf-piece-tile');
             if (tile && !e.target.closest('[data-action="quick-add"]')) {
                 e.preventDefault();
-                openPieceFicha(tile.getAttribute('data-id'));
+                addItemToScale(tile.getAttribute('data-id'), 1, tile);
             }
         }
     });
@@ -459,61 +766,6 @@ if (alacenaFilterBar) {
         renderAlacenaShelves();
     });
 }
-
-// --- Ventana Editorial: Ficha de Personalidad de la Pieza ---
-const openPieceFicha = (id) => {
-    const item = CATALOG_ITEMS.find(i => i.id === id);
-    if (!item || !pieceDetailModal) return;
-
-    currentFichaItem = item;
-    currentFichaQty = 1;
-    const rate = getRateForCategory(item.category);
-    const unitPrice = item.weight * rate;
-
-    if (fichaCategoryPill) {
-        fichaCategoryPill.textContent = `${CATEGORY_LABELS[item.category]} · USD ${rate.toFixed(2)}/kg`;
-    }
-    if (fichaPieceImg) {
-        fichaPieceImg.src = item.img;
-        fichaPieceImg.alt = item.name;
-    }
-
-    // Mini galería de fotos si la pieza tiene más de una
-    if (fichaThumbsBar) {
-        fichaThumbsBar.innerHTML = '';
-        const imgList = (item.images && item.images.length > 0) ? item.images : [item.img];
-        if (imgList.length > 1) {
-            imgList.forEach((imgSrc, idx) => {
-                const thumb = document.createElement('button');
-                thumb.type = 'button';
-                thumb.className = `ficha-thumb-btn${idx === 0 ? ' active' : ''}`;
-                thumb.setAttribute('aria-label', `Ver foto ${idx + 1}`);
-                thumb.innerHTML = `<img src="${imgSrc}" alt="${item.name} vista ${idx + 1}">`;
-                thumb.addEventListener('click', () => {
-                    if (fichaPieceImg) fichaPieceImg.src = imgSrc;
-                    fichaThumbsBar.querySelectorAll('.ficha-thumb-btn').forEach(b => b.classList.toggle('active', b === thumb));
-                });
-                fichaThumbsBar.appendChild(thumb);
-            });
-            fichaThumbsBar.style.display = 'flex';
-        } else {
-            fichaThumbsBar.style.display = 'none';
-        }
-    }
-
-    if (fichaTitle) fichaTitle.textContent = item.name;
-    if (fichaStory) fichaStory.textContent = item.story;
-    if (fichaWeight) fichaWeight.textContent = `${item.weight.toFixed(2)} kg (${Math.round(item.weight * 1000)} g)`;
-    if (fichaUnitPrice) fichaUnitPrice.textContent = formatCurrency(unitPrice);
-    if (fichaDimensions) fichaDimensions.textContent = item.dimensions;
-    if (fichaFinish) fichaFinish.textContent = item.finish;
-    if (fichaQtyVal) fichaQtyVal.textContent = String(currentFichaQty);
-
-    pieceDetailModal.classList.add('open');
-    pieceDetailModal.setAttribute('aria-hidden', 'false');
-    document.body.classList.add('modal-open');
-    if (typeof lucide !== 'undefined') lucide.createIcons();
-};
 
 // ==========================================================================
 // UNIVERSAL LIGHTBOX (Visor de Fotos en Pantalla Completa)
@@ -575,60 +827,6 @@ const openLightbox = (imgSrc, title = '') => {
     lb.classList.add('open');
     document.addEventListener('keydown', lb._onEsc);
 };
-
-const closePieceFicha = () => {
-    if (!pieceDetailModal) return;
-    pieceDetailModal.classList.remove('open');
-    pieceDetailModal.setAttribute('aria-hidden', 'true');
-    document.body.classList.remove('modal-open');
-};
-
-if (fichaCloseBtn) fichaCloseBtn.addEventListener('click', closePieceFicha);
-if (pieceDetailModal) {
-    pieceDetailModal.addEventListener('click', (e) => {
-        if (e.target === pieceDetailModal) closePieceFicha();
-    });
-}
-
-document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && pieceDetailModal && pieceDetailModal.classList.contains('open')) {
-        closePieceFicha();
-    }
-});
-
-const fichaImgContainer = document.getElementById('ficha-image-container');
-if (fichaImgContainer && fichaPieceImg) {
-    fichaImgContainer.addEventListener('click', () => {
-        openLightbox(fichaPieceImg.src, fichaTitle ? fichaTitle.textContent : '');
-    });
-}
-
-if (fichaQtyMinus) {
-    fichaQtyMinus.addEventListener('click', () => {
-        if (currentFichaQty > 1) {
-            currentFichaQty -= 1;
-            if (fichaQtyVal) fichaQtyVal.textContent = String(currentFichaQty);
-        }
-    });
-}
-
-if (fichaQtyPlus) {
-    fichaQtyPlus.addEventListener('click', () => {
-        if (currentFichaQty < 12) {
-            currentFichaQty += 1;
-            if (fichaQtyVal) fichaQtyVal.textContent = String(currentFichaQty);
-        }
-    });
-}
-
-if (fichaAddToScaleBtn) {
-    fichaAddToScaleBtn.addEventListener('click', () => {
-        if (!currentFichaItem) return;
-        addItemToScale(currentFichaItem.id, currentFichaQty);
-        closePieceFicha();
-        renderAlacenaShelves();
-    });
-}
 
 // --- Lógica de Pesaje, Apilado Físico en el Platillo y Mini-Contador Nav ---
 const addItemToScale = (itemId, qtyToAdd = 1, sourceBtn = null) => {

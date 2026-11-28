@@ -163,52 +163,111 @@
         <div class="simulator-layout">
             <!-- Left / Top: Alacena Boutique BasKula -->
             <div class="boutique-alacena" id="boutique-alacena">
-                <!-- Cornisa Superior con Filtros y Tarifas -->
-                <div class="alacena-cornice">
-                    <div class="alacena-cornice-top">
-                        <div class="alacena-rate-badge" id="alacena-rate-badge">
-                            Platos/Fuentes <strong>$16.50/kg</strong> · Tazas/Bowls/Vasos/Ensaladeras <strong>$29.50/kg</strong>
-                        </div>
+                <!-- Cabecera del Puesto: Lámpara sobre Cartel (igual al boceto) -->
+                <div class="alacena-storefront-crown">
+                    <!-- Lámpara colgante metálica/vintage (oculta en mobile) -->
+                    <div class="alacena-lamp" aria-hidden="true">
+                        <svg class="alacena-lamp-svg" viewBox="0 0 120 62" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <line x1="60" y1="0" x2="60" y2="16" stroke="#222222" stroke-width="3"/>
+                            <rect x="53" y="13" width="14" height="6" rx="2" fill="#C28B17"/>
+                            <path d="M53 19C41 21 31 31 28 43H92C89 31 79 21 67 19H53Z" fill="#222222"/>
+                            <path d="M32 41C36 31 44 23 55 21" stroke="rgba(255,255,255,0.22)" stroke-width="2" stroke-linecap="round"/>
+                            <ellipse cx="60" cy="43" rx="32" ry="5" fill="#F4D381"/>
+                            <ellipse cx="60" cy="43" rx="18" ry="3.5" fill="#FFFDF7"/>
+                        </svg>
+                        <div class="alacena-lamp-glow"></div>
                     </div>
 
-                    <!-- Pestañas de Categoría Deslizables -->
-                    <div class="alacena-filter-bar" id="alacena-filter-bar" role="tablist"
-                        aria-label="Filtrar cerámicas por tipo">
-                        <button type="button" class="alacena-filter-tab active" data-category="todos" role="tab"
-                            aria-selected="true">
-                            <span>Todos</span>
-                        </button>
-                        <button type="button" class="alacena-filter-tab" data-category="platos" role="tab"
-                            aria-selected="false">
-                            <span>Platos</span>
-                        </button>
-                        <button type="button" class="alacena-filter-tab" data-category="tazas" role="tab"
-                            aria-selected="false">
-                            <span>Tazas</span>
-                        </button>
-                        <button type="button" class="alacena-filter-tab" data-category="vasos" role="tab"
-                            aria-selected="false">
-                            <span>Vasos</span>
-                        </button>
-                        <button type="button" class="alacena-filter-tab" data-category="bowls" role="tab"
-                            aria-selected="false">
-                            <span>Bowls</span>
-                        </button>
-                        <button type="button" class="alacena-filter-tab" data-category="ensaladeras" role="tab"
-                            aria-selected="false">
-                            <span>Ensaladeras</span>
-                        </button>
-                        <button type="button" class="alacena-filter-tab" data-category="fuentes" role="tab"
-                            aria-selected="false">
-                            <span>Fuentes</span>
-                        </button>
+                    <!-- Cartel de Marca Enmarcado -->
+                    <div class="alacena-brand-sign" aria-label="BasKula cerámica por Kilo">
+                        <div class="alacena-brand-sign-inner">
+                            <span class="alacena-sign-title">BasKula</span>
+                            <span class="alacena-sign-subtitle">cerámica por Kilo</span>
+                        </div>
                     </div>
                 </div>
 
-                <!-- Interior iluminado con Estantes de Roble Claro -->
-                <div class="alacena-interior" id="alacena-interior">
-                    <!-- Renderizado dinámico por estantes en app.js -->
-                    <div class="alacena-shelves-stage" id="alacena-shelves-stage"></div>
+                <!-- Cuerpo del Mueble en Madera Mostaza-Roble con Toldo e Interior Rayado -->
+                <div class="alacena-cabinet-frame">
+                    <div class="alacena-cabinet-lintel" aria-hidden="true"></div>
+                    <!-- Toldo oficial de la marca cayendo sobre las repisas -->
+                    <div class="alacena-awning" aria-hidden="true"></div>
+
+                    <!-- Barra de Tarifas y Filtros debajo del toldo -->
+                    <div class="alacena-cornice">
+                        <div class="alacena-cornice-top">
+                            <div class="alacena-rate-badge" id="alacena-rate-badge">
+                                Platos <strong>$16.50/kg</strong> · Bowls/Tazas/Vasos/Ensaladeras/Fuentes <strong>$29.50/kg</strong>
+                            </div>
+                        </div>
+
+                        <!-- Pestañas de Categoría Deslizables -->
+                        <div class="alacena-filter-bar" id="alacena-filter-bar" role="tablist"
+                            aria-label="Filtrar cerámicas por tipo">
+                            <button type="button" class="alacena-filter-tab active" data-category="todos" role="tab"
+                                aria-selected="true">
+                                <span>Todos</span>
+                            </button>
+                            <button type="button" class="alacena-filter-tab" data-category="platos" role="tab"
+                                aria-selected="false">
+                                <span>Platos</span>
+                            </button>
+                            <button type="button" class="alacena-filter-tab" data-category="tazas" role="tab"
+                                aria-selected="false">
+                                <span>Tazas</span>
+                            </button>
+                            <button type="button" class="alacena-filter-tab" data-category="vasos" role="tab"
+                                aria-selected="false">
+                                <span>Vasos</span>
+                            </button>
+                            <button type="button" class="alacena-filter-tab" data-category="bowls" role="tab"
+                                aria-selected="false">
+                                <span>Bowls</span>
+                            </button>
+                            <button type="button" class="alacena-filter-tab" data-category="ensaladeras" role="tab"
+                                aria-selected="false">
+                                <span>Ensaladeras</span>
+                            </button>
+                            <button type="button" class="alacena-filter-tab" data-category="fuentes" role="tab"
+                                aria-selected="false">
+                                <span>Fuentes</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Interior iluminado con Estantes de Roble -->
+                    <div class="alacena-interior" id="alacena-interior">
+                        <!-- Adornos decorativos no clicables (ambientación boutique) -->
+                        <div class="alacena-decor-plant" aria-hidden="true">
+                            <svg viewBox="0 0 64 72" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M26 24C20 14 10 15 8 22C14 23 20 26 26 24Z" fill="#8E9F79"/>
+                                <path d="M36 22C42 11 54 12 56 20C49 22 42 25 36 22Z" fill="#94D149"/>
+                                <path d="M31 24C30 10 34 4 38 6C37 14 35 19 31 24Z" fill="#94D149"/>
+                                <path d="M44 28C53 26 59 33 55 41C51 36 47 32 44 28Z" fill="#8E9F79"/>
+                                <path d="M19 29C11 28 7 35 11 42C14 37 17 33 19 29Z" fill="#94D149"/>
+                                <path d="M18 32H46L42 62C41.6 64.5 39.5 66 37 66H27C24.5 66 22.4 64.5 22 62L18 32Z" fill="#C28B17"/>
+                                <rect x="15" y="27" width="34" height="6" rx="2.5" fill="#E2A727"/>
+                                <path d="M22 33H42" stroke="rgba(92,58,33,0.35)" stroke-width="1.5"/>
+                            </svg>
+                        </div>
+                        <div class="alacena-decor-lamp" aria-hidden="true">
+                            <svg viewBox="0 0 76 108" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <ellipse cx="38" cy="36" rx="28" ry="12" fill="rgba(244,211,129,0.36)"/>
+                                <path d="M20 8H56L64 36H12L20 8Z" fill="#FAF8F5" stroke="#C28B17" stroke-width="2"/>
+                                <path d="M20 8H56" stroke="#E2A727" stroke-width="2.5" stroke-linecap="round"/>
+                                <rect x="35" y="36" width="6" height="9" fill="#C28B17"/>
+                                <path d="M26 45C21 50 20 62 27 69H49C56 62 55 50 50 45H26Z" fill="#8B5A2B"/>
+                                <ellipse cx="38" cy="70" rx="15" ry="3.5" fill="#5C3A21"/>
+                                <!-- Mesita auxiliar de madera -->
+                                <rect x="4" y="73" width="68" height="7" rx="2" fill="#8B5A2B"/>
+                                <rect x="4" y="73" width="68" height="2.5" rx="1" fill="#C28B17"/>
+                                <rect x="12" y="80" width="7" height="28" fill="#5C3A21"/>
+                                <rect x="57" y="80" width="7" height="28" fill="#5C3A21"/>
+                            </svg>
+                        </div>
+                        <!-- Renderizado dinámico por estantes en app.js -->
+                        <div class="alacena-shelves-stage" id="alacena-shelves-stage"></div>
+                    </div>
                 </div>
 
                 <!-- Nota al pie de la Alacena -->
@@ -322,72 +381,6 @@
     </section>
 
     </main>
-
-    <!-- Ventana Editorial: Ficha de Personalidad de la Pieza (Opción A) -->
-    <div class="modal-overlay piece-ficha-overlay" id="piece-detail-modal" aria-hidden="true">
-        <div class="piece-ficha-card" role="dialog" aria-modal="true" aria-labelledby="ficha-title">
-            <button type="button" class="modal-close-btn" id="ficha-close-btn" aria-label="Cerrar ficha">
-                <i data-lucide="x"></i>
-            </button>
-
-            <div class="ficha-layout">
-                <!-- Galería / Imagen de la pieza -->
-                <div class="ficha-stage">
-                    <span class="ficha-category-pill" id="ficha-category-pill">Platos · $16.50/kg</span>
-                    <div class="ficha-image-container" id="ficha-image-container" title="Clic para ampliar foto">
-                        <img src="" alt="" class="ficha-piece-img" id="ficha-piece-img" width="600" height="600" loading="eager">
-                        <span class="ficha-zoom-badge"><i data-lucide="zoom-in"></i> Ampliar</span>
-                    </div>
-                    <div class="ficha-thumbs-bar" id="ficha-thumbs-bar"></div>
-                </div>
-
-                <!-- Información Editorial y Personalidad -->
-                <div class="ficha-info">
-                    <span class="ficha-origin-tag">Cerámica Artesanal de Portugal</span>
-                    <h3 id="ficha-title" class="ficha-title">Nombre de la Pieza</h3>
-                    <p id="ficha-story" class="ficha-story">Historia y personalidad de la pieza.</p>
-
-                    <div class="ficha-specs-grid">
-                        <div class="ficha-spec">
-                            <span class="spec-label">Peso aprox.</span>
-                            <strong id="ficha-weight">0.50 kg (500 g)</strong>
-                        </div>
-                        <div class="ficha-spec">
-                            <span class="spec-label">Valor por unidad</span>
-                            <strong id="ficha-unit-price" class="spec-gold">USD 8.25</strong>
-                        </div>
-                        <div class="ficha-spec">
-                            <span class="spec-label">Dimensiones</span>
-                            <strong id="ficha-dimensions">Ø 26 cm</strong>
-                        </div>
-                        <div class="ficha-spec">
-                            <span class="spec-label">Acabado</span>
-                            <strong id="ficha-finish">Esmalte Reactivo</strong>
-                        </div>
-                    </div>
-
-                    <div class="ficha-care-badges">
-                        <span><i data-lucide="flame"></i> Apto Horno</span>
-                        <span><i data-lucide="zap"></i> Microondas</span>
-                        <span><i data-lucide="droplets"></i> Lavavajillas</span>
-                    </div>
-
-                    <div class="ficha-action-bar">
-                        <div class="ficha-qty-selector">
-                            <button type="button" class="qty-btn" id="ficha-qty-minus"
-                                aria-label="Restar uno">-</button>
-                            <span id="ficha-qty-val">1</span>
-                            <button type="button" class="qty-btn" id="ficha-qty-plus" aria-label="Sumar uno">+</button>
-                        </div>
-                        <button type="button" class="btn-cta ficha-add-btn" id="ficha-add-to-scale-btn">
-                            <i data-lucide="scale"></i>
-                            <span>Poner en la Báscula</span>
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
 
     <!-- Footer -->
     <footer class="main-footer">

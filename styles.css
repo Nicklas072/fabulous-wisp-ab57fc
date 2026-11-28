@@ -3904,44 +3904,205 @@ body.drawer-open {
    ALACENA DE MADERA ARTESANAL "BASKULA" (Roble Claro Natural a juego)
    ========================================================================== */
 .boutique-alacena {
-    background-color: #B47E49;
-    background-image:
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='120'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.012 0.18' numOctaves='3' seed='7'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.28  0 0 0 0 0.15  0 0 0 0 0.05  0 0 0 0.22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23w)'/%3E%3C/svg%3E"),
-        linear-gradient(to right, #A26F3D, #C6915B, #A26F3D);
-    background-size: 320px 120px, 100% 100%;
-    border: 6px solid #A87442;
+    background: transparent;
+    border: none;
     border-radius: 18px;
-    box-shadow:
-        inset 0 1px 0 rgba(255, 245, 224, 0.45),
-        0 0 0 1.5px rgba(226, 167, 39, 0.78),
-        0 22px 44px -12px rgba(45, 24, 8, 0.28);
-    overflow: hidden;
+    box-shadow: none;
+    overflow: visible;
     display: flex;
     flex-direction: column;
     position: relative;
 }
 
-/* Cornisa Superior en Roble Cálido con Veta de Madera, Filtros y Tarifas */
-.alacena-cornice {
-    background-color: #8D5C2F;
-    background-image:
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='90'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.01 0.22' numOctaves='3' seed='3'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.2  0 0 0 0 0.1  0 0 0 0 0.03  0 0 0 0.26 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23w)'/%3E%3C/svg%3E"),
-        linear-gradient(180deg, rgba(255, 238, 208, 0.14) 0%, transparent 18%, rgba(40, 20, 6, 0.18) 100%),
-        linear-gradient(180deg, #9C6838 0%, #7F5127 100%);
-    background-size: 320px 90px, 100% 100%, 100% 100%;
-    padding: 14px 18px 12px 18px;
-    border-bottom: 2px solid var(--color-mustard);
-    box-shadow: inset 0 1px 0 rgba(255, 244, 220, 0.35), 0 4px 12px rgba(35, 18, 5, 0.22);
-    color: #FAF8F5;
+/* ==========================================================================
+   ETAPA 1 & 2: CABECERA (Lámpara sobre Cartel) + MUEBLE MOSTAZA-ROBLE CON TOLDO
+   ========================================================================== */
+.alacena-storefront-crown {
     position: relative;
-    z-index: 15;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: transparent;
+    padding: 4px 0 0 0;
+    z-index: 16;
+}
+
+.alacena-lamp {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    z-index: 4;
+    margin-top: 0;
+    margin-bottom: -14px;
+    pointer-events: none;
+}
+
+.alacena-lamp-svg {
+    width: 88px;
+    height: 46px;
+    display: block;
+    filter: drop-shadow(0 5px 8px rgba(20, 10, 3, 0.28));
+}
+
+.alacena-lamp-glow {
+    position: absolute;
+    top: 34px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 340px;
+    height: 110px;
+    background: radial-gradient(ellipse at 50% 0%, rgba(244, 211, 129, 0.55) 0%, rgba(226, 167, 39, 0.16) 52%, transparent 78%);
+    pointer-events: none;
+    z-index: 1;
+}
+
+.alacena-brand-sign {
+    position: relative;
+    z-index: 2;
+    width: min(94%, 620px);
+    margin: 0 auto;
+    padding: 0;
+    background: transparent;
+    border-radius: 6px 6px 2px 2px;
+    box-shadow:
+        0 6px 16px rgba(45, 24, 8, 0.12),
+        0 1px 3px rgba(45, 24, 8, 0.08);
+}
+
+.alacena-brand-sign-inner {
+    position: relative;
+    background:
+        radial-gradient(circle at 8px 8px, #8B5A2B 1.6px, transparent 2px),
+        radial-gradient(circle at calc(100% - 8px) 8px, #8B5A2B 1.6px, transparent 2px),
+        radial-gradient(circle at 8px calc(100% - 8px), #8B5A2B 1.6px, transparent 2px),
+        radial-gradient(circle at calc(100% - 8px) calc(100% - 8px), #8B5A2B 1.6px, transparent 2px),
+        linear-gradient(180deg, #FFFDF9 0%, #FAF8F5 55%, #F2ECE0 100%);
+    border: 1.5px solid #5C3A21;
+    outline: 1px solid rgba(226, 167, 39, 0.55);
+    outline-offset: -5px;
+    border-radius: 6px 6px 2px 2px;
+    padding: 16px 32px 12px 32px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    box-shadow: inset 0 0 22px rgba(244, 211, 129, 0.24);
+}
+
+.alacena-sign-title {
+    font-family: var(--font-heading);
+    font-size: 1.85rem;
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: 0.03em;
+    color: #222222;
+}
+
+.alacena-sign-subtitle {
+    font-family: var(--font-body);
+    font-size: 0.74rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    color: #444444;
+    margin-top: 3px;
+}
+
+/* Marco del Mueble en Madera Mostaza-Roble (#E2A727 / #C28B17 / #8B5A2B) */
+.alacena-cabinet-frame {
+    position: relative;
+    border-radius: 10px 10px 16px 16px;
+    background: linear-gradient(to right, #B88228, #D9A43B, #B88228);
+    border: 2px solid #8B5A2B;
+    box-shadow:
+        inset 0 1px 0 rgba(255, 245, 224, 0.55),
+        0 0 0 1px rgba(226, 167, 39, 0.65),
+        0 22px 44px -12px rgba(45, 24, 8, 0.32);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.alacena-cabinet-lintel {
+    height: 12px;
+    width: 100%;
+    background: linear-gradient(180deg, #E2A727 0%, #C28B17 68%, #8B5A2B 100%);
+    border-bottom: 1.5px solid #5C3A21;
+    box-shadow: inset 0 1px 0 rgba(255, 248, 225, 0.65);
+    position: relative;
+    z-index: 6;
+}
+
+/* Toldo oficial de la marca (mismo patrón 3D que index.html) */
+.alacena-awning {
+    width: 100%;
+    height: 48px;
+    position: relative;
+    z-index: 6;
+    margin-bottom: -14px;
+    background-image: url("images/awning-pattern.svg?v=20261114_3d");
+    background-repeat: repeat-x;
+    background-position: top left;
+    background-size: 90px 48px;
+    transform-origin: top center;
+    filter: drop-shadow(0px 3px 5px rgba(18, 14, 10, 0.36))
+            drop-shadow(0px 10px 18px rgba(18, 14, 10, 0.24));
+    animation: awningBreeze 6.8s ease-in-out infinite;
+    will-change: transform, filter;
+}
+
+@media (max-width: 768px) {
+    .alacena-lamp {
+        display: none;
+    }
+
+    .alacena-brand-sign {
+        width: 96%;
+        margin: 0 auto;
+    }
+
+    .alacena-brand-sign-inner {
+        padding: 8px 20px 8px 20px;
+    }
+
+    .alacena-sign-title {
+        font-size: 1.25rem;
+    }
+
+    .alacena-sign-subtitle {
+        font-size: 0.64rem;
+        letter-spacing: 0.12em;
+    }
+
+    .alacena-cabinet-lintel {
+        height: 8px;
+    }
+
+    .alacena-awning {
+        height: 34px;
+        margin-bottom: -10px;
+        background-size: 64px 34px;
+    }
+}
+
+/* Barra de Tarifas y Filtros debajo del toldo, dentro del marco del mueble */
+.alacena-cornice {
+    background: rgba(250, 248, 245, 0.94);
+    padding: 20px 14px 12px 14px;
+    border-left: 12px solid #C89236;
+    border-right: 12px solid #C89236;
+    border-bottom: 1.5px solid rgba(194, 139, 23, 0.45);
+    box-shadow: inset 0 12px 18px -10px rgba(34, 20, 8, 0.28);
+    color: #222222;
+    position: relative;
+    z-index: 5;
 }
 
 .alacena-cornice-top {
     display: flex;
     align-items: center;
     justify-content: center;
-    margin-bottom: 11px;
+    margin-bottom: 10px;
 }
 
 .alacena-title-group {
@@ -3963,20 +4124,21 @@ body.drawer-open {
     font-size: 1.05rem;
     font-weight: 600;
     letter-spacing: 0.04em;
-    color: #FAF8F5;
+    color: #222222;
 }
 
 .alacena-rate-badge {
     font-size: 0.74rem;
-    color: rgba(250, 248, 245, 0.85);
-    background: rgba(0, 0, 0, 0.35);
-    border: 1px solid rgba(226, 167, 39, 0.4);
-    padding: 4px 10px;
+    color: #444444;
+    background: #FAF8F5;
+    border: 1px solid rgba(194, 139, 23, 0.45);
+    padding: 4px 12px;
     border-radius: 999px;
+    box-shadow: 0 2px 6px rgba(45, 24, 8, 0.06);
 }
 
 .alacena-rate-badge strong {
-    color: var(--color-mustard);
+    color: #C28B17;
     font-weight: 700;
 }
 
@@ -3984,6 +4146,7 @@ body.drawer-open {
 .alacena-filter-bar {
     display: flex;
     align-items: center;
+    justify-content: center;
     gap: 7px;
     overflow-x: auto;
     scrollbar-width: none;
@@ -4002,9 +4165,9 @@ body.drawer-open {
     gap: 5px;
     padding: 6px 13px;
     border-radius: 999px;
-    border: 1px solid rgba(250, 248, 245, 0.2);
-    background: rgba(0, 0, 0, 0.25);
-    color: rgba(250, 248, 245, 0.85);
+    border: 1px solid rgba(92, 58, 33, 0.22);
+    background: #FAF8F5;
+    color: #444444;
     font-family: var(--font-body);
     font-size: 0.78rem;
     font-weight: 500;
@@ -4019,9 +4182,9 @@ body.drawer-open {
 }
 
 .alacena-filter-tab:hover {
-    border-color: rgba(226, 167, 39, 0.75);
-    color: #FFFFFF;
-    background: rgba(226, 167, 39, 0.18);
+    border-color: #C28B17;
+    color: #222222;
+    background: rgba(244, 211, 129, 0.28);
 }
 
 .alacena-filter-tab.active {
@@ -4037,32 +4200,29 @@ body.drawer-open {
     font-weight: 600;
 }
 
-/* Interior de la Alacena Boutique: Vitrina Iluminada con Laterales de Madera 3D */
+/* Interior de la Alacena Boutique: Fondo rayado suave con laterales madera/mostaza y adornos */
 .alacena-interior {
     flex: 1;
-    background-color: #EAE0D0;
+    background-color: #FAF8F5;
     background-image:
-        radial-gradient(ellipse at 50% 0%, rgba(255, 248, 230, 0.78) 0%, transparent 58%),
-        linear-gradient(180deg, rgba(45, 24, 8, 0.16) 0%, transparent 12%, transparent 88%, rgba(45, 24, 8, 0.22) 100%),
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='2' seed='11'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.35  0 0 0 0 0.24  0 0 0 0 0.12  0 0 0 0.065 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E"),
+        radial-gradient(ellipse at 50% 0%, rgba(255, 252, 242, 0.55) 0%, transparent 56%),
+        linear-gradient(180deg, rgba(34, 20, 8, 0.22) 0%, transparent 16%, transparent 86%, rgba(34, 20, 8, 0.2) 100%),
         repeating-linear-gradient(
             90deg,
-            rgba(139, 90, 43, 0.05) 0px,
-            rgba(139, 90, 43, 0.05) 42px,
-            rgba(92, 58, 33, 0.11) 42px,
-            rgba(92, 58, 33, 0.11) 44px,
-            rgba(255, 248, 235, 0.25) 44px,
-            rgba(255, 248, 235, 0.25) 45px
+            rgba(34, 34, 34, 0.22) 0px,
+            rgba(34, 34, 34, 0.22) 22.5px,
+            rgba(250, 248, 245, 0.82) 22.5px,
+            rgba(250, 248, 245, 0.82) 45px
         );
-    background-size: 100% 100%, 100% 100%, 180px 180px, auto;
-    border-left: 6px solid #B5804D;
-    border-right: 6px solid #B5804D;
-    border-top: 5px solid #916033;
+    background-size: 100% 100%, 100% 100%, auto;
+    border-left: 12px solid #C89236;
+    border-right: 12px solid #C89236;
+    border-top: none;
     box-shadow:
-        inset 0 18px 32px -8px rgba(45, 24, 8, 0.34),
-        inset 14px 0 24px -10px rgba(45, 24, 8, 0.28),
-        inset -14px 0 24px -10px rgba(45, 24, 8, 0.28);
-    padding: 18px 14px 18px 14px;
+        inset 0 22px 34px -8px rgba(34, 20, 8, 0.38),
+        inset 16px 0 24px -10px rgba(45, 24, 8, 0.34),
+        inset -16px 0 24px -10px rgba(45, 24, 8, 0.34);
+    padding: 26px 14px 18px 14px;
     display: flex;
     flex-direction: column;
     justify-content: flex-start;
@@ -4072,6 +4232,56 @@ body.drawer-open {
     overflow-x: hidden;
     scrollbar-width: thin;
     scrollbar-color: rgba(194, 139, 23, 0.55) rgba(70, 42, 18, 0.18);
+}
+
+.alacena-decor-plant,
+.alacena-decor-lamp {
+    position: absolute;
+    pointer-events: none;
+    user-select: none;
+    z-index: 2;
+    opacity: 0.94;
+}
+
+.alacena-decor-plant {
+    top: 18px;
+    right: 8px;
+    width: 46px;
+    height: 52px;
+    filter: drop-shadow(0 4px 6px rgba(34, 18, 6, 0.24));
+}
+
+.alacena-decor-lamp {
+    bottom: 6px;
+    left: 6px;
+    width: 60px;
+    height: 86px;
+    filter: drop-shadow(0 6px 10px rgba(34, 18, 6, 0.28));
+}
+
+.alacena-decor-plant svg,
+.alacena-decor-lamp svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+@media (max-width: 768px) {
+    .alacena-decor-plant,
+    .alacena-decor-lamp {
+        display: none;
+    }
+
+    .alacena-cornice {
+        padding: 14px 10px 10px 10px;
+        border-left-width: 5px;
+        border-right-width: 5px;
+    }
+
+    .alacena-interior {
+        border-left-width: 5px;
+        border-right-width: 5px;
+    }
 }
 
 .alacena-interior::-webkit-scrollbar {
@@ -4089,6 +4299,8 @@ body.drawer-open {
 }
 
 .alacena-shelves-stage {
+    position: relative;
+    z-index: 5;
     display: flex;
     flex-direction: column;
     gap: 32px;
@@ -4097,68 +4309,70 @@ body.drawer-open {
 
 .boutique-shelf-row {
     position: relative;
-    padding-bottom: 22px;
+    padding-bottom: 6px;
 }
 
 .boutique-shelf-row::before {
     content: '';
     position: absolute;
-    top: -8px;
+    top: -10px;
     left: 6%;
     right: 6%;
-    height: 44px;
-    background: radial-gradient(ellipse at 50% 0%, rgba(255, 250, 236, 0.55) 0%, transparent 74%);
+    height: 48px;
+    background: radial-gradient(ellipse at 50% 0%, rgba(255, 250, 236, 0.58) 0%, transparent 74%);
     pointer-events: none;
     z-index: 1;
 }
 
 /* ==========================================================================
-   EXPOSITOR DE GALERÍA ILUMINADO (4 artículos más alejados por fila en PC)
+   EXPOSITOR DE GALERÍA ILUMINADO (Piezas apoyadas directo sobre la repisa)
    ========================================================================== */
 .boutique-shelf-track {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 22px;
-    padding: 12px 22px 16px 22px;
+    align-items: end;
+    gap: 18px;
+    padding: 14px 22px 0 22px;
+    margin-bottom: -8px;
     position: relative;
     z-index: 5;
     width: 100%;
 }
 
-/* Tabla de Madera de Roble 3D con Veta Natural y Repisa Superior en Perspectiva */
+/* Tabla de Madera de Roble 3D Profunda (#8B5A2B / #5C3A21) con Filete #E2A727 */
 .boutique-oak-plank {
-    position: absolute;
-    left: 2px;
-    right: 2px;
-    bottom: 6px;
-    height: 16px;
-    background-color: #B47B46;
+    position: relative;
+    margin: 0 2px;
+    height: 18px;
+    background-color: #8B5A2B;
     background-image:
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='36'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.015 0.28' numOctaves='3' seed='5'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.25  0 0 0 0 0.13  0 0 0 0 0.04  0 0 0 0.28 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"),
-        linear-gradient(to bottom, #C88C52 0%, #9E6B3B 100%);
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='36'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.015 0.28' numOctaves='3' seed='5'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.2  0 0 0 0 0.1  0 0 0 0 0.03  0 0 0 0.34 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"),
+        linear-gradient(to bottom, #9E6A37 0%, #8B5A2B 55%, #6E4420 100%);
     background-size: 280px 36px, 100% 100%;
-    border-top: 1px solid rgba(255, 248, 236, 0.78);
-    border-bottom: 5px solid #5A3514;
+    border-top: 1px solid rgba(255, 244, 224, 0.55);
+    border-bottom: 5px solid #5C3A21;
     border-radius: 3px;
     box-shadow:
-        0 12px 22px -4px rgba(42, 22, 6, 0.42),
-        0 3px 6px rgba(0, 0, 0, 0.2);
+        0 18px 28px -6px rgba(34, 18, 6, 0.52),
+        0 6px 12px -2px rgba(34, 18, 6, 0.32);
     z-index: 2;
 }
 
+/* Superficie superior en perspectiva de la repisa */
 .boutique-oak-plank::before {
     content: '';
     position: absolute;
     left: 0;
     right: 0;
     bottom: 100%;
-    height: 14px;
-    background-color: #CC965F;
+    height: 22px;
+    background-color: #A4703D;
     background-image:
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='24'%3E%3Cfilter id='gt'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.012 0.35' numOctaves='2' seed='9'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.3  0 0 0 0 0.16  0 0 0 0 0.05  0 0 0 0.2 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23gt)'/%3E%3C/svg%3E"),
-        linear-gradient(180deg, #B6804B 0%, #E0AC73 100%);
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='24'%3E%3Cfilter id='gt'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.012 0.35' numOctaves='2' seed='9'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.22  0 0 0 0 0.11  0 0 0 0 0.03  0 0 0 0.24 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23gt)'/%3E%3C/svg%3E"),
+        linear-gradient(180deg, #6E4521 0%, #8B5A2B 45%, #B8804A 100%);
     background-size: 280px 24px, 100% 100%;
-    clip-path: polygon(10px 0%, calc(100% - 10px) 0%, 100% 100%, 0% 100%);
+    clip-path: polygon(16px 0%, calc(100% - 16px) 0%, 100% 100%, 0% 100%);
+    box-shadow: inset 0 6px 10px -4px rgba(34, 18, 6, 0.45);
     pointer-events: none;
 }
 
@@ -4166,14 +4380,32 @@ body.drawer-open {
 .boutique-oak-plank::after {
     content: '';
     position: absolute;
-    left: 16px;
-    right: 16px;
+    left: 18px;
+    right: 18px;
     bottom: -4px;
     height: 1.5px;
-    background: linear-gradient(90deg, transparent, rgba(226, 167, 39, 0.8), transparent);
+    background: linear-gradient(90deg, transparent, rgba(226, 167, 39, 0.85), transparent);
+}
+
+/* Tira de etiquetas debajo de la tabla de roble */
+.boutique-shelf-labels {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    padding: 8px 22px 0 22px;
+    position: relative;
+    z-index: 4;
+    width: 100%;
+}
+
+.shelf-label-tag {
+    min-width: 0;
+    cursor: pointer;
 }
 
 .shelf-piece-tile {
+    --piece-scale: 0.92;
+    --piece-shift-y: 0px;
     width: 100%;
     display: flex;
     flex-direction: column;
@@ -4184,6 +4416,32 @@ body.drawer-open {
     z-index: 5;
 }
 
+/* Escalado moderado por categoría/tamaño, alineado a la base sobre la madera */
+.shelf-piece-tile[data-scale-tier="xl"] {
+    --piece-scale: 1.04;
+}
+
+.shelf-piece-tile[data-scale-tier="lg"] {
+    --piece-scale: 0.94;
+}
+
+.shelf-piece-tile[data-scale-tier="md"] {
+    --piece-scale: 0.84;
+}
+
+.shelf-piece-tile[data-scale-tier="sm"] {
+    --piece-scale: 0.72;
+}
+
+/* Variación orgánica sutil por posición para romper la rigidez */
+.shelf-piece-tile:nth-child(2n) {
+    --piece-shift-y: -2px;
+}
+
+.shelf-piece-tile:nth-child(3n) {
+    --piece-shift-y: 1px;
+}
+
 .gallery-piece-frame {
     width: 100%;
     display: flex;
@@ -4191,30 +4449,46 @@ body.drawer-open {
     transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+/* Sombra de contacto elíptica realista sobre la superficie del roble */
+.shelf-contact-shadow {
+    position: absolute;
+    bottom: 2px;
+    left: 50%;
+    width: calc(68% * var(--piece-scale, 0.92));
+    height: 12px;
+    transform: translateX(-50%) translateY(var(--piece-shift-y, 0px));
+    background: radial-gradient(ellipse at center, rgba(24, 12, 4, 0.58) 0%, rgba(24, 12, 4, 0.22) 52%, transparent 78%);
+    filter: blur(2px);
+    pointer-events: none;
+    z-index: 1;
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
+}
+
 @media (hover: hover) {
     .shelf-piece-tile:hover .gallery-piece-frame {
-        transform: translateY(-5px);
+        transform: translateY(-6px);
+    }
+    .shelf-piece-tile:hover .shelf-contact-shadow {
+        transform: translateX(-50%) translateY(6px) scale(0.9);
+        opacity: 0.65;
     }
     .shelf-piece-tile:hover .passepartout-container {
         border-color: transparent !important;
         box-shadow: none !important;
     }
     .shelf-piece-tile:hover .gallery-photo {
-        transform: scale(1.05);
-        filter: drop-shadow(0 14px 20px rgba(25, 14, 5, 0.42)) drop-shadow(0 4px 8px rgba(25, 14, 5, 0.25));
-    }
-    .shelf-piece-tile:hover .gallery-view-hint {
-        opacity: 1;
-        transform: translate(-50%, 0);
+        transform: translateY(var(--piece-shift-y, 0px)) scale(calc(var(--piece-scale, 0.92) * 1.05));
+        filter: drop-shadow(0 12px 18px rgba(25, 14, 5, 0.36)) drop-shadow(0 3px 6px rgba(25, 14, 5, 0.2));
     }
 }
 
 /* Contenedor transparente sin marco para piezas recortadas apoyadas sobre el estante */
-.passepartout-container {
+.boutique-shelf-row .passepartout-container {
     position: relative;
     width: 100%;
     aspect-ratio: 1 / 1;
     background: transparent !important;
+    background-image: none !important;
     padding: 0 !important;
     border-radius: 0 !important;
     border: none !important;
@@ -4226,16 +4500,20 @@ body.drawer-open {
     transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.gallery-photo {
+.boutique-shelf-row .gallery-photo {
+    position: relative;
+    z-index: 2;
     width: 100%;
     height: 100%;
     object-fit: contain !important;
     object-position: center bottom;
     border-radius: 0 !important;
     background: transparent !important;
-    filter: drop-shadow(0 8px 14px rgba(25, 14, 5, 0.34)) drop-shadow(0 2px 4px rgba(25, 14, 5, 0.2));
+    transform-origin: bottom center;
+    transform: translateY(var(--piece-shift-y, 0px)) scale(var(--piece-scale, 0.92));
+    filter: drop-shadow(0 6px 10px rgba(25, 14, 5, 0.28)) drop-shadow(0 2px 4px rgba(25, 14, 5, 0.16));
     display: block;
-    transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), filter 0.3s ease;
+    transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), filter 0.3s ease;
     user-select: none;
 }
 
@@ -4285,23 +4563,25 @@ body.drawer-open {
 
 /* Micro-etiqueta con borde sutil que rodea nombre, peso, valor y botón '+' */
 .gallery-caption {
-    margin-top: 5px;
-    padding: 4px 6px;
-    background: rgba(28, 16, 7, 0.75);
-    border: 1px solid rgba(226, 167, 39, 0.4);
+    margin-top: 0;
+    padding: 5px 7px;
+    background: rgba(34, 34, 34, 0.88);
+    border: 1px solid rgba(226, 167, 39, 0.42);
     border-radius: 8px;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 5px;
     backdrop-filter: blur(4px);
+    box-shadow: 0 3px 8px rgba(24, 12, 4, 0.25);
     transition: all 0.22s ease;
 }
 
-.shelf-piece-tile:hover .gallery-caption {
-    background: rgba(38, 20, 9, 0.92);
+.shelf-label-tag:hover .gallery-caption,
+.shelf-label-tag.has-qty .gallery-caption {
+    background: rgba(34, 34, 34, 0.96);
     border-color: var(--color-mustard);
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+    box-shadow: 0 4px 12px rgba(24, 12, 4, 0.35);
 }
 
 .gallery-caption-meta {
@@ -6591,14 +6871,31 @@ body.drawer-open {
     }
 
     .boutique-shelf-row {
-        padding-bottom: 18px;
+        padding-bottom: 4px;
     }
 
     .boutique-shelf-track {
         display: grid;
         grid-template-columns: repeat(3, minmax(0, 1fr));
+        align-items: end;
         gap: 8px;
-        padding: 4px 6px 12px 6px;
+        padding: 8px 6px 0 6px;
+        margin-bottom: -6px;
+    }
+
+    .boutique-shelf-labels {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+        padding: 6px 6px 0 6px;
+    }
+
+    @media (max-width: 420px) {
+        .boutique-shelf-track,
+        .boutique-shelf-labels {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+        }
     }
 
     .boutique-oak-plank {
@@ -6606,17 +6903,22 @@ body.drawer-open {
         border-bottom-width: 4px;
     }
 
+    .boutique-oak-plank::before {
+        height: 16px;
+        clip-path: polygon(10px 0%, calc(100% - 10px) 0%, 100% 100%, 0% 100%);
+    }
+
     .shelf-piece-tile {
         width: 100%;
     }
 
-    .passepartout-container {
-        padding: 3px;
-        border-radius: 9px;
+    .boutique-shelf-row .passepartout-container {
+        padding: 0;
+        border-radius: 0;
     }
 
-    .gallery-photo {
-        border-radius: 6px;
+    .boutique-shelf-row .gallery-photo {
+        border-radius: 0;
     }
 
     .gallery-caption {
