@@ -504,6 +504,7 @@ const scaleNeedle = document.getElementById('scale-needle');
 const scaleTrayAssembly = document.getElementById('scale-tray-assembly');
 const scaleStackedItems = document.getElementById('scale-stacked-items');
 const scaleDigitalVal = document.getElementById('scale-digital-val');
+const scaleDigitalTotal = document.getElementById('scale-digital-total');
 const basketItemsList = document.getElementById('basket-items-list');
 const totalWeightDisplay = document.getElementById('total-weight-display');
 const totalPriceDisplay = document.getElementById('total-price-display');
@@ -628,14 +629,22 @@ const renderAlacenaShelves = () => {
             });
 
     // 4 artículos por fila en escritorio; 3 en móvil; 2 en pantallas muy angostas
-    const winW = typeof window !== 'undefined' ? window.innerWidth : 1200;
-    const ITEMS_PER_ROW = winW <= 420 ? 2 : (winW <= 768 ? 3 : 4);
+    const getItemsPerRow = () => {
+        const winW = typeof window !== 'undefined' ? window.innerWidth : 1200;
+        return winW <= 420 ? 2 : (winW <= 768 ? 3 : 4);
+    };
+    const ITEMS_PER_ROW = getItemsPerRow();
     const shelves = [];
     for (let i = 0; i < filtered.length; i += ITEMS_PER_ROW) {
         shelves.push(filtered.slice(i, i + ITEMS_PER_ROW));
     }
 
     alacenaShelvesStage.innerHTML = '';
+
+    const alacenaInterior = document.getElementById('alacena-interior');
+    if (alacenaInterior) {
+        alacenaInterior.classList.toggle('single-shelf-mode', shelves.length <= 1);
+    }
 
     shelves.forEach((shelfItems, shelfIdx) => {
         if (shelfItems.length === 0) return;
@@ -728,6 +737,18 @@ if (alacenaShelvesStage) {
         }
     });
 
+    // Re-renderizar filas si cambia el breakpoint (4 / 3 / 2 columnas) al redimensionar o rotar
+    let lastShelfCols = (typeof window !== 'undefined')
+        ? (window.innerWidth <= 420 ? 2 : (window.innerWidth <= 768 ? 3 : 4))
+        : 4;
+    window.addEventListener('resize', () => {
+        const nextCols = window.innerWidth <= 420 ? 2 : (window.innerWidth <= 768 ? 3 : 4);
+        if (nextCols !== lastShelfCols) {
+            lastShelfCols = nextCols;
+            renderAlacenaShelves();
+        }
+    }, { passive: true });
+
     alacenaShelvesStage.addEventListener('keydown', (e) => {
         if (e.key === 'Enter' || e.key === ' ') {
             const tile = e.target.closest('.shelf-piece-tile');
@@ -756,10 +777,10 @@ if (alacenaFilterBar) {
 
         if (alacenaRateBadge) {
             if (category === 'todos') {
-                alacenaRateBadge.innerHTML = `Platos/Fuentes <strong>$16.50/kg</strong> · Tazas/Bowls/Vasos/Ensaladeras <strong>$29.50/kg</strong>`;
+                alacenaRateBadge.innerHTML = `Platos <strong>$16.50/kg</strong> · Bowls/Tazas/Vasos/Ensaladeras/Fuentes <strong>$29.50/kg</strong>`;
             } else {
                 const rate = getRateForCategory(category);
-                alacenaRateBadge.innerHTML = `${CATEGORY_LABELS[category]}: Tarifa <strong>USD ${rate.toFixed(2)} / kg</strong>`;
+                alacenaRateBadge.innerHTML = `<strong>$${rate.toFixed(2)}/kg</strong>`;
             }
         }
 
@@ -863,6 +884,13 @@ const addItemToScale = (itemId, qtyToAdd = 1, sourceBtn = null) => {
 
     updateScale();
     renderAlacenaShelves();
+
+    const scaleWidget = document.getElementById('analog-scale-widget');
+    if (scaleWidget) {
+        scaleWidget.classList.remove('scale-spring-rock');
+        void scaleWidget.offsetWidth;
+        scaleWidget.classList.add('scale-spring-rock');
+    }
 };
 
 const changeBasketItemQty = (itemId, delta) => {
@@ -875,6 +903,13 @@ const changeBasketItemQty = (itemId, delta) => {
     lastAddedItemId = null;
     updateScale();
     renderAlacenaShelves();
+
+    const scaleWidget = document.getElementById('analog-scale-widget');
+    if (scaleWidget) {
+        scaleWidget.classList.remove('scale-spring-rock');
+        void scaleWidget.offsetWidth;
+        scaleWidget.classList.add('scale-spring-rock');
+    }
 };
 
 const resetScale = () => {
@@ -884,6 +919,13 @@ const resetScale = () => {
     if (btnToggleBasketDrawer) btnToggleBasketDrawer.setAttribute('aria-expanded', 'false');
     updateScale();
     renderAlacenaShelves();
+
+    const scaleWidget = document.getElementById('analog-scale-widget');
+    if (scaleWidget) {
+        scaleWidget.classList.remove('scale-spring-rock');
+        void scaleWidget.offsetWidth;
+        scaleWidget.classList.add('scale-spring-rock');
+    }
 };
 
 if (btnReset) btnReset.addEventListener('click', resetScale);
@@ -914,10 +956,63 @@ if (navScaleWidget && navScaleWidget.tagName === 'BUTTON') {
     });
 }
 
-// Limpiar platillo de la balanza (sin artículos apilados sobre el plato físico)
+// Renderizado ordenado en columnas sobre el platillo de la báscula (apilado por artículo)
 const renderStackedTrayItems = () => {
-    if (scaleStackedItems) {
-        scaleStackedItems.innerHTML = '';
+    if (!scaleStackedItems) return;
+    scaleStackedItems.innerHTML = '';
+    if (!basket || basket.length === 0) return;
+
+    const widget = document.getElementById('analog-scale-widget');
+    const styleId = widget ? (widget.getAttribute('data-scale-style') || 'classic') : 'classic';
+    const isMobile = typeof window !== 'undefined' && window.innerWidth <= 768;
+    const maxCols = isMobile ? (styleId === 'digital' ? 3 : 2) : (styleId === 'digital' ? 4 : 3);
+    const MAX_STACK_HEIGHT = isMobile ? 3 : 4;
+
+    const visibleStacks = basket.slice(-maxCols);
+    const overflowCount = Math.max(0, basket.length - maxCols);
+
+    const colsWrap = document.createElement('div');
+    colsWrap.className = 'tray-stack-columns';
+
+    visibleStacks.forEach((item) => {
+        const col = document.createElement('div');
+        col.className = `tray-stack-col cat-${item.category || 'platos'}`;
+
+        const visibleQty = Math.min(item.qty, MAX_STACK_HEIGHT);
+        const stepPx = isMobile ? 3 : ((item.category === 'platos' || item.category === 'fuentes') ? 5 : 7);
+
+        for (let i = 0; i < visibleQty; i += 1) {
+            const img = document.createElement('img');
+            img.src = item.img;
+            img.alt = '';
+            img.className = 'tray-stacked-piece';
+            if (item.id === lastAddedItemId && i === visibleQty - 1) {
+                img.classList.add('piece-drop-in');
+            }
+            img.style.setProperty('--stack-y', `${-(i * stepPx)}px`);
+            img.style.zIndex = String(i + 1);
+            img.draggable = false;
+            col.appendChild(img);
+        }
+
+        if (item.qty > MAX_STACK_HEIGHT) {
+            const countBadge = document.createElement('span');
+            countBadge.className = 'tray-stack-count';
+            countBadge.textContent = `×${item.qty}`;
+            countBadge.style.bottom = `${(visibleQty - 1) * stepPx + (isMobile ? 16 : 30)}px`;
+            col.appendChild(countBadge);
+        }
+
+        colsWrap.appendChild(col);
+    });
+
+    scaleStackedItems.appendChild(colsWrap);
+
+    if (overflowCount > 0) {
+        const overflowEl = document.createElement('span');
+        overflowEl.className = 'tray-overflow-pill';
+        overflowEl.textContent = `+${overflowCount} más`;
+        scaleStackedItems.appendChild(overflowEl);
     }
 };
 
@@ -1017,6 +1112,7 @@ const updateScale = () => {
     if (totalWeightDisplay) totalWeightDisplay.textContent = `${totalWeight.toFixed(2)} kg`;
     if (totalPriceDisplay) totalPriceDisplay.textContent = formatCurrency(totalPrice);
     if (scaleDigitalVal) scaleDigitalVal.textContent = totalWeight.toFixed(2);
+    if (scaleDigitalTotal) scaleDigitalTotal.textContent = formatCurrency(totalPrice);
 
     // Rotate Scale Needle calibrated to each dial's 0-5kg tick positions (continuous multi-lap above 5kg)
     if (scaleNeedle) {
@@ -1088,6 +1184,7 @@ const initScaleModelSwitcher = () => {
                 scaleNeedle.style.transform = `rotate(${getNeedleAngleForWeight(lastKnownScaleWeight, model.id)}deg)`;
             }
             renderDots();
+            renderStackedTrayItems();
             try {
                 localStorage.setItem(SCALE_PREF_KEY, model.id);
             } catch (err) {
@@ -2333,13 +2430,333 @@ const initFestiveCarousel = () => {
         layout();
     }
 
-    // Bloque 2: Lookbook Editorial de Mesas Puestas (2 vistas en PC / 1 en móvil + Lightbox)
+    // Bloque 2: Lookbook Editorial de Mesas Puestas (5 vistas en PC / Swipe en móvil + Lightbox Shop the Look con Siluetas SVG)
     const LOOKBOOK_MESAS = [
-        { img: 'images/festive/mesa-1-verde.webp?v=20261125', title: 'Verde perlado', sub: 'Blancos' },
-        { img: 'images/festive/mesa-2-borgona.webp?v=20261125', title: 'Nochebuena Borgoña', sub: 'Bordes Perlados' },
-        { img: 'images/festive/mesa-3-chocolate.webp?v=20261125', title: 'Tiramisú', sub: 'Ideal postres' },
-        { img: 'images/festive/mesa-4-mediterranea.webp?v=20261125', title: 'Mediterraneo', sub: 'Mix & Match' },
-        { img: 'images/festive/mesa-5-coral.webp?v=20261125', title: 'Sol & Coral', sub: 'Aires de Verano' },
+        {
+            img: 'images/festive/mesa-1-verde.webp?v=20261125',
+            title: 'Verde perlado',
+            sub: 'Blancos',
+            viewBox: '0 0 736 1017',
+            aspectRatio: '736 / 1017',
+            items: [
+                'plato-hondo-oliva-perlado',
+                'plato-postre-oliva-perlado',
+                'plato-pan-oliva-perlado',
+                'bowl-oliva-perlado',
+                'panera-verde-perlada'
+            ],
+            // Ordenados de abajo hacia arriba en z-order para que los platos apilados detecten el ala exterior vs el plato superior
+            contours: [
+                // Individual principal (abajo-izquierda): Plato Postre abajo + Plato de Pan encima
+                {
+                    itemId: 'plato-postre-oliva-perlado',
+                    tag: 'ellipse',
+                    attrs: { cx: 208, cy: 634, rx: 187, ry: 121, transform: 'rotate(-2 208 634)' },
+                    labelPos: { x: 28, y: 76 }
+                },
+                {
+                    itemId: 'plato-pan-oliva-perlado',
+                    tag: 'ellipse',
+                    attrs: { cx: 217, cy: 616, rx: 146, ry: 94, transform: 'rotate(-2 217 616)' },
+                    labelPos: { x: 29, y: 55 }
+                },
+                // Atril de madera al fondo: Plato Postre (atrás) + Plato de Pan (adelante)
+                {
+                    itemId: 'plato-postre-oliva-perlado',
+                    tag: 'ellipse',
+                    attrs: { cx: 536, cy: 215, rx: 66, ry: 88, transform: 'rotate(-8 536 215)' }
+                },
+                {
+                    itemId: 'plato-pan-oliva-perlado',
+                    tag: 'ellipse',
+                    attrs: { cx: 410, cy: 276, rx: 37, ry: 65, transform: 'rotate(-7 410 276)' }
+                },
+                // Platos Postre a la derecha media
+                {
+                    itemId: 'plato-postre-oliva-perlado',
+                    tag: 'ellipse',
+                    attrs: { cx: 695, cy: 468, rx: 95, ry: 52, transform: 'rotate(5 695 468)' }
+                },
+                // Pilas de Platos Hondos (derecha y arriba-izquierda)
+                {
+                    itemId: 'plato-hondo-oliva-perlado',
+                    tag: 'ellipse',
+                    attrs: { cx: 725, cy: 648, rx: 122, ry: 112, transform: 'rotate(12 725 648)' },
+                    labelPos: { x: 82, y: 56 }
+                },
+                {
+                    itemId: 'plato-hondo-oliva-perlado',
+                    tag: 'ellipse',
+                    attrs: { cx: 208, cy: 194, rx: 94, ry: 28 }
+                },
+                // Bowl Oliva Perlado en primer plano abajo-derecha
+                {
+                    itemId: 'bowl-oliva-perlado',
+                    tag: 'ellipse',
+                    attrs: { cx: 512, cy: 898, rx: 174, ry: 140, transform: 'rotate(8 512 898)' },
+                    labelPos: { x: 66, y: 74 }
+                },
+                // Panera Verde Perlada arriba-izquierda
+                {
+                    itemId: 'panera-verde-perlada',
+                    tag: 'path',
+                    attrs: { d: 'M 79 240 C 105 224, 175 224, 197 243 L 184 295 C 160 305, 110 304, 92 293 Z' },
+                    labelPos: { x: 20, y: 21 }
+                }
+            ]
+        },
+        {
+            img: 'images/festive/mesa-2-borgona.webp?v=20261125',
+            title: 'Nochebuena Borgoña',
+            sub: 'Bordes Perlados',
+            viewBox: '0 0 960 826',
+            aspectRatio: '960 / 826',
+            items: [
+                'plato-principal-burdeos-perlado',
+                'plato-postre-burdeos-perlado',
+                'bowl-burdeos-perlado'
+            ],
+            // Los 2 lugares puestos en la mesa (primer plano + segundo plano derecha), apilados de abajo hacia arriba
+            contours: [
+                // Lugar 1 (Primer plano): Principal -> Postre -> Bowl
+                {
+                    itemId: 'plato-principal-burdeos-perlado',
+                    tag: 'ellipse',
+                    attrs: { cx: 686, cy: 676, rx: 256, ry: 114, transform: 'rotate(3 686 676)' },
+                    labelPos: { x: 64, y: 92 }
+                },
+                {
+                    itemId: 'plato-postre-burdeos-perlado',
+                    tag: 'ellipse',
+                    attrs: { cx: 678, cy: 668, rx: 206, ry: 92, transform: 'rotate(3 678 668)' },
+                    labelPos: { x: 48, y: 78 }
+                },
+                {
+                    itemId: 'bowl-burdeos-perlado',
+                    tag: 'path',
+                    attrs: { d: 'M 516 594 A 180 62 0 1 1 874 612 C 858 666, 804 700, 694 696 C 584 692, 534 652, 516 594 Z' },
+                    labelPos: { x: 70, y: 63 }
+                },
+                // Lugar 2 (Segundo plano a la derecha): Principal -> Postre -> Bowl
+                {
+                    itemId: 'plato-principal-burdeos-perlado',
+                    tag: 'ellipse',
+                    attrs: { cx: 836, cy: 479, rx: 160, ry: 53, transform: 'rotate(2 836 479)' }
+                },
+                {
+                    itemId: 'plato-postre-burdeos-perlado',
+                    tag: 'ellipse',
+                    attrs: { cx: 838, cy: 467, rx: 134, ry: 45, transform: 'rotate(2 838 467)' }
+                },
+                {
+                    itemId: 'bowl-burdeos-perlado',
+                    tag: 'path',
+                    attrs: { d: 'M 722 404 C 760 388, 905 390, 940 412 L 912 454 C 865 470, 775 466, 742 444 Z' }
+                }
+            ]
+        },
+        {
+            img: 'images/festive/mesa-3-chocolate.webp?v=20261125',
+            title: 'Tiramisú',
+            sub: 'Ideal postres',
+            viewBox: '0 0 960 986',
+            aspectRatio: '960 / 986',
+            items: [
+                'plato-principal-tiramisu',
+                'plato-postre-tiramisu',
+                'bowl-hondo-tiramisu',
+                'bowl-tiramisu',
+                'bowl-mini-tiramisu',
+                'taza-tiramisu',
+                'ensaladera-tiramisu'
+            ],
+            contours: [
+                // Individual derecho: Plato Principal -> Plato Postre -> Bowl Hondo
+                {
+                    itemId: 'plato-principal-tiramisu',
+                    tag: 'ellipse',
+                    attrs: { cx: 643, cy: 612, rx: 198, ry: 92, transform: 'rotate(6 643 612)' },
+                    labelPos: { x: 74, y: 69 }
+                },
+                {
+                    itemId: 'plato-postre-tiramisu',
+                    tag: 'ellipse',
+                    attrs: { cx: 644, cy: 602, rx: 158, ry: 72, transform: 'rotate(6 644 602)' },
+                    labelPos: { x: 52, y: 63 }
+                },
+                {
+                    itemId: 'bowl-hondo-tiramisu',
+                    tag: 'path',
+                    attrs: { d: 'M 521 520 A 120 42 0 1 1 760 536 C 752 596, 704 624, 638 622 C 572 620, 526 584, 521 520 Z' },
+                    labelPos: { x: 66, y: 47 }
+                },
+                // Primer plano abajo-izquierda: Plato Principal abajo + Bowl Mini encima
+                {
+                    itemId: 'plato-principal-tiramisu',
+                    tag: 'ellipse',
+                    attrs: { cx: 238, cy: 855, rx: 266, ry: 182, transform: 'rotate(-3 238 855)' }
+                },
+                {
+                    itemId: 'bowl-mini-tiramisu',
+                    tag: 'ellipse',
+                    attrs: { cx: 234, cy: 772, rx: 198, ry: 130, transform: 'rotate(-3 234 772)' },
+                    labelPos: { x: 26, y: 64 }
+                },
+                // Pila de Bowls Tiramisú detrás de las flores
+                {
+                    itemId: 'bowl-tiramisu',
+                    tag: 'path',
+                    attrs: { d: 'M 558 255 C 605 224, 668 206, 710 210 L 698 395 C 655 416, 585 414, 550 392 Z' },
+                    labelPos: { x: 65, y: 24 }
+                },
+                // Tazas Tiramisú (derecha y centro)
+                {
+                    itemId: 'taza-tiramisu',
+                    tag: 'path',
+                    attrs: { d: 'M 800 432 C 830 418, 885 420, 902 434 L 890 535 C 865 548, 815 544, 796 526 Z' },
+                    labelPos: { x: 86, y: 41 }
+                },
+                {
+                    itemId: 'taza-tiramisu',
+                    tag: 'path',
+                    attrs: { d: 'M 532 406 C 565 393, 615 395, 640 408 L 636 475 C 600 486, 555 484, 536 480 Z' }
+                },
+                // Ensaladera Tiramisú a la izquierda
+                {
+                    itemId: 'ensaladera-tiramisu',
+                    tag: 'path',
+                    attrs: { d: 'M 109 356 A 80 22 0 1 1 268 362 L 260 404 C 234 422, 142 422, 114 404 Z' },
+                    labelPos: { x: 20, y: 33 }
+                }
+            ]
+        },
+        {
+            img: 'images/festive/mesa-4-mediterranea.webp?v=20261125',
+            title: 'Mediterráneo',
+            sub: 'Mix & Match',
+            viewBox: '0 0 816 1024',
+            aspectRatio: '816 / 1024',
+            items: [
+                'plato-principal-egipto',
+                'plato-postre-egipto'
+            ],
+            // Incluye los platos apilados en el individual y las demás repeticiones de la colección Egipto en la mesa y estante
+            contours: [
+                // 1. Individual de yute: Plato Principal (rombos amarillos) abajo + Plato Postre (camello) encima
+                {
+                    itemId: 'plato-principal-egipto',
+                    tag: 'ellipse',
+                    attrs: { cx: 603, cy: 510, rx: 148, ry: 92, transform: 'rotate(6 603 510)' },
+                    labelPos: { x: 74, y: 59 }
+                },
+                {
+                    itemId: 'plato-postre-egipto',
+                    tag: 'ellipse',
+                    attrs: { cx: 610, cy: 492, rx: 118, ry: 70, transform: 'rotate(6 610 492)' },
+                    labelPos: { x: 73, y: 39 }
+                },
+                // 2. Borde izquierdo medio: Plato Principal Egipto (rombos amarillos) en el escurridor
+                {
+                    itemId: 'plato-principal-egipto',
+                    tag: 'ellipse',
+                    attrs: { cx: 26, cy: 564, rx: 110, ry: 76, transform: 'rotate(18 26 564)' }
+                },
+                // 3. Abajo a la izquierda: Platos Postre Egipto (camello) en el escurridor
+                {
+                    itemId: 'plato-postre-egipto',
+                    tag: 'ellipse',
+                    attrs: { cx: 128, cy: 792, rx: 168, ry: 105, transform: 'rotate(-38 128 792)' }
+                },
+                {
+                    itemId: 'plato-postre-egipto',
+                    tag: 'ellipse',
+                    attrs: { cx: 182, cy: 896, rx: 192, ry: 118, transform: 'rotate(-42 182 896)' }
+                },
+                // 4. Estante inferior derecho: Pila de Platos Principales abajo + Platos Postre (camello) encima
+                {
+                    itemId: 'plato-principal-egipto',
+                    tag: 'ellipse',
+                    attrs: { cx: 712, cy: 868, rx: 126, ry: 108 }
+                },
+                {
+                    itemId: 'plato-postre-egipto',
+                    tag: 'ellipse',
+                    attrs: { cx: 738, cy: 752, rx: 104, ry: 98, transform: 'rotate(-5 738 752)' }
+                }
+            ]
+        },
+        {
+            img: 'images/festive/mesa-5-coral.webp?v=20261125',
+            title: 'Sol & Coral',
+            sub: 'Aires de Verano',
+            viewBox: '0 0 668 1024',
+            aspectRatio: '668 / 1024',
+            items: [
+                'plato-principal-coral',
+                'plato-postre-coral',
+                'ensaladera-coral-bicolor',
+                'frutero-coral-bicolor',
+                'vaso-coral'
+            ],
+            // Incluye los platos apilados en los individuales, la pila central y los 3 vasos coral
+            contours: [
+                // Individual derecho: Plato Principal Coral abajo + Plato Postre Coral encima
+                {
+                    itemId: 'plato-principal-coral',
+                    tag: 'ellipse',
+                    attrs: { cx: 540, cy: 426, rx: 128, ry: 66, transform: 'rotate(7 540 426)' },
+                    labelPos: { x: 78, y: 50 }
+                },
+                {
+                    itemId: 'plato-postre-coral',
+                    tag: 'ellipse',
+                    attrs: { cx: 545, cy: 418, rx: 104, ry: 52, transform: 'rotate(7 545 418)' },
+                    labelPos: { x: 78, y: 34 }
+                },
+                // Pila central y plato del fondo de Plato Postre Coral
+                {
+                    itemId: 'plato-postre-coral',
+                    tag: 'ellipse',
+                    attrs: { cx: 298, cy: 326, rx: 86, ry: 48, transform: 'rotate(2 298 326)' }
+                },
+                {
+                    itemId: 'plato-postre-coral',
+                    tag: 'ellipse',
+                    attrs: { cx: 548, cy: 248, rx: 88, ry: 32, transform: 'rotate(4 548 248)' }
+                },
+                // Ensaladera Coral Bicolor (arriba a la izquierda)
+                {
+                    itemId: 'ensaladera-coral-bicolor',
+                    tag: 'path',
+                    attrs: { d: 'M 0 266 C 48 260, 92 268, 102 285 L 100 348 C 75 388, 32 400, 0 402 Z' },
+                    labelPos: { x: 14, y: 26 }
+                },
+                // Frutero Coral Bicolor (abajo a la izquierda)
+                {
+                    itemId: 'frutero-coral-bicolor',
+                    tag: 'path',
+                    attrs: { d: 'M 0 534 C 75 530, 146 568, 150 628 L 156 674 C 132 736, 76 774, 0 792 Z' },
+                    labelPos: { x: 18, y: 58 }
+                },
+                // Los 3 Vasos Coral en la mesa
+                {
+                    itemId: 'vaso-coral',
+                    tag: 'path',
+                    attrs: { d: 'M 188 448 A 57 26 0 1 1 302 456 L 281 558 C 266 574, 224 574, 209 556 Z' },
+                    labelPos: { x: 37, y: 41 }
+                },
+                {
+                    itemId: 'vaso-coral',
+                    tag: 'path',
+                    attrs: { d: 'M 380 282 C 405 268, 448 270, 462 284 L 446 380 C 428 390, 405 388, 396 384 Z' }
+                },
+                {
+                    itemId: 'vaso-coral',
+                    tag: 'path',
+                    attrs: { d: 'M 424 158 C 446 148, 474 150, 482 162 L 470 232 C 458 238, 448 236, 442 235 Z' }
+                }
+            ]
+        },
     ];
 
     const setupLookbookCarousel = () => {
@@ -2354,20 +2771,459 @@ const initFestiveCarousel = () => {
         if (dotsContainer) dotsContainer.innerHTML = '';
 
         const lightbox = document.getElementById('lookbook-lightbox');
+        const lbCanvas = document.getElementById('lookbook-lightbox-canvas');
         const lbImg = document.getElementById('lookbook-lightbox-img');
+        const lbSvg = document.getElementById('lookbook-lightbox-svg');
+        const lbFloatingTag = document.getElementById('lookbook-lightbox-floating-tag');
         const lbCaption = document.getElementById('lookbook-lightbox-caption');
+        const lbSub = document.getElementById('lookbook-lightbox-sub');
+        const lbMasterAction = document.getElementById('lookbook-lightbox-master-action');
+        const lbPiecesLabel = document.getElementById('lookbook-lightbox-pieces-label');
+        const lbPiecesTrack = document.getElementById('lookbook-lightbox-pieces');
         const lbClose = document.getElementById('lookbook-lightbox-close');
         const lbPrev = document.getElementById('lookbook-lightbox-prev');
         const lbNext = document.getElementById('lookbook-lightbox-next');
         let lbIdx = 0;
+        let selectedItemId = null;
+        let hoveredItemId = null;
+
+        const getMesaCatalogItems = (mesa) => {
+            if (!mesa || !Array.isArray(mesa.items)) return [];
+            return mesa.items
+                .map(id => CATALOG_ITEMS.find(item => item.id === id))
+                .filter(Boolean);
+        };
+
+        const createSvgGeoElement = (contour, extraClass = '') => {
+            const NS = 'http://www.w3.org/2000/svg';
+            const el = document.createElementNS(NS, contour.tag || 'ellipse');
+            if (contour.attrs) {
+                Object.entries(contour.attrs).forEach(([k, v]) => el.setAttribute(k, String(v)));
+            }
+            if (extraClass) el.setAttribute('class', extraClass);
+            return el;
+        };
+
+        // Sincroniza el estado visual (Spotlight oscurecido + trazo blanco + resaltado en la lista)
+        const syncInteractiveHighlight = (scrollToCard = false) => {
+            const activeId = hoveredItemId || selectedItemId;
+            const m = LOOKBOOK_MESAS[lbIdx];
+
+            if (lbSvg) {
+                lbSvg.classList.toggle('has-focus', Boolean(activeId));
+                lbSvg.querySelectorAll('.lb-contour-group').forEach(g => {
+                    const id = g.getAttribute('data-item-id');
+                    g.classList.toggle('is-hovered', id === hoveredItemId);
+                    g.classList.toggle('is-selected', id === selectedItemId);
+                    g.classList.toggle('is-active', id === activeId);
+                });
+                lbSvg.querySelectorAll('.lb-mask-cutout').forEach(cut => {
+                    const id = cut.getAttribute('data-item-id');
+                    cut.classList.toggle('is-active', id === activeId);
+                });
+            }
+
+            if (lbFloatingTag && m) {
+                const contour = (m.contours || []).find(c => c.itemId === activeId);
+                const item = CATALOG_ITEMS.find(i => i.id === activeId);
+                if (contour && item && contour.labelPos) {
+                    const weightGrams = Math.round((item.weight || 0) * 1000);
+                    lbFloatingTag.innerHTML = `<span class="lb-float-star">✦</span> <span>${item.shortName || item.name}</span> <small>${weightGrams}g</small>`;
+                    lbFloatingTag.style.left = `${contour.labelPos.x}%`;
+                    lbFloatingTag.style.top = `${contour.labelPos.y}%`;
+                    lbFloatingTag.classList.add('is-visible');
+                } else {
+                    lbFloatingTag.classList.remove('is-visible');
+                }
+            }
+
+            if (lbPiecesTrack) {
+                lbPiecesTrack.querySelectorAll('.lookbook-piece-card').forEach(card => {
+                    const id = card.getAttribute('data-item-id');
+                    const isFocused = id === activeId;
+                    const isLocked = id === selectedItemId;
+                    card.classList.toggle('is-highlighted', isFocused);
+                    card.classList.toggle('is-selected-piece', isLocked);
+                    if (scrollToCard && isLocked) {
+                        card.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+                    }
+                });
+            }
+        };
+
+        // Renderiza las siluetas SVG sobre la foto de la mesa con máscara de oscurecimiento Spotlight
+        const renderTableContours = () => {
+            const m = LOOKBOOK_MESAS[lbIdx];
+            if (!lbSvg || !m) return;
+
+            const vb = m.viewBox || '0 0 1000 1000';
+            const [, , vbW, vbH] = vb.split(' ').map(Number);
+            lbSvg.setAttribute('viewBox', vb);
+            if (lbCanvas && m.aspectRatio) {
+                lbCanvas.style.aspectRatio = m.aspectRatio;
+            }
+
+            const NS = 'http://www.w3.org/2000/svg';
+            lbSvg.innerHTML = '';
+
+            const defs = document.createElementNS(NS, 'defs');
+            const mask = document.createElementNS(NS, 'mask');
+            const maskId = `lb-spotlight-mask-${lbIdx}`;
+            mask.setAttribute('id', maskId);
+
+            // Base blanca de la máscara = oscurece el resto de la mesa cuando hay foco
+            const maskBg = document.createElementNS(NS, 'rect');
+            maskBg.setAttribute('x', '0');
+            maskBg.setAttribute('y', '0');
+            maskBg.setAttribute('width', String(vbW || 1000));
+            maskBg.setAttribute('height', String(vbH || 1000));
+            maskBg.setAttribute('fill', 'white');
+            mask.appendChild(maskBg);
+
+            // Agujeros negros de la máscara = dejan iluminada al 100% la pieza activa
+            (m.contours || []).forEach(contour => {
+                const cutout = createSvgGeoElement(contour, 'lb-mask-cutout');
+                cutout.setAttribute('data-item-id', contour.itemId);
+                cutout.setAttribute('fill', 'black');
+                mask.appendChild(cutout);
+            });
+
+            defs.appendChild(mask);
+            lbSvg.appendChild(defs);
+
+            // Capa de oscurecimiento suave (Spotlight) sobre el resto de la mesa
+            const dimRect = document.createElementNS(NS, 'rect');
+            dimRect.setAttribute('x', '0');
+            dimRect.setAttribute('y', '0');
+            dimRect.setAttribute('width', String(vbW || 1000));
+            dimRect.setAttribute('height', String(vbH || 1000));
+            dimRect.setAttribute('class', 'lb-spotlight-dim');
+            dimRect.setAttribute('mask', `url(#${maskId})`);
+            dimRect.addEventListener('click', (e) => {
+                e.stopPropagation();
+                selectedItemId = null;
+                hoveredItemId = null;
+                syncInteractiveHighlight(false);
+            });
+            lbSvg.appendChild(dimRect);
+
+            // Siluetas interactivas (ordenadas de abajo hacia arriba para platos apilados)
+            (m.contours || []).forEach((contour, cIdx) => {
+                const item = CATALOG_ITEMS.find(i => i.id === contour.itemId);
+                const g = document.createElementNS(NS, 'g');
+                g.setAttribute('class', 'lb-contour-group is-intro');
+                g.setAttribute('data-item-id', contour.itemId);
+                g.style.setProperty('--intro-delay', `${cIdx * 90}ms`);
+
+                // Halo cálido exterior (Mostaza Claro #F4D381)
+                const glowShape = createSvgGeoElement(contour, 'lb-contour-glow');
+                glowShape.setAttribute('pathLength', '100');
+
+                // Línea blanca nítida que bordea el artículo (#FAF8F5)
+                const strokeShape = createSvgGeoElement(contour, 'lb-contour-stroke');
+                strokeShape.setAttribute('pathLength', '100');
+
+                // Área de detección (hit target) que permite distinguir plato de postre vs ala del plato principal debajo
+                const hitShape = createSvgGeoElement(contour, 'lb-contour-hit');
+                if (item) {
+                    hitShape.setAttribute('aria-label', item.name);
+                }
+
+                g.addEventListener('mouseenter', () => {
+                    hoveredItemId = contour.itemId;
+                    syncInteractiveHighlight(false);
+                });
+
+                g.addEventListener('mouseleave', () => {
+                    if (hoveredItemId === contour.itemId) {
+                        hoveredItemId = null;
+                        syncInteractiveHighlight(false);
+                    }
+                });
+
+                g.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    selectedItemId = (selectedItemId === contour.itemId) ? null : contour.itemId;
+                    syncInteractiveHighlight(true);
+                });
+
+                g.appendChild(glowShape);
+                g.appendChild(strokeShape);
+                g.appendChild(hitShape);
+                lbSvg.appendChild(g);
+            });
+
+            // Quitar clase de destello de bienvenida tras 1.2s
+            setTimeout(() => {
+                if (lbSvg) {
+                    lbSvg.querySelectorAll('.lb-contour-group.is-intro').forEach(el => el.classList.remove('is-intro'));
+                }
+            }, 1300);
+        };
+
+        const adjustSingleItemInBasket = (catalogItem, delta, sourceEl = null) => {
+            if (!catalogItem || !delta) return;
+            const rate = getRateForCategory(catalogItem.category);
+            const unitPrice = (catalogItem.weight || 0.5) * rate;
+            const existingIdx = basket.findIndex(b => b.id === catalogItem.id);
+
+            if (existingIdx > -1) {
+                basket[existingIdx].qty = (basket[existingIdx].qty || 1) + delta;
+                if (basket[existingIdx].qty <= 0) {
+                    basket.splice(existingIdx, 1);
+                } else {
+                    basket[existingIdx].rate = rate;
+                    basket[existingIdx].price = unitPrice;
+                }
+            } else if (delta > 0) {
+                basket.push({
+                    id: catalogItem.id,
+                    name: catalogItem.name,
+                    shortName: catalogItem.shortName || catalogItem.name,
+                    category: catalogItem.category,
+                    weight: catalogItem.weight,
+                    weightFormatted: catalogItem.weight >= 1 ? `${catalogItem.weight.toFixed(2)} kg` : `${Math.round(catalogItem.weight * 1000)}g`,
+                    rate: rate,
+                    price: unitPrice,
+                    priceFormatted: `$${unitPrice.toFixed(2)}`,
+                    pricingType: 'weight',
+                    img: catalogItem.img,
+                    qty: delta
+                });
+            }
+
+            if (delta > 0) {
+                triggerScaleAnimation();
+                if (sourceEl) createHeartParticle(sourceEl);
+            }
+            saveBasket();
+            updateWishlistUI();
+            if (typeof updateScale === 'function') updateScale();
+            if (typeof renderAlacenaShelves === 'function') renderAlacenaShelves();
+            renderLookbookTray();
+        };
+
+        const adjustWholeMesaInBasket = (mesa, delta, sourceEl = null) => {
+            const mesaItems = getMesaCatalogItems(mesa);
+            if (!mesaItems.length || !delta) return;
+
+            mesaItems.forEach((catalogItem) => {
+                const rate = getRateForCategory(catalogItem.category);
+                const unitPrice = (catalogItem.weight || 0.5) * rate;
+                const existingIdx = basket.findIndex(b => b.id === catalogItem.id);
+
+                if (existingIdx > -1) {
+                    basket[existingIdx].qty = (basket[existingIdx].qty || 1) + delta;
+                    if (basket[existingIdx].qty <= 0) {
+                        basket.splice(existingIdx, 1);
+                    } else {
+                        basket[existingIdx].rate = rate;
+                        basket[existingIdx].price = unitPrice;
+                    }
+                } else if (delta > 0) {
+                    basket.push({
+                        id: catalogItem.id,
+                        name: catalogItem.name,
+                        shortName: catalogItem.shortName || catalogItem.name,
+                        category: catalogItem.category,
+                        weight: catalogItem.weight,
+                        weightFormatted: catalogItem.weight >= 1 ? `${catalogItem.weight.toFixed(2)} kg` : `${Math.round(catalogItem.weight * 1000)}g`,
+                        rate: rate,
+                        price: unitPrice,
+                        priceFormatted: `$${unitPrice.toFixed(2)}`,
+                        pricingType: 'weight',
+                        img: catalogItem.img,
+                        qty: delta
+                    });
+                }
+            });
+
+            if (delta > 0) {
+                triggerScaleAnimation();
+                if (sourceEl) createHeartParticle(sourceEl);
+            }
+            saveBasket();
+            updateWishlistUI();
+            if (typeof updateScale === 'function') updateScale();
+            if (typeof renderAlacenaShelves === 'function') renderAlacenaShelves();
+            renderLookbookTray();
+        };
+
+        const renderLookbookTray = () => {
+            const m = LOOKBOOK_MESAS[lbIdx];
+            if (!m) return;
+            const mesaItems = getMesaCatalogItems(m);
+
+            // Cantidad de juegos completos de esta mesa actualmente en la balanza
+            const fullSetsCount = mesaItems.length > 0
+                ? Math.min(...mesaItems.map(ci => {
+                    const found = basket.find(b => b.id === ci.id);
+                    return found ? (found.qty || 0) : 0;
+                }))
+                : 0;
+
+            const totalMesaWeight = mesaItems.reduce((acc, ci) => acc + (ci.weight || 0), 0);
+
+            if (lbPiecesLabel) {
+                lbPiecesLabel.innerHTML = `Piezas que arman esta mesa <span class="lookbook-pieces-meta">(${mesaItems.length} ${mesaItems.length === 1 ? 'pieza' : 'piezas'} · ${totalMesaWeight.toFixed(2)} kg el juego)</span>`;
+            }
+
+            if (lbMasterAction) {
+                if (fullSetsCount <= 0) {
+                    lbMasterAction.innerHTML = `
+                        <button type="button" class="lookbook-master-btn" id="lookbook-master-add-btn" aria-label="Pesar toda esta mesa en mi balanza">
+                            <span class="lookbook-master-btn__main">
+                                ${CARD_BASCULA_SVG}
+                                <span>Pesar toda esta mesa</span>
+                            </span>
+                            <span class="lookbook-master-btn__meta">${mesaItems.length} ${mesaItems.length === 1 ? 'pieza' : 'piezas'} · ${totalMesaWeight.toFixed(2)} kg</span>
+                        </button>
+                    `;
+                    const masterAddBtn = document.getElementById('lookbook-master-add-btn');
+                    if (masterAddBtn) {
+                        masterAddBtn.addEventListener('click', (e) => {
+                            e.stopPropagation();
+                            adjustWholeMesaInBasket(m, 1, masterAddBtn);
+                        });
+                    }
+                } else {
+                    const activeMesaPieces = mesaItems.length * fullSetsCount;
+                    const activeMesaWeight = totalMesaWeight * fullSetsCount;
+
+                    lbMasterAction.innerHTML = `
+                        <div class="lookbook-master-panel" role="group" aria-label="Resumen de mesa en balanza">
+                            <div class="lookbook-master-panel__top">
+                                <div class="lookbook-master-panel__stats">
+                                    <span class="lookbook-master-panel__eyebrow">✓ Mesa cargada en tu balanza</span>
+                                    <div class="lookbook-master-panel__metrics">
+                                        <span class="lookbook-master-metric">
+                                            <strong>${activeMesaPieces}</strong> ${activeMesaPieces === 1 ? 'pieza' : 'piezas'}
+                                        </span>
+                                        <span class="lookbook-master-metric-sep" aria-hidden="true">·</span>
+                                        <span class="lookbook-master-metric lookbook-master-metric--weight">
+                                            <strong>${activeMesaWeight.toFixed(2)} kg</strong>
+                                        </span>
+                                    </div>
+                                </div>
+                                <div class="lookbook-master-counter__controls" aria-label="Cantidad de juegos de esta mesa">
+                                    <button type="button" class="lookbook-master-qty-btn" id="lookbook-master-dec" aria-label="Restar 1 juego de esta mesa">−</button>
+                                    <span class="lookbook-master-qty-val" title="Juegos de mesa">${fullSetsCount} ${fullSetsCount === 1 ? 'mesa' : 'mesas'}</span>
+                                    <button type="button" class="lookbook-master-qty-btn" id="lookbook-master-inc" aria-label="Sumar 1 juego más de esta mesa">+</button>
+                                </div>
+                            </div>
+                            <a href="catalogo.html" class="lookbook-master-panel__cta">
+                                ${CARD_BASCULA_SVG}
+                                <span>Ver selección y simular en nuestra <strong>Báscula Web</strong></span>
+                                <span class="lookbook-master-panel__arrow" aria-hidden="true">→</span>
+                            </a>
+                        </div>
+                    `;
+                    const decBtn = document.getElementById('lookbook-master-dec');
+                    const incBtn = document.getElementById('lookbook-master-inc');
+                    if (decBtn) {
+                        decBtn.addEventListener('click', (e) => {
+                            e.stopPropagation();
+                            adjustWholeMesaInBasket(m, -1, decBtn);
+                        });
+                    }
+                    if (incBtn) {
+                        incBtn.addEventListener('click', (e) => {
+                            e.stopPropagation();
+                            adjustWholeMesaInBasket(m, 1, incBtn);
+                        });
+                    }
+                }
+            }
+
+            if (lbPiecesTrack) {
+                lbPiecesTrack.innerHTML = '';
+                mesaItems.forEach((item) => {
+                    const inBasket = basket.find(b => b.id === item.id);
+                    const qty = inBasket ? (inBasket.qty || 0) : 0;
+                    const rate = getRateForCategory(item.category);
+                    const weightGrams = Math.round((item.weight || 0) * 1000);
+
+                    const pieceCard = document.createElement('div');
+                    pieceCard.className = `lookbook-piece-card${qty > 0 ? ' is-in-scale' : ''}`;
+                    pieceCard.setAttribute('data-item-id', item.id);
+                    pieceCard.innerHTML = `
+                        <span class="lookbook-piece-card__selected-pill" aria-hidden="true">✦ En la mesa</span>
+                        <div class="lookbook-piece-card__figure">
+                            ${qty > 0 ? `<span class="lookbook-piece-card__badge" aria-label="${qty} en balanza">×${qty}</span>` : ''}
+                            <img src="${item.img}" alt="${item.name}" class="lookbook-piece-card__img" loading="lazy" decoding="async" width="160" height="160">
+                            <span class="lookbook-piece-card__shadow" aria-hidden="true"></span>
+                        </div>
+                        <div class="lookbook-piece-card__info">
+                            <span class="lookbook-piece-card__name" title="${item.name}">${item.shortName || item.name}</span>
+                            <span class="lookbook-piece-card__meta">${weightGrams}g · $${rate.toFixed(2)}/kg</span>
+                        </div>
+                        <div class="lookbook-piece-card__actions">
+                            ${qty <= 0 ? `
+                                <button type="button" class="lookbook-piece-add-btn" data-piece-action="inc" aria-label="Pesar ${item.name}">
+                                    + Pesar
+                                </button>
+                            ` : `
+                                <div class="lookbook-piece-qty-group">
+                                    <button type="button" class="lookbook-piece-qty-btn" data-piece-action="dec" aria-label="Quitar 1 ${item.name}">−</button>
+                                    <span class="lookbook-piece-qty-val">${qty}</span>
+                                    <button type="button" class="lookbook-piece-qty-btn" data-piece-action="inc" aria-label="Sumar 1 ${item.name}">+</button>
+                                </div>
+                            `}
+                        </div>
+                    `;
+
+                    // Conexión Bidireccional: pasar el mouse o hacer clic en la lista ilumina la pieza en la foto
+                    pieceCard.addEventListener('mouseenter', () => {
+                        hoveredItemId = item.id;
+                        syncInteractiveHighlight(false);
+                    });
+
+                    pieceCard.addEventListener('mouseleave', () => {
+                        if (hoveredItemId === item.id) {
+                            hoveredItemId = null;
+                            syncInteractiveHighlight(false);
+                        }
+                    });
+
+                    pieceCard.addEventListener('click', (e) => {
+                        if (e.target.closest('[data-piece-action]')) return;
+                        selectedItemId = (selectedItemId === item.id) ? null : item.id;
+                        syncInteractiveHighlight(false);
+                    });
+
+                    pieceCard.querySelectorAll('[data-piece-action]').forEach(btn => {
+                        btn.addEventListener('click', (e) => {
+                            e.stopPropagation();
+                            const act = btn.getAttribute('data-piece-action');
+                            adjustSingleItemInBasket(item, act === 'inc' ? 1 : -1, btn);
+                        });
+                    });
+
+                    lbPiecesTrack.appendChild(pieceCard);
+                });
+            }
+
+            syncInteractiveHighlight(false);
+        };
+
+        window._refreshLookbookTray = () => {
+            if (lightbox && lightbox.classList.contains('is-open')) {
+                renderLookbookTray();
+            }
+        };
 
         const openLightbox = (idx) => {
             if (!lightbox || !lbImg) return;
             lbIdx = (idx + LOOKBOOK_MESAS.length) % LOOKBOOK_MESAS.length;
+            selectedItemId = null;
+            hoveredItemId = null;
             const m = LOOKBOOK_MESAS[lbIdx];
             lbImg.src = m.img;
             lbImg.alt = `${m.title} — ${m.sub}`;
-            if (lbCaption) lbCaption.textContent = `${m.title} · ${m.sub}`;
+            if (lbCaption) lbCaption.textContent = m.title;
+            if (lbSub) lbSub.textContent = m.sub;
+            renderTableContours();
+            renderLookbookTray();
             lightbox.classList.add('is-open');
             lightbox.setAttribute('aria-hidden', 'false');
             document.body.style.overflow = 'hidden';
@@ -2387,7 +3243,9 @@ const initFestiveCarousel = () => {
             if (lbNext) lbNext.addEventListener('click', () => openLightbox(lbIdx + 1));
             if (lightbox) {
                 lightbox.addEventListener('click', (e) => {
-                    if (e.target === lightbox) closeLightbox();
+                    if (e.target === lightbox || e.target.classList.contains('lookbook-lightbox__stage')) {
+                        closeLightbox();
+                    }
                 });
             }
             document.addEventListener('keydown', (e) => {
@@ -2403,11 +3261,11 @@ const initFestiveCarousel = () => {
             card.className = 'lookbook-mesa-card';
             card.setAttribute('tabindex', '0');
             card.setAttribute('role', 'button');
-            card.setAttribute('aria-label', `Ampliar ${mesa.title}`);
+            card.setAttribute('aria-label', `Ver mesa ${mesa.title}`);
             card.innerHTML = `
                 <div class="lookbook-mesa-media">
                     <img src="${mesa.img}" alt="${mesa.title} — BasKula" class="lookbook-mesa-img" loading="lazy" decoding="async" draggable="false" width="800" height="820">
-                    <span class="lookbook-mesa-zoom" aria-hidden="true"><i data-lucide="maximize-2"></i> Ampliar</span>
+                    <span class="lookbook-mesa-zoom" aria-hidden="true">✦ Ver mesa</span>
                 </div>
                 <div class="lookbook-mesa-caption">
                     <span class="lookbook-mesa-title">${mesa.title}</span>
@@ -3280,6 +4138,9 @@ function updateWishlistUI() {
                 lucide.createIcons();
             }
         }
+    }
+    if (typeof window._refreshLookbookTray === 'function') {
+        window._refreshLookbookTray();
     }
 };
 

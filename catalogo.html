@@ -152,14 +152,6 @@
 
     <!-- Interactive Scale Simulator Section -->
     <section id="simulador" class="section-container simulator-section-wrapper">
-        <div class="section-header simulator-compact-header">
-            <span class="section-tag">Estantería web</span>
-            <h2>Probá nuestra báscula online!</h2>
-            <p class="section-subtitle">Jugá a armar tus favoritos en nuestra báscula web.<br>
-                <strong>¡Hablá con nuestro equipo para reservar tus piezas preferidas y retirarlas en nuestra tienda de Punta Piedras!</strong>
-            </p>
-        </div>
-
         <div class="simulator-layout">
             <!-- Left / Top: Alacena Boutique BasKula -->
             <div class="boutique-alacena" id="boutique-alacena">
@@ -178,11 +170,10 @@
                         <div class="alacena-lamp-glow"></div>
                     </div>
 
-                    <!-- Cartel de Marca Enmarcado -->
+                    <!-- Cartel de Marca Enmarcado en Madera y Crema con Logo Oficial -->
                     <div class="alacena-brand-sign" aria-label="BasKula cerámica por Kilo">
                         <div class="alacena-brand-sign-inner">
-                            <span class="alacena-sign-title">BasKula</span>
-                            <span class="alacena-sign-subtitle">cerámica por Kilo</span>
+                            <img src="images/logo.png" alt="BasKula — cerámica por Kilo" class="alacena-sign-logo" width="180" height="64" decoding="async">
                         </div>
                     </div>
                 </div>
@@ -265,6 +256,9 @@
                                 <rect x="57" y="80" width="7" height="28" fill="#5C3A21"/>
                             </svg>
                         </div>
+                        <div class="alacena-decor-k" aria-hidden="true">
+                            <img src="images/adorno-k-baskula.webp" alt="" width="64" height="64" loading="lazy" decoding="async" draggable="false">
+                        </div>
                         <!-- Renderizado dinámico por estantes en app.js -->
                         <div class="alacena-shelves-stage" id="alacena-shelves-stage"></div>
                     </div>
@@ -278,6 +272,13 @@
 
             <!-- Right / Bottom Fixed Dock on Mobile: Báscula Viva + Visor Integrado -->
             <div class="scale-dashboard-container" id="scale-dashboard">
+                <div class="section-header simulator-compact-header">
+                    <span class="section-tag">Estantería web</span>
+                    <h2>Probá nuestra báscula online!</h2>
+                    <p class="section-subtitle">Jugá a armar tus favoritos en nuestra báscula web.<br>
+                        <strong>¡Hablá con nuestro equipo para reservar tus piezas preferidas y retirarlas en nuestra tienda de Punta Piedras!</strong>
+                    </p>
+                </div>
                 <div class="scale-console-card">
                     <!-- Columna / Bloque Izquierdo: La Báscula Física + Selector de Épocas -->
                     <div class="scale-visual-stage">
@@ -288,9 +289,8 @@
                             </button>
 
                             <div class="analog-scale" id="analog-scale-widget" data-scale-style="classic">
-                                <!-- Platillo superior móvil que baja con rebote y apila las cerámicas -->
+                                <!-- Platillo superior móvil que baja con rebote -->
                                 <div class="scale-tray-assembly" id="scale-tray-assembly">
-                                    <div class="scale-stacked-items" id="scale-stacked-items" aria-hidden="true"></div>
                                     <img src="images/scale-tray.webp" alt="Platillo de la báscula" class="scale-tray-img"
                                         id="scale-tray-img" width="1024" height="898" draggable="false">
                                 </div>
@@ -306,11 +306,17 @@
                                         <div class="dial-glass-glare"></div>
                                     </div>
                                     <!-- Visor LED vivo para báscula digital moderna -->
-                                    <div class="scale-digital-screen" id="scale-digital-screen" aria-hidden="true">
+                                    <div class="scale-digital-screen scale-digital-screen--weight" id="scale-digital-screen" aria-hidden="true">
                                         <span class="digital-screen-val" id="scale-digital-val">0.00</span>
                                         <span class="digital-screen-unit">kg</span>
                                     </div>
+                                    <div class="scale-digital-screen scale-digital-screen--total" id="scale-digital-total-screen" aria-hidden="true">
+                                        <span class="digital-screen-val digital-screen-val--total" id="scale-digital-total">$0.00</span>
+                                    </div>
                                 </div>
+
+                                <!-- Piezas apiladas por delante sobre el platillo de cada báscula -->
+                                <div class="scale-stacked-items" id="scale-stacked-items" aria-hidden="true"></div>
                             </div>
 
                             <button type="button" class="scale-nav-arrow scale-nav-arrow--next" id="scale-next-btn"

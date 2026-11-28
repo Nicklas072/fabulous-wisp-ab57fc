@@ -936,7 +936,8 @@ body.drawer-open {
         background-size: 104px 55px !important; /* proportional stripes on mobile */
     }
 
-    .main-header {
+    .main-header,
+    body:not(.has-hero) .main-header {
         top: 48px !important; /* match mobile awning touch line */
     }
 
@@ -3868,29 +3869,33 @@ body.drawer-open {
 /* --- Interactive Simulator Section (Alacena Boutique + Báscula Viva) --- */
 .simulator-section-wrapper {
     background-color: transparent;
-    padding-top: 28px;
-    padding-bottom: 50px;
+    padding-top: 16px;
+    padding-bottom: 44px;
 }
 
 .simulator-compact-header {
-    margin: 0 auto 28px auto;
-    max-width: 820px;
-    text-align: center;
+    margin: 0 0 16px 0;
+    max-width: 100%;
+    text-align: left;
 }
 
 .simulator-compact-header .section-tag {
     color: #C28B17;
     text-shadow: 0 0 14px rgba(244, 211, 129, 0.45);
+    margin-bottom: 4px;
 }
 
 .simulator-compact-header h2 {
+    font-size: clamp(1.45rem, 2vw, 1.85rem);
+    line-height: 1.15;
     margin-bottom: 8px;
 }
 
 .simulator-compact-header .section-subtitle {
-    margin-left: auto;
-    margin-right: auto;
-    max-width: 680px;
+    margin: 0;
+    max-width: 100%;
+    font-size: 0.9rem;
+    line-height: 1.45;
 }
 
 .simulator-layout {
@@ -3962,50 +3967,57 @@ body.drawer-open {
     z-index: 2;
     width: min(94%, 620px);
     margin: 0 auto;
-    padding: 0;
-    background: transparent;
-    border-radius: 6px 6px 2px 2px;
+    padding: 14px;
+    background-color: #8B5A2B;
+    background-image:
+        radial-gradient(circle at 7px 7px, #3E220D 2.4px, rgba(226, 167, 39, 0.45) 3px, transparent 3.4px),
+        radial-gradient(circle at calc(100% - 7px) 7px, #3E220D 2.4px, rgba(226, 167, 39, 0.45) 3px, transparent 3.4px),
+        radial-gradient(circle at 7px calc(100% - 7px), #3E220D 2.4px, rgba(226, 167, 39, 0.45) 3px, transparent 3.4px),
+        radial-gradient(circle at calc(100% - 7px) calc(100% - 7px), #3E220D 2.4px, rgba(226, 167, 39, 0.45) 3px, transparent 3.4px),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='32'%3E%3Cfilter id='gw'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.018 0.42' numOctaves='3' seed='4'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.16  0 0 0 0 0.07  0 0 0 0 0.01  0 0 0 0.65 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23gw)'/%3E%3C/svg%3E"),
+        linear-gradient(180deg, #AA723E 0%, #8B5A2B 48%, #5C3A21 100%);
+    background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 220px 32px, 100% 100%;
+    border: 2px solid #5C3A21;
+    border-radius: 10px 10px 3px 3px;
     box-shadow:
-        0 6px 16px rgba(45, 24, 8, 0.12),
-        0 1px 3px rgba(45, 24, 8, 0.08);
+        0 12px 24px rgba(45, 24, 8, 0.3),
+        inset 0 1.5px 0 rgba(255, 244, 220, 0.5),
+        inset 0 -3px 5px rgba(34, 18, 6, 0.52);
 }
 
 .alacena-brand-sign-inner {
     position: relative;
-    background:
-        radial-gradient(circle at 8px 8px, #8B5A2B 1.6px, transparent 2px),
-        radial-gradient(circle at calc(100% - 8px) 8px, #8B5A2B 1.6px, transparent 2px),
-        radial-gradient(circle at 8px calc(100% - 8px), #8B5A2B 1.6px, transparent 2px),
-        radial-gradient(circle at calc(100% - 8px) calc(100% - 8px), #8B5A2B 1.6px, transparent 2px),
-        linear-gradient(180deg, #FFFDF9 0%, #FAF8F5 55%, #F2ECE0 100%);
-    border: 1.5px solid #5C3A21;
-    outline: 1px solid rgba(226, 167, 39, 0.55);
+    background-color: #EFE0C6;
+    background-image:
+        radial-gradient(circle at 10px 10px, #5C3A21 2.2px, rgba(226, 167, 39, 0.72) 2.8px, transparent 3.2px),
+        radial-gradient(circle at calc(100% - 10px) 10px, #5C3A21 2.2px, rgba(226, 167, 39, 0.72) 2.8px, transparent 3.2px),
+        radial-gradient(circle at 10px calc(100% - 10px), #5C3A21 2.2px, rgba(226, 167, 39, 0.72) 2.8px, transparent 3.2px),
+        radial-gradient(circle at calc(100% - 10px) calc(100% - 10px), #5C3A21 2.2px, rgba(226, 167, 39, 0.72) 2.8px, transparent 3.2px),
+        linear-gradient(180deg, transparent 49%, rgba(92, 58, 33, 0.22) 49.8%, rgba(255, 248, 232, 0.45) 50.6%, transparent 51.5%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='36'%3E%3Cfilter id='cw'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.016 0.38' numOctaves='3' seed='8'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.42  0 0 0 0 0.24  0 0 0 0 0.09  0 0 0 0.36 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23cw)'/%3E%3C/svg%3E"),
+        linear-gradient(180deg, #F5EAD7 0%, #EDE0C6 52%, #DFCAA6 100%);
+    background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 220px 36px, 100% 100%;
+    border: 2px solid #5C3A21;
+    outline: 1.5px solid rgba(226, 167, 39, 0.8);
     outline-offset: -5px;
-    border-radius: 6px 6px 2px 2px;
-    padding: 16px 32px 12px 32px;
+    border-radius: 5px 5px 2px 2px;
+    padding: 15px 28px 12px 28px;
     display: flex;
-    flex-direction: column;
     align-items: center;
-    text-align: center;
-    box-shadow: inset 0 0 22px rgba(244, 211, 129, 0.24);
+    justify-content: center;
+    box-shadow:
+        inset 0 3px 10px rgba(92, 58, 33, 0.32),
+        inset 0 0 22px rgba(244, 211, 129, 0.25);
 }
 
-.alacena-sign-title {
-    font-family: var(--font-heading);
-    font-size: 1.85rem;
-    font-weight: 700;
-    line-height: 1.05;
-    letter-spacing: 0.03em;
-    color: #222222;
-}
-
-.alacena-sign-subtitle {
-    font-family: var(--font-body);
-    font-size: 0.74rem;
-    font-weight: 600;
-    letter-spacing: 0.12em;
-    color: #444444;
-    margin-top: 3px;
+.alacena-sign-logo {
+    height: 58px;
+    width: auto;
+    max-width: 100%;
+    object-fit: contain;
+    display: block;
+    filter: drop-shadow(0 1px 0 rgba(255, 255, 255, 0.65));
+    user-select: none;
 }
 
 /* Marco del Mueble en Madera Mostaza-Roble (#E2A727 / #C28B17 / #8B5A2B) */
@@ -4053,25 +4065,33 @@ body.drawer-open {
 
 @media (max-width: 768px) {
     .alacena-lamp {
-        display: none;
+        display: flex;
+        margin-bottom: -10px;
+    }
+
+    .alacena-lamp-svg {
+        width: 62px;
+        height: 32px;
+    }
+
+    .alacena-lamp-glow {
+        top: 24px;
+        width: 200px;
+        height: 68px;
     }
 
     .alacena-brand-sign {
         width: 96%;
         margin: 0 auto;
+        padding: 5px;
     }
 
     .alacena-brand-sign-inner {
-        padding: 8px 20px 8px 20px;
+        padding: 8px 18px 7px 18px;
     }
 
-    .alacena-sign-title {
-        font-size: 1.25rem;
-    }
-
-    .alacena-sign-subtitle {
-        font-size: 0.64rem;
-        letter-spacing: 0.12em;
+    .alacena-sign-logo {
+        height: 40px;
     }
 
     .alacena-cabinet-lintel {
@@ -4085,14 +4105,21 @@ body.drawer-open {
     }
 }
 
-/* Barra de Tarifas y Filtros debajo del toldo, dentro del marco del mueble */
+/* Barra de Tarifas y Filtros debajo del toldo, en madera lavada crema con veta */
 .alacena-cornice {
-    background: rgba(250, 248, 245, 0.94);
+    background-color: #EFE0C6;
+    background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='36'%3E%3Cfilter id='cw2'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.016 0.36' numOctaves='3' seed='12'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.42  0 0 0 0 0.24  0 0 0 0 0.09  0 0 0 0.28 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23cw2)'/%3E%3C/svg%3E"),
+        linear-gradient(180deg, #F5EAD7 0%, #EDE0C6 60%, #E2CFAF 100%);
+    background-size: 220px 36px, 100% 100%;
     padding: 20px 14px 12px 14px;
     border-left: 12px solid #C89236;
     border-right: 12px solid #C89236;
-    border-bottom: 1.5px solid rgba(194, 139, 23, 0.45);
-    box-shadow: inset 0 12px 18px -10px rgba(34, 20, 8, 0.28);
+    border-bottom: 3px solid #8B5A2B;
+    box-shadow:
+        inset 0 12px 18px -10px rgba(34, 20, 8, 0.32),
+        inset 0 -1px 0 rgba(226, 167, 39, 0.65),
+        0 4px 10px rgba(34, 18, 6, 0.22);
     color: #222222;
     position: relative;
     z-index: 5;
@@ -4127,31 +4154,41 @@ body.drawer-open {
     color: #222222;
 }
 
+/* Plaquita Pizarrita / Etiqueta de Almacén para Tarifas */
 .alacena-rate-badge {
-    font-size: 0.74rem;
-    color: #444444;
-    background: #FAF8F5;
-    border: 1px solid rgba(194, 139, 23, 0.45);
-    padding: 4px 12px;
-    border-radius: 999px;
-    box-shadow: 0 2px 6px rgba(45, 24, 8, 0.06);
+    position: relative;
+    font-size: 0.84rem;
+    color: #FAF8F5;
+    background-color: #222222;
+    background-image:
+        radial-gradient(circle at 8px 50%, #E2A727 1.6px, transparent 2.1px),
+        radial-gradient(circle at calc(100% - 8px) 50%, #E2A727 1.6px, transparent 2.1px),
+        linear-gradient(180deg, #2D2A26 0%, #1C1A17 100%);
+    border: 1.5px solid #E2A727;
+    padding: 7px 24px;
+    border-radius: 6px;
+    box-shadow:
+        0 3px 8px rgba(34, 18, 6, 0.24),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    letter-spacing: 0.015em;
 }
 
 .alacena-rate-badge strong {
-    color: #C28B17;
+    color: #F4D381;
     font-weight: 700;
 }
 
-/* Pestañas de Categoría Deslizables */
+/* Pestañas de Categoría Deslizables — Fichas Táctiles de Estantería */
 .alacena-filter-bar {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 7px;
+    flex-wrap: wrap;
+    gap: 10px;
     overflow-x: auto;
     scrollbar-width: none;
     -ms-overflow-style: none;
-    padding-bottom: 2px;
+    padding-bottom: 4px;
 }
 
 .alacena-filter-bar::-webkit-scrollbar {
@@ -4163,16 +4200,17 @@ body.drawer-open {
     display: inline-flex;
     align-items: baseline;
     gap: 5px;
-    padding: 6px 13px;
-    border-radius: 999px;
-    border: 1px solid rgba(92, 58, 33, 0.22);
-    background: #FAF8F5;
-    color: #444444;
+    padding: 5px 12px;
+    border-radius: 6px;
+    border: 1.5px solid #8B5A2B;
+    background: linear-gradient(180deg, #FAF8F5 0%, #EFE5D3 100%);
+    color: #222222;
     font-family: var(--font-body);
-    font-size: 0.78rem;
-    font-weight: 500;
+    font-size: 0.77rem;
+    font-weight: 600;
     cursor: pointer;
-    transition: all 0.22s ease;
+    box-shadow: 0 2px 0 #8B5A2B, 0 3px 6px rgba(34, 18, 6, 0.12);
+    transition: all 0.18s ease;
 }
 
 .alacena-filter-tab small {
@@ -4182,17 +4220,19 @@ body.drawer-open {
 }
 
 .alacena-filter-tab:hover {
-    border-color: #C28B17;
-    color: #222222;
-    background: rgba(244, 211, 129, 0.28);
+    border-color: #5C3A21;
+    background: linear-gradient(180deg, #FFFDF9 0%, #F4D381 100%);
+    transform: translateY(-1px);
+    box-shadow: 0 3px 0 #5C3A21, 0 4px 8px rgba(34, 18, 6, 0.16);
 }
 
 .alacena-filter-tab.active {
-    background: var(--color-mustard);
-    border-color: var(--color-mustard);
-    color: #181818;
+    background: linear-gradient(180deg, #F4D381 0%, #E2A727 100%);
+    border-color: #5C3A21;
+    color: #222222;
     font-weight: 700;
-    box-shadow: 0 3px 12px rgba(226, 167, 39, 0.35);
+    transform: translateY(1px);
+    box-shadow: 0 1px 0 #5C3A21, inset 0 1px 0 rgba(255, 252, 240, 0.55);
 }
 
 .alacena-filter-tab.active small {
@@ -4205,29 +4245,32 @@ body.drawer-open {
     flex: 1;
     background-color: #FAF8F5;
     background-image:
-        radial-gradient(ellipse at 50% 0%, rgba(255, 252, 242, 0.55) 0%, transparent 56%),
-        linear-gradient(180deg, rgba(34, 20, 8, 0.22) 0%, transparent 16%, transparent 86%, rgba(34, 20, 8, 0.2) 100%),
+        radial-gradient(ellipse at 50% 42%, rgba(255, 252, 244, 0.42) 0%, rgba(45, 24, 8, 0.14) 72%, rgba(34, 18, 6, 0.3) 100%),
+        radial-gradient(ellipse at 50% 0%, rgba(255, 252, 242, 0.48) 0%, transparent 56%),
+        linear-gradient(180deg, rgba(24, 12, 4, 0.34) 0%, transparent 18%, transparent 84%, rgba(24, 12, 4, 0.28) 100%),
         repeating-linear-gradient(
             90deg,
             rgba(34, 34, 34, 0.22) 0px,
-            rgba(34, 34, 34, 0.22) 22.5px,
-            rgba(250, 248, 245, 0.82) 22.5px,
-            rgba(250, 248, 245, 0.82) 45px
+            rgba(34, 34, 34, 0.22) 21px,
+            rgba(250, 248, 245, 0.84) 23px,
+            rgba(250, 248, 245, 0.84) 43px,
+            rgba(34, 34, 34, 0.22) 45px
         );
-    background-size: 100% 100%, 100% 100%, auto;
+    background-size: 100% 100%, 100% 100%, 100% 100%, auto;
     border-left: 12px solid #C89236;
     border-right: 12px solid #C89236;
     border-top: none;
     box-shadow:
-        inset 0 22px 34px -8px rgba(34, 20, 8, 0.38),
-        inset 16px 0 24px -10px rgba(45, 24, 8, 0.34),
-        inset -16px 0 24px -10px rgba(45, 24, 8, 0.34);
+        inset 0 28px 42px -10px rgba(24, 12, 4, 0.52),
+        inset 24px 0 36px -8px rgba(34, 18, 6, 0.48),
+        inset -24px 0 36px -8px rgba(34, 18, 6, 0.48),
+        inset 0 -18px 28px -10px rgba(24, 12, 4, 0.32);
     padding: 26px 14px 18px 14px;
     display: flex;
     flex-direction: column;
     justify-content: flex-start;
     position: relative;
-    max-height: 490px;
+    max-height: 640px;
     overflow-y: auto;
     overflow-x: hidden;
     scrollbar-width: thin;
@@ -4235,7 +4278,8 @@ body.drawer-open {
 }
 
 .alacena-decor-plant,
-.alacena-decor-lamp {
+.alacena-decor-lamp,
+.alacena-decor-k {
     position: absolute;
     pointer-events: none;
     user-select: none;
@@ -4259,17 +4303,48 @@ body.drawer-open {
     filter: drop-shadow(0 6px 10px rgba(34, 18, 6, 0.28));
 }
 
+.alacena-decor-k {
+    top: 34px;
+    left: 10px;
+    width: 58px;
+    height: 58px;
+    transform: rotate(-6deg);
+    filter: drop-shadow(0 5px 8px rgba(34, 18, 6, 0.26));
+}
+
+.alacena-interior.single-shelf-mode .alacena-decor-lamp {
+    display: none;
+}
+
 .alacena-decor-plant svg,
-.alacena-decor-lamp svg {
+.alacena-decor-lamp svg,
+.alacena-decor-k img {
     width: 100%;
     height: 100%;
     display: block;
+    object-fit: contain;
 }
 
 @media (max-width: 768px) {
-    .alacena-decor-plant,
+    .alacena-decor-plant {
+        width: 30px;
+        height: 34px;
+        top: 8px;
+        right: 4px;
+    }
+
     .alacena-decor-lamp {
-        display: none;
+        width: 38px;
+        height: 54px;
+        bottom: 4px;
+        left: 4px;
+    }
+
+    .alacena-decor-k {
+        width: 38px;
+        height: 38px;
+        top: 22px;
+        left: 6px;
     }
 
     .alacena-cornice {
@@ -4353,8 +4428,8 @@ body.drawer-open {
     border-bottom: 5px solid #5C3A21;
     border-radius: 3px;
     box-shadow:
-        0 18px 28px -6px rgba(34, 18, 6, 0.52),
-        0 6px 12px -2px rgba(34, 18, 6, 0.32);
+        0 26px 36px -6px rgba(24, 12, 4, 0.62),
+        0 10px 18px -2px rgba(24, 12, 4, 0.42);
     z-index: 2;
 }
 
@@ -4549,8 +4624,9 @@ body.drawer-open {
 /* Badge de cantidad presente en la balanza */
 .shelf-piece-tile .piece-qty-badge {
     position: absolute;
-    top: 6px;
-    right: 6px;
+    top: auto;
+    bottom: calc(52% * var(--piece-scale, 0.92));
+    right: 8%;
     background: var(--color-mustard);
     color: #181818;
     font-size: 0.68rem;
@@ -4705,7 +4781,7 @@ body.drawer-open {
     flex-direction: column;
     justify-content: space-between;
     gap: 16px;
-    height: 100%;
+    flex: 1;
     position: relative;
 }
 
@@ -4722,8 +4798,9 @@ body.drawer-open {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 8px;
+    gap: 12px;
     width: 100%;
+    padding: 36px 0 22px 0;
 }
 
 .scale-nav-arrow {
@@ -4806,15 +4883,17 @@ body.drawer-open {
     position: relative;
     width: 280px;
     height: 255px;
-    margin: 0;
+    margin: 0 26px;
     user-select: none;
     flex-shrink: 0;
+    transform: scale(1.22);
+    transform-origin: center center;
     transition: opacity 0.22s ease, transform 0.26s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 .analog-scale.scale-switching {
     opacity: 0.35;
-    transform: scale(0.95);
+    transform: scale(1.16);
 }
 
 /* Platillo Metálico Superior Móvil + Miniaturas Apiladas */
@@ -4850,46 +4929,147 @@ body.drawer-open {
 }
 
 .scale-stacked-items {
-    display: none !important;
+    position: absolute;
+    left: 50%;
+    bottom: 91.5%;
+    transform: translateX(-50%);
+    width: 62%;
+    height: 46px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    pointer-events: none;
+    z-index: 5;
+}
+
+.analog-scale[data-scale-style="retro"] .scale-stacked-items {
+    bottom: 79%;
+    width: 48%;
+}
+
+.analog-scale[data-scale-style="antique"] .scale-stacked-items {
+    bottom: 82%;
+    width: 58%;
+}
+
+.analog-scale[data-scale-style="rustic"] .scale-stacked-items {
+    bottom: 84%;
+    width: 50%;
+}
+
+.analog-scale[data-scale-style="digital"] .scale-stacked-items {
+    bottom: 74.5%;
+    width: 70%;
+}
+
+/* Micro-cabeceo elástico de resorte para balanzas antiguas al apoyar piezas */
+@keyframes scaleSpringRock {
+    0% { transform: scaleY(1) rotate(0deg); }
+    25% { transform: scaleY(0.978) rotate(-1.1deg); }
+    55% { transform: scaleY(1.006) rotate(0.7deg); }
+    80% { transform: scaleY(0.996) rotate(-0.3deg); }
+    100% { transform: scaleY(1) rotate(0deg); }
+}
+
+@keyframes stackImpactBounce {
+    0% { transform: translateX(-50%) translateY(0); }
+    28% { transform: translateX(-50%) translateY(4px); }
+    62% { transform: translateX(-50%) translateY(-1.5px); }
+    100% { transform: translateX(-50%) translateY(0); }
+}
+
+.analog-scale.scale-spring-rock .scale-body-wrap,
+.analog-scale.scale-spring-rock .scale-tray-assembly {
+    transform-origin: bottom center;
+    animation: scaleSpringRock 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.analog-scale.scale-spring-rock .scale-stacked-items {
+    animation: stackImpactBounce 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tray-stack-columns {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 6px;
+    width: 100%;
+}
+
+.tray-stack-col {
+    position: relative;
+    width: 42px;
+    height: 36px;
+    flex: 0 0 auto;
+}
+
+.tray-stack-col.cat-tazas,
+.tray-stack-col.cat-vasos {
+    width: 32px;
 }
 
 .tray-stacked-piece {
     position: absolute;
-    bottom: 18px;
+    bottom: 0;
     left: 50%;
-    width: 58px;
-    height: 26px;
+    width: 100%;
+    height: 100%;
     object-fit: contain;
-    transform: translate(calc(-50% + var(--stack-x, 0px)), var(--stack-y, 0px)) rotate(var(--stack-rot, 0deg));
-    filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.35));
-    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    object-position: center bottom;
+    transform: translate(-50%, var(--stack-y, 0px));
+    filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.34));
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.tray-stacked-piece.cat-tazas,
-.tray-stacked-piece.cat-vasos,
-.tray-stacked-piece.cat-bowls,
-.tray-stacked-piece.cat-ensaladeras {
-    width: 44px;
-    height: 36px;
+.tray-stack-count {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #222222;
+    color: #F4D381;
+    border: 1px solid #E2A727;
+    font-size: 0.56rem;
+    font-weight: 800;
+    padding: 1px 5px;
+    border-radius: 999px;
+    line-height: 1.1;
+    white-space: nowrap;
+    z-index: 10;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.35);
+}
+
+.tray-overflow-pill {
+    position: absolute;
+    right: -12px;
+    bottom: 2px;
+    background: rgba(34, 34, 34, 0.9);
+    color: #FAF8F5;
+    border: 1px solid rgba(226, 167, 39, 0.75);
+    font-size: 0.54rem;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 999px;
+    white-space: nowrap;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
 }
 
 @keyframes pieceDropIn {
     0% {
         opacity: 0;
-        transform: translate(calc(-50% + var(--stack-x, 0px)), calc(var(--stack-y, 0px) - 48px)) scale(1.25) rotate(-12deg);
+        transform: translate(-50%, calc(var(--stack-y, 0px) - 38px)) scale(1.18);
     }
     70% {
         opacity: 1;
-        transform: translate(calc(-50% + var(--stack-x, 0px)), calc(var(--stack-y, 0px) + 3px)) scale(0.96) rotate(var(--stack-rot, 0deg));
+        transform: translate(-50%, calc(var(--stack-y, 0px) + 2px)) scale(0.96);
     }
     100% {
         opacity: 1;
-        transform: translate(calc(-50% + var(--stack-x, 0px)), var(--stack-y, 0px)) scale(1) rotate(var(--stack-rot, 0deg));
+        transform: translate(-50%, var(--stack-y, 0px)) scale(1);
     }
 }
 
 .tray-stacked-piece.piece-drop-in {
-    animation: pieceDropIn 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+    animation: pieceDropIn 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* Cuerpo de la Báscula y Esfera */
@@ -4970,16 +5150,26 @@ body.drawer-open {
 .scale-digital-screen {
     display: none;
     position: absolute;
-    left: 36.2%;
-    top: 47.2%;
+    left: 36.0%;
+    top: 48.6%;
     transform: translate(-50%, -50%);
-    width: 21%;
-    height: 7%;
+    width: 20%;
+    height: 6.5%;
     align-items: center;
     justify-content: center;
     gap: 2px;
     z-index: 5;
     pointer-events: none;
+}
+
+.scale-digital-screen--total {
+    top: 64.2%;
+}
+
+.digital-screen-val--total {
+    color: #94d149;
+    font-size: 0.84rem;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.78), 0 0 8px rgba(148, 209, 73, 0.42);
 }
 
 .digital-screen-val {
@@ -6799,10 +6989,10 @@ body.drawer-open {
        OPCIÓN 4 MÓVIL: PANTALLA ÚNICA (Alacena Arriba + Báscula Abajo)
        ====================================================================== */
     .simulator-section-wrapper {
-        padding: 4px 8px calc(8px + env(safe-area-inset-bottom, 0px)) 8px !important;
+        padding: 16px 8px calc(12px + env(safe-area-inset-bottom, 0px)) 8px !important;
         margin: 0 auto !important;
         box-sizing: border-box !important;
-        overflow: hidden !important;
+        overflow: visible !important;
     }
 
     .simulator-compact-header {
@@ -6812,29 +7002,37 @@ body.drawer-open {
     .simulator-layout {
         display: flex;
         flex-direction: column;
-        gap: 6px;
-        height: calc(100dvh - 105px - env(safe-area-inset-bottom, 0px));
-        max-height: calc(100dvh - 105px - env(safe-area-inset-bottom, 0px));
-        min-height: 440px;
+        gap: 10px;
+        height: auto;
+        max-height: none;
+        min-height: 0;
     }
 
     .boutique-alacena {
-        flex: 1 1 0;
-        min-height: 0;
+        flex: none;
+        width: 100%;
         border-radius: 14px;
-        border-width: 5px;
         display: flex;
         flex-direction: column;
-        overflow: hidden;
+        overflow: visible;
+    }
+
+    .alacena-cabinet-frame {
+        flex: 1 1 auto;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
     }
 
     .alacena-cornice {
-        padding: 9px 10px 8px 10px;
+        padding: 12px 8px 8px 8px;
         flex-shrink: 0;
+        border-left-width: 5px;
+        border-right-width: 5px;
     }
 
     .alacena-cornice-top {
-        margin-bottom: 7px;
+        margin-bottom: 6px;
         gap: 6px;
     }
 
@@ -6843,8 +7041,16 @@ body.drawer-open {
     }
 
     .alacena-rate-badge {
-        font-size: 0.64rem;
-        padding: 2px 7px;
+        font-size: 0.7rem;
+        padding: 4px 14px;
+        text-align: center;
+        line-height: 1.3;
+    }
+
+    .alacena-filter-bar {
+        justify-content: flex-start;
+        flex-wrap: nowrap;
+        gap: 8px;
     }
 
     .alacena-filter-tab {
@@ -6857,12 +7063,14 @@ body.drawer-open {
     }
 
     .alacena-interior {
-        flex: 1 1 0;
-        min-height: 0;
-        max-height: none;
-        padding: 10px 8px 18px 8px;
+        flex: 1 1 auto;
+        min-height: 300px;
+        max-height: 56dvh;
+        padding: 12px 8px 18px 8px;
         overflow-y: auto;
         overflow-x: hidden;
+        border-left-width: 5px;
+        border-right-width: 5px;
     }
 
     .alacena-shelves-stage {
@@ -6888,14 +7096,6 @@ body.drawer-open {
         grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 8px;
         padding: 6px 6px 0 6px;
-    }
-
-    @media (max-width: 420px) {
-        .boutique-shelf-track,
-        .boutique-shelf-labels {
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 10px;
-        }
     }
 
     .boutique-oak-plank {
@@ -6985,12 +7185,15 @@ body.drawer-open {
         justify-content: center;
         column-gap: 14px;
         row-gap: 2px;
+        padding: 0;
     }
 
     .analog-scale {
         order: 1;
         width: 94px;
         height: 82px;
+        margin: 0;
+        transform: none;
     }
 
     .scale-nav-arrow--prev {
@@ -7014,6 +7217,41 @@ body.drawer-open {
     .scale-dial {
         width: 42px;
         height: 42px;
+    }
+
+    .digital-screen-val {
+        font-size: 0.36rem;
+    }
+
+    .digital-screen-val--total {
+        font-size: 0.33rem;
+    }
+
+    .digital-screen-unit {
+        font-size: 0.24rem;
+    }
+
+    .tray-stack-columns {
+        gap: 2px;
+    }
+
+    .tray-stack-col {
+        width: 18px;
+        height: 15px;
+    }
+
+    .tray-stack-col.cat-tazas,
+    .tray-stack-col.cat-vasos {
+        width: 14px;
+    }
+
+    .tray-stack-count {
+        font-size: 0.36rem;
+        padding: 0 3px;
+    }
+
+    .tray-overflow-pill {
+        display: none;
     }
 
     .dial-needle {
@@ -7317,6 +7555,14 @@ body.drawer-open {
 }
 
 /* Responsividad para móviles */
+@media (max-width: 420px) {
+    .boutique-shelf-track,
+    .boutique-shelf-labels {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+}
+
 @media (max-width: 1240px) {
     .collection-banner {
         margin: 60px auto;
@@ -10728,15 +10974,16 @@ img[src*="images/cutouts/"] {
     z-index: 4;
     display: inline-flex;
     align-items: center;
-    gap: 4px;
+    gap: 5px;
     background: rgba(34, 34, 34, 0.78);
     backdrop-filter: blur(6px);
     -webkit-backdrop-filter: blur(6px);
     color: #FAF8F5;
     font-family: var(--font-body);
-    font-size: 0.7rem;
-    font-weight: 500;
-    padding: 5px 10px;
+    font-size: 0.72rem;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+    padding: 5px 11px;
     border-radius: 999px;
     border: 1px solid rgba(244, 211, 129, 0.45);
     opacity: 0;
@@ -10844,64 +11091,831 @@ img[src*="images/cutouts/"] {
     }
 }
 
-/* Lightbox Lookbook */
+/* ==========================================================================
+   LIGHTBOX LOOKBOOK · OPCIÓN A: EDITORIAL SPLIT "REVISTA DE DECORACIÓN"
+   Columna Izquierda: Foto de la Mesa a Sangre (54%)
+   Columna Derecha: Alacena Crema (#FAF8F5) con Cerámica Flotante Sin Fondo (46%)
+   ========================================================================== */
 .lookbook-lightbox {
     position: fixed;
     inset: 0;
     z-index: 1200;
-    background: rgba(20, 16, 12, 0.90);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
+    background: rgba(22, 18, 14, 0.86);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
     display: none;
     align-items: center;
     justify-content: center;
-    padding: 24px;
+    padding: clamp(12px, 2.5vw, 32px);
+    box-sizing: border-box;
 }
 
 .lookbook-lightbox.is-open {
     display: flex;
 }
 
+.lookbook-lightbox__dialog {
+    position: relative;
+    width: 100%;
+    max-width: 1120px;
+    height: min(86vh, 720px);
+    background: #FAF8F5;
+    border: 1.5px solid #E2A727;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55);
+    display: grid;
+    grid-template-columns: 54% 46%;
+    box-sizing: border-box;
+}
+
+/* --- Columna Izquierda: Escenario Fotográfico de la Mesa con Siluetas SVG --- */
+.lookbook-lightbox__stage {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background: #1C1814;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px;
+    box-sizing: border-box;
+}
+
 .lookbook-lightbox__figure {
+    position: relative;
     margin: 0;
-    max-width: min(92vw, 760px);
-    max-height: 86vh;
+    width: 100%;
+    height: 100%;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 14px;
+    justify-content: center;
+}
+
+/* Contenedor calibrado al aspect-ratio real de cada foto para coincidencia milimétrica del SVG */
+.lookbook-lightbox__canvas {
+    position: relative;
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+    border: 1px solid rgba(244, 211, 129, 0.28);
 }
 
 .lookbook-lightbox__img {
-    max-width: 100%;
-    max-height: 76vh;
+    width: 100%;
+    height: 100%;
+    max-height: calc(min(86vh, 720px) - 52px);
     object-fit: contain;
-    border-radius: 12px;
-    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
-    border: 1px solid rgba(244, 211, 129, 0.3);
+    display: block;
+    user-select: none;
+}
+
+/* Capa SVG superpuesta exactamente sobre la foto */
+.lookbook-lightbox__svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 4;
+    overflow: visible;
+}
+
+/* Efecto Spotlight: oscurece suavemente el resto de la mesa salvo la pieza activa */
+.lb-spotlight-dim {
+    fill: rgba(18, 14, 10, 0.48);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.32s ease;
+}
+
+.lookbook-lightbox__svg.has-focus .lb-spotlight-dim {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.lb-mask-cutout {
+    opacity: 0;
+    transition: opacity 0.25s ease;
+}
+
+.lb-mask-cutout.is-active {
+    opacity: 1;
+}
+
+/* Siluetas y línea blanca que bordea el artículo */
+.lb-contour-group {
+    cursor: pointer;
+}
+
+.lb-contour-hit {
+    fill: rgba(255, 255, 255, 0.001);
+    stroke: transparent;
+    stroke-width: 18px;
+    pointer-events: all;
+}
+
+.lb-contour-glow {
+    fill: none;
+    stroke: #F4D381;
+    stroke-width: 8px;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    opacity: 0;
+    filter: blur(4px);
+    pointer-events: none;
+    stroke-dasharray: 100;
+    stroke-dashoffset: 100;
+    transition: opacity 0.3s ease, stroke-dashoffset 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.lb-contour-stroke {
+    fill: rgba(250, 248, 245, 0);
+    stroke: #FAF8F5;
+    stroke-width: 3.2px;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    opacity: 0;
+    pointer-events: none;
+    stroke-dasharray: 100;
+    stroke-dashoffset: 100;
+    filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.55));
+    transition: opacity 0.25s ease,
+                stroke-dashoffset 0.52s cubic-bezier(0.16, 1, 0.3, 1),
+                fill 0.3s ease,
+                stroke 0.25s ease,
+                stroke-width 0.25s ease;
+}
+
+/* Al pasar el mouse o seleccionar: se dibuja la línea blanca alrededor del plato */
+.lb-contour-group.is-active .lb-contour-glow {
+    opacity: 0.72;
+    stroke-dashoffset: 0;
+}
+
+.lb-contour-group.is-active .lb-contour-stroke {
+    opacity: 1;
+    stroke-dashoffset: 0;
+    fill: rgba(250, 248, 245, 0.06);
+}
+
+/* Cuando la pieza queda seleccionada con clic: trazo blanco intenso con halo Mostaza BasKula (#E2A727) */
+.lb-contour-group.is-selected .lb-contour-glow {
+    stroke: #E2A727;
+    stroke-width: 11px;
+    opacity: 0.9;
+}
+
+.lb-contour-group.is-selected .lb-contour-stroke {
+    stroke: #FFFFFF;
+    stroke-width: 3.8px;
+}
+
+/* Destello sutil de bienvenida al abrir la mesa para revelar que las piezas son interactivas */
+@keyframes lbContourIntroPulse {
+    0% {
+        opacity: 0;
+        stroke-dashoffset: 100;
+    }
+    40% {
+        opacity: 0.75;
+        stroke-dashoffset: 0;
+    }
+    100% {
+        opacity: 0;
+        stroke-dashoffset: 0;
+    }
+}
+
+.lb-contour-group.is-intro:not(.is-active) .lb-contour-stroke {
+    animation: lbContourIntroPulse 1.15s cubic-bezier(0.16, 1, 0.3, 1) var(--intro-delay, 0ms) 1;
+}
+
+/* Etiqueta flotante sobre la pieza activa en la mesa */
+.lookbook-lightbox__floating-tag {
+    position: absolute;
+    z-index: 8;
+    transform: translate(-50%, -50%) translateY(6px);
+    background: rgba(34, 34, 34, 0.9);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    color: #FAF8F5;
+    border: 1px solid #F4D381;
+    border-radius: 999px;
+    padding: 5px 12px;
+    font-family: var(--font-body, 'Outfit', sans-serif);
+    font-size: 0.75rem;
+    font-weight: 500;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.42);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.22s ease, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.lookbook-lightbox__floating-tag.is-visible {
+    opacity: 1;
+    transform: translate(-50%, -50%) translateY(0);
+}
+
+.lookbook-lightbox__floating-tag .lb-float-star {
+    color: #E2A727;
+    font-size: 0.72rem;
+}
+
+.lookbook-lightbox__floating-tag small {
+    color: #F4D381;
+    font-weight: 600;
+    font-size: 0.7rem;
+}
+
+.lookbook-lightbox__hint {
+    margin-top: 8px;
+    font-family: var(--font-body, 'Outfit', sans-serif);
+    font-size: 0.72rem;
+    font-weight: 400;
+    color: rgba(250, 248, 245, 0.78);
+    letter-spacing: 0.02em;
+    text-align: center;
+}
+
+/* --- Columna Derecha: Alacena Editorial en Crema (#FAF8F5) --- */
+.lookbook-lightbox__tray {
+    width: 100%;
+    height: 100%;
+    background: #FAF8F5;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-sizing: border-box;
+    overflow: hidden;
+    border-left: 1px solid rgba(194, 139, 23, 0.25);
+}
+
+.lookbook-lightbox__header {
+    padding: 24px 56px 16px 26px;
+    border-bottom: 1px solid rgba(139, 90, 43, 0.16);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+.lookbook-lightbox__title-group {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.lookbook-lightbox__sub {
+    font-family: var(--font-body, 'Outfit', sans-serif);
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 2.2px;
+    color: #C28B17;
 }
 
 .lookbook-lightbox__caption {
     font-family: var(--font-heading, 'Lora', Georgia, serif);
-    font-size: 1.15rem;
-    color: #FAF8F5;
-    text-align: center;
+    font-size: clamp(1.35rem, 2vw, 1.7rem);
+    font-weight: 600;
+    color: #222222;
+    margin: 0;
+    line-height: 1.15;
 }
 
+.lookbook-lightbox__pieces-label {
+    font-family: var(--font-body, 'Outfit', sans-serif);
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: #444444;
+    margin-top: 2px;
+}
+
+.lookbook-pieces-meta {
+    font-weight: 400;
+    color: #8B5A2B;
+}
+
+/* --- Zona Central: Vitrina de Piezas Sin Fondo (Cutouts Puros) --- */
+.lookbook-lightbox__pieces-bar {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 18px 22px;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(194, 139, 23, 0.35) transparent;
+}
+
+.lookbook-lightbox__pieces-bar::-webkit-scrollbar {
+    width: 5px;
+}
+
+.lookbook-lightbox__pieces-bar::-webkit-scrollbar-thumb {
+    background: rgba(194, 139, 23, 0.35);
+    border-radius: 999px;
+}
+
+.lookbook-lightbox__pieces-track {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px 16px;
+    align-items: end;
+}
+
+/* Pieza de Cerámica Sin Fondo (Libre de cajas o tarjetas encerradas) */
+.lookbook-piece-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    background: transparent !important;
+    border: none !important;
+    border-radius: 14px;
+    box-shadow: none !important;
+    padding: 10px 8px 14px 8px;
+    border-bottom: 1px solid rgba(139, 90, 43, 0.18) !important; /* Sutil línea de estante de madera */
+    cursor: pointer;
+    transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+                background-color 0.25s ease,
+                border-color 0.25s ease;
+}
+
+.lookbook-piece-card:hover,
+.lookbook-piece-card.is-highlighted {
+    transform: translateY(-4px);
+    background: radial-gradient(circle at 50% 45%, rgba(244, 211, 129, 0.28) 0%, rgba(250, 248, 245, 0) 75%) !important;
+    border-bottom-color: #E2A727 !important;
+}
+
+.lookbook-piece-card.is-selected-piece {
+    background: radial-gradient(circle at 50% 45%, rgba(226, 167, 39, 0.24) 0%, rgba(244, 211, 129, 0.08) 78%) !important;
+    border-bottom: 2px solid #C28B17 !important;
+}
+
+.lookbook-piece-card__selected-pill {
+    position: absolute;
+    top: 2px;
+    left: 50%;
+    transform: translateX(-50%) translateY(-4px);
+    background: #222222;
+    color: #F4D381;
+    font-family: var(--font-body, 'Outfit', sans-serif);
+    font-size: 0.62rem;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+    padding: 2px 8px;
+    border-radius: 999px;
+    border: 1px solid #E2A727;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 5;
+    transition: opacity 0.22s ease, transform 0.22s ease;
+}
+
+.lookbook-piece-card.is-highlighted .lookbook-piece-card__selected-pill,
+.lookbook-piece-card.is-selected-piece .lookbook-piece-card__selected-pill {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+.lookbook-piece-card.is-highlighted .lookbook-piece-card__img,
+.lookbook-piece-card.is-selected-piece .lookbook-piece-card__img {
+    transform: scale(1.09) translateY(-3px);
+    filter: drop-shadow(0 14px 18px rgba(194, 139, 23, 0.34)) !important;
+}
+
+.lookbook-piece-card.is-highlighted .lookbook-piece-card__name,
+.lookbook-piece-card.is-selected-piece .lookbook-piece-card__name {
+    color: #C28B17;
+}
+
+.lookbook-piece-card__figure {
+    position: relative;
+    width: 112px;
+    height: 112px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent !important;
+    border: none !important;
+    margin-bottom: 8px;
+}
+
+.lookbook-piece-card__img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain !important;
+    display: block;
+    background: transparent !important;
+    filter: drop-shadow(0 10px 14px rgba(92, 58, 33, 0.24)) !important;
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), filter 0.35s ease;
+    z-index: 2;
+}
+
+.lookbook-piece-card:hover .lookbook-piece-card__img {
+    transform: scale(1.07) translateY(-2px);
+    filter: drop-shadow(0 14px 18px rgba(92, 58, 33, 0.30)) !important;
+}
+
+/* Sombra elíptica de contacto sobre el estante debajo del recorte */
+.lookbook-piece-card__shadow {
+    position: absolute;
+    bottom: 2px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 68%;
+    height: 9px;
+    border-radius: 50%;
+    background: radial-gradient(ellipse at center, rgba(92, 58, 33, 0.26) 0%, rgba(92, 58, 33, 0) 75%);
+    pointer-events: none;
+    z-index: 1;
+}
+
+.lookbook-piece-card__badge {
+    position: absolute;
+    top: 0;
+    right: 2px;
+    background: #E2A727;
+    color: #222222;
+    font-family: var(--font-body, 'Outfit', sans-serif);
+    font-size: 0.68rem;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 999px;
+    border: 1.5px solid #FAF8F5;
+    box-shadow: 0 2px 6px rgba(34, 34, 34, 0.2);
+    z-index: 3;
+}
+
+.lookbook-piece-card__info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    width: 100%;
+    margin-bottom: 8px;
+}
+
+.lookbook-piece-card__name {
+    font-family: var(--font-heading, 'Lora', Georgia, serif);
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: #222222;
+    line-height: 1.22;
+}
+
+.lookbook-piece-card__meta {
+    font-family: var(--font-body, 'Outfit', sans-serif);
+    font-size: 0.72rem;
+    font-weight: 400;
+    color: #8B5A2B;
+}
+
+.lookbook-piece-card__actions {
+    display: flex;
+    justify-content: center;
+}
+
+.lookbook-piece-add-btn {
+    background: transparent;
+    color: #C28B17;
+    border: 1px solid #C28B17;
+    border-radius: 999px;
+    padding: 4px 13px;
+    font-family: var(--font-body, 'Outfit', sans-serif);
+    font-size: 0.74rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.18s ease;
+}
+
+.lookbook-piece-add-btn:hover {
+    background: #E2A727;
+    color: #222222;
+    border-color: #E2A727;
+    transform: translateY(-1px);
+}
+
+.lookbook-piece-qty-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(226, 167, 39, 0.14);
+    border: 1px solid #C28B17;
+    border-radius: 999px;
+    padding: 2px 5px;
+}
+
+.lookbook-piece-qty-btn {
+    width: 21px;
+    height: 21px;
+    border-radius: 50%;
+    border: none;
+    background: #E2A727;
+    color: #222222;
+    font-size: 0.84rem;
+    font-weight: 700;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.lookbook-piece-qty-btn:hover {
+    background: #C28B17;
+    color: #FAF8F5;
+}
+
+.lookbook-piece-qty-val {
+    min-width: 16px;
+    text-align: center;
+    font-family: var(--font-body, 'Outfit', sans-serif);
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #222222;
+}
+
+/* --- Pie de la Alacena: Botón Maestro / Panel de Mesa en Balanza (Puntas Rectas Editoriales) --- */
+.lookbook-lightbox__footer {
+    padding: 14px 22px 18px 22px;
+    border-top: 1px solid rgba(139, 90, 43, 0.2);
+    background: #FAF8F5;
+    flex-shrink: 0;
+}
+
+.lookbook-lightbox__master-action {
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+/* Botón Maestro antes de pesar: Puntas rectas, marco editorial Carbón + Mostaza BasKula */
+.lookbook-master-btn {
+    position: relative;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: #222222;
+    color: #FAF8F5;
+    border: 1.5px solid #222222;
+    outline: 1px solid rgba(226, 167, 39, 0.55);
+    outline-offset: -4px;
+    border-radius: 0 !important;
+    padding: 13px 18px;
+    font-family: var(--font-body, 'Outfit', sans-serif);
+    cursor: pointer;
+    box-shadow: 0 8px 22px rgba(34, 34, 34, 0.16);
+    transition: background-color 0.24s ease, color 0.24s ease, border-color 0.24s ease, transform 0.2s ease, box-shadow 0.24s ease;
+}
+
+.lookbook-master-btn:hover {
+    background: #E2A727;
+    color: #222222;
+    border-color: #C28B17;
+    outline-color: rgba(34, 34, 34, 0.35);
+    transform: translateY(-1px);
+    box-shadow: 0 10px 24px rgba(194, 139, 23, 0.32);
+}
+
+.lookbook-master-btn__main {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1.4px;
+}
+
+.lookbook-master-btn__main svg {
+    width: 18px;
+    height: 18px;
+    stroke: #E2A727;
+    fill: none;
+    stroke-width: 1.75;
+    flex-shrink: 0;
+    transition: stroke 0.24s ease;
+}
+
+.lookbook-master-btn:hover .lookbook-master-btn__main svg {
+    stroke: #222222;
+}
+
+.lookbook-master-btn__meta {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #F4D381;
+    padding: 3px 9px;
+    background: rgba(250, 248, 245, 0.08);
+    border: 1px solid rgba(244, 211, 129, 0.35);
+    border-radius: 0 !important;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+    transition: background-color 0.24s ease, color 0.24s ease, border-color 0.24s ease;
+}
+
+.lookbook-master-btn:hover .lookbook-master-btn__meta {
+    background: #222222;
+    color: #F4D381;
+    border-color: #222222;
+}
+
+/* Panel Activo al Pesar la Mesa: Lectura clara de Piezas + Kilos + Invitación a Báscula Web */
+.lookbook-master-panel {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    background: #222222;
+    color: #FAF8F5;
+    border: 1.5px solid #E2A727;
+    border-radius: 0 !important;
+    box-shadow: 0 10px 26px rgba(34, 34, 34, 0.22);
+    overflow: hidden;
+}
+
+.lookbook-master-panel__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 11px 14px;
+    border-bottom: 1px solid rgba(244, 211, 129, 0.22);
+}
+
+.lookbook-master-panel__stats {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.lookbook-master-panel__eyebrow {
+    font-family: var(--font-body, 'Outfit', sans-serif);
+    font-size: 0.68rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1.3px;
+    color: #94D149; /* Verde Oliva Éxito */
+}
+
+.lookbook-master-panel__metrics {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.lookbook-master-metric {
+    font-family: var(--font-body, 'Outfit', sans-serif);
+    font-size: 0.92rem;
+    font-weight: 400;
+    color: #FAF8F5;
+}
+
+.lookbook-master-metric strong {
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: #FFFFFF;
+}
+
+.lookbook-master-metric--weight strong {
+    color: #F4D381;
+    font-size: 1.12rem;
+    letter-spacing: 0.01em;
+}
+
+.lookbook-master-metric-sep {
+    color: rgba(244, 211, 129, 0.55);
+    font-weight: 700;
+}
+
+.lookbook-master-counter__controls {
+    display: inline-flex;
+    align-items: center;
+    gap: 0;
+    background: #161412;
+    border: 1px solid rgba(244, 211, 129, 0.45);
+    border-radius: 0 !important;
+    flex-shrink: 0;
+}
+
+.lookbook-master-qty-btn {
+    width: 30px;
+    height: 30px;
+    border-radius: 0 !important;
+    border: none;
+    background: #E2A727;
+    color: #222222;
+    font-size: 1.05rem;
+    font-weight: 700;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.lookbook-master-qty-btn:hover {
+    background: #F4D381;
+}
+
+.lookbook-master-qty-val {
+    min-width: 68px;
+    padding: 0 8px;
+    text-align: center;
+    font-family: var(--font-body, 'Outfit', sans-serif);
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #FAF8F5;
+    white-space: nowrap;
+}
+
+/* Barra Inferior de Invitación directa a la Báscula Web (catalogo.html) */
+.lookbook-master-panel__cta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    width: 100%;
+    padding: 10px 14px;
+    background: #E2A727;
+    color: #222222 !important;
+    font-family: var(--font-body, 'Outfit', sans-serif);
+    font-size: 0.82rem;
+    font-weight: 500;
+    text-decoration: none !important;
+    border-radius: 0 !important;
+    transition: background-color 0.22s ease, color 0.22s ease;
+    box-sizing: border-box;
+}
+
+.lookbook-master-panel__cta strong {
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.lookbook-master-panel__cta svg {
+    width: 17px;
+    height: 17px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 1.8;
+    flex-shrink: 0;
+}
+
+.lookbook-master-panel__arrow {
+    font-weight: 700;
+    font-size: 0.95rem;
+    transition: transform 0.22s ease;
+}
+
+.lookbook-master-panel__cta:hover {
+    background: #F4D381;
+    color: #222222 !important;
+}
+
+.lookbook-master-panel__cta:hover .lookbook-master-panel__arrow {
+    transform: translateX(4px);
+}
+
+/* --- Controles de Cierre y Navegación entre Mesas --- */
 .lookbook-lightbox__close,
 .lookbook-lightbox__nav {
-    position: fixed;
-    width: 44px;
-    height: 44px;
+    width: 38px;
+    height: 38px;
     border-radius: 50%;
-    background: rgba(250, 248, 245, 0.14);
-    border: 1px solid rgba(244, 211, 129, 0.45);
+    background: rgba(34, 34, 34, 0.72);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    border: 1px solid rgba(244, 211, 129, 0.55);
     color: #FAF8F5;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    transition: background-color 0.2s ease, transform 0.2s ease;
+    z-index: 15;
+    transition: background-color 0.2s ease, transform 0.2s ease, color 0.2s ease;
 }
 
 .lookbook-lightbox__close:hover,
@@ -10911,20 +11925,108 @@ img[src*="images/cutouts/"] {
 }
 
 .lookbook-lightbox__close {
-    top: 20px;
-    right: 20px;
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    background: rgba(34, 34, 34, 0.08);
+    border-color: rgba(139, 90, 43, 0.28);
+    color: #222222;
+}
+
+.lookbook-lightbox__nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
 }
 
 .lookbook-lightbox__nav--prev {
-    left: 18px;
-    top: 50%;
-    transform: translateY(-50%);
+    left: 12px;
 }
 
 .lookbook-lightbox__nav--next {
-    right: 18px;
-    top: 50%;
-    transform: translateY(-50%);
+    right: 12px;
+}
+
+/* --- Adaptación Móvil (Foto arriba a sangre + Carrusel de piezas sin fondo abajo) --- */
+@media (max-width: 820px) {
+    .lookbook-lightbox {
+        padding: 10px;
+    }
+
+    .lookbook-lightbox__dialog {
+        grid-template-columns: 1fr;
+        grid-template-rows: 46% 54%;
+        height: min(92vh, 760px);
+        max-width: 520px;
+        border-radius: 18px;
+    }
+
+    .lookbook-lightbox__close {
+        background: rgba(34, 34, 34, 0.78);
+        border-color: rgba(244, 211, 129, 0.55);
+        color: #FAF8F5;
+        top: 10px;
+        right: 10px;
+    }
+
+    .lookbook-lightbox__stage {
+        padding: 8px;
+    }
+
+    .lookbook-lightbox__img {
+        max-height: calc(46vh - 34px);
+    }
+
+    .lookbook-lightbox__hint {
+        font-size: 0.65rem;
+        margin-top: 4px;
+    }
+
+    .lookbook-lightbox__tray {
+        border-left: none;
+        border-top: 1.5px solid #E2A727;
+    }
+
+    .lookbook-lightbox__header {
+        padding: 12px 16px 8px 16px;
+        text-align: center;
+        align-items: center;
+    }
+
+    .lookbook-lightbox__caption {
+        font-size: 1.25rem;
+    }
+
+    .lookbook-lightbox__pieces-bar {
+        padding: 8px 14px;
+        overflow-x: auto;
+        overflow-y: hidden;
+        display: flex;
+        align-items: center;
+    }
+
+    .lookbook-lightbox__pieces-track {
+        display: flex;
+        flex-direction: row;
+        gap: 18px;
+        width: max-content;
+        padding: 0 6px;
+    }
+
+    .lookbook-piece-card {
+        flex: 0 0 132px;
+        padding: 2px 4px 8px 4px;
+    }
+
+    .lookbook-piece-card__figure {
+        width: 86px;
+        height: 86px;
+        margin-bottom: 4px;
+    }
+
+    .lookbook-lightbox__footer {
+        padding: 10px 16px 14px 16px;
+    }
 }
 
 
