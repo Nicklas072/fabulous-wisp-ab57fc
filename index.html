@@ -66,7 +66,7 @@
         rel="stylesheet">
 
     <!-- CSS -->
-    <link rel="stylesheet" href="styles.min.css?v=20261125_fiestas_spacing">
+    <link rel="stylesheet" href="styles.min.css?v=20261128_lookbook_mobile_v1">
     <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
 
     <!-- Lucide Icons (versión fijada + SRI hash para validar integridad del CDN + defer) -->
@@ -945,29 +945,65 @@
         </span>
     </a>
 
-    <!-- Visor Lightbox para Mesas Puestas (Lookbook Bloque 2) -->
+    <!-- Visor Lightbox para Mesas Puestas (Lookbook Editorial Split · Opción A) -->
     <div class="lookbook-lightbox" id="lookbook-lightbox" aria-hidden="true" role="dialog" aria-modal="true"
-        aria-label="Vista ampliada de mesa">
-        <button type="button" class="lookbook-lightbox__close" id="lookbook-lightbox-close" aria-label="Cerrar visor">
-            <i data-lucide="x"></i>
-        </button>
-        <button type="button" class="lookbook-lightbox__nav lookbook-lightbox__nav--prev" id="lookbook-lightbox-prev"
-            aria-label="Mesa anterior">
-            <i data-lucide="chevron-left"></i>
-        </button>
-        <figure class="lookbook-lightbox__figure">
-            <img src="" alt="" class="lookbook-lightbox__img" id="lookbook-lightbox-img">
-            <figcaption class="lookbook-lightbox__caption" id="lookbook-lightbox-caption"></figcaption>
-        </figure>
-        <button type="button" class="lookbook-lightbox__nav lookbook-lightbox__nav--next" id="lookbook-lightbox-next"
-            aria-label="Siguiente mesa">
-            <i data-lucide="chevron-right"></i>
-        </button>
+        aria-label="Vista ampliada de mesa y piezas">
+        <div class="lookbook-lightbox__dialog">
+            <button type="button" class="lookbook-lightbox__close" id="lookbook-lightbox-close" aria-label="Cerrar visor">
+                <i data-lucide="x"></i>
+            </button>
+
+            <!-- Columna Izquierda: Fotografía Protagonista de la Mesa con Siluetas SVG Interactivas -->
+            <div class="lookbook-lightbox__stage">
+                <button type="button" class="lookbook-lightbox__nav lookbook-lightbox__nav--prev" id="lookbook-lightbox-prev"
+                    aria-label="Mesa anterior">
+                    <i data-lucide="chevron-left"></i>
+                </button>
+                <figure class="lookbook-lightbox__figure" id="lookbook-lightbox-figure">
+                    <div class="lookbook-lightbox__canvas" id="lookbook-lightbox-canvas">
+                        <img src="" alt="" class="lookbook-lightbox__img" id="lookbook-lightbox-img">
+                        <svg class="lookbook-lightbox__svg" id="lookbook-lightbox-svg" viewBox="0 0 1000 1000"
+                            preserveAspectRatio="none" aria-label="Siluetas interactivas de piezas en la mesa"></svg>
+                        <div class="lookbook-lightbox__floating-tag" id="lookbook-lightbox-floating-tag" aria-hidden="true"></div>
+                    </div>
+                    <span class="lookbook-lightbox__hint" id="lookbook-lightbox-hint">
+                        ✦ Pasá el mouse o tocá una pieza en la mesa para identificarla
+                    </span>
+                </figure>
+                <button type="button" class="lookbook-lightbox__nav lookbook-lightbox__nav--next" id="lookbook-lightbox-next"
+                    aria-label="Siguiente mesa">
+                    <i data-lucide="chevron-right"></i>
+                </button>
+            </div>
+
+            <!-- Columna Derecha: Alacena Editorial con Recortes Sin Fondo -->
+            <div class="lookbook-lightbox__tray">
+                <div class="lookbook-lightbox__header">
+                    <div class="lookbook-lightbox__title-group">
+                        <span class="lookbook-lightbox__sub" id="lookbook-lightbox-sub"></span>
+                        <h4 class="lookbook-lightbox__caption" id="lookbook-lightbox-caption"></h4>
+                    </div>
+                    <span class="lookbook-lightbox__pieces-label" id="lookbook-lightbox-pieces-label"></span>
+                </div>
+
+                <div class="lookbook-lightbox__pieces-bar">
+                    <div class="lookbook-lightbox__pieces-track" id="lookbook-lightbox-pieces">
+                        <!-- Piezas recortadas sin fondo renderizadas dinámicamente -->
+                    </div>
+                </div>
+
+                <div class="lookbook-lightbox__footer">
+                    <div class="lookbook-lightbox__master-action" id="lookbook-lightbox-master-action">
+                        <!-- Contador / Botón maestro "Pesar toda esta mesa" renderizado en app.js -->
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
 
     <!-- JS Scripts -->
     <script src="https://unpkg.com/aos@next/dist/aos.js" defer></script>
-    <script src="app.min.js?v=20261125_fiestas_top_title" defer></script>
+    <script src="app.min.js?v=20261128_lookbook_mobile_v1" defer></script>
 
 
 </body>
