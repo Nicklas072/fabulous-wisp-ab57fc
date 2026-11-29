@@ -161,6 +161,7 @@ const CATALOG_ITEMS = [
         shortName: 'Plato Hondo Ave',
         category: 'platos',
         weight: 0.585,
+        shelfScale: 1.04,
         img: 'images/cutouts/plato-hondo-ave-vintage.webp?v=20261127',
         images: ['images/cutouts/plato-hondo-ave-vintage.webp?v=20261127']
     },
@@ -196,9 +197,9 @@ const CATALOG_ITEMS = [
         name: 'Bowl Nevado Rojo',
         shortName: 'Bowl Nevado Rojo',
         category: 'bowls',
-        weight: 0.978,
-        img: 'images/cutouts/bowl-nevado-rojo.webp?v=20261127',
-        images: ['images/cutouts/bowl-nevado-rojo.webp?v=20261127']
+        weight: 0.465,
+        img: 'images/cutouts/bowl-nevado-rojo.webp?v=20261129',
+        images: ['images/cutouts/bowl-nevado-rojo.webp?v=20261129']
     },
     {
         id: 'taza-nautica',
@@ -353,6 +354,7 @@ const CATALOG_ITEMS = [
         shortName: 'Frutero Coral',
         category: 'bowls',
         weight: 0.315,
+        shelfScale: 1.18,
         img: 'images/cutouts/frutero-coral-bicolor.webp?v=20261127',
         images: ['images/cutouts/frutero-coral-bicolor.webp?v=20261127']
     },
@@ -475,6 +477,169 @@ const CATALOG_ITEMS = [
         weight: 0.507,
         img: 'images/cutouts/plato-postre-oliva-perlado.webp?v=20261127',
         images: ['images/cutouts/plato-postre-oliva-perlado.webp?v=20261127']
+    },
+    {
+        id: 'bowl-caracola-ceniza',
+        name: 'Bowl Caracola Ceniza',
+        shortName: 'Bowl Caracola Ceniza',
+        category: 'bowls',
+        weight: 0.500,
+        img: 'images/cutouts/bowl-caracola-ceniza.webp?v=20261129',
+        images: ['images/cutouts/bowl-caracola-ceniza.webp?v=20261129']
+    },
+    {
+        id: 'bowl-esmaltado-fino',
+        name: 'Bowl Esmaltado Fino',
+        shortName: 'Bowl Esmaltado Fino',
+        category: 'bowls',
+        weight: 0.385,
+        img: 'images/cutouts/bowl-esmaltado-fino.webp?v=20261129',
+        images: ['images/cutouts/bowl-esmaltado-fino.webp?v=20261129']
+    },
+    {
+        id: 'bowl-lk-mini-azul',
+        name: 'Bowl LK Mini Azul',
+        shortName: 'Bowl LK Mini Azul',
+        category: 'bowls',
+        weight: 0.270,
+        img: 'images/cutouts/bowl-lk-mini-azul.webp?v=20261129',
+        images: ['images/cutouts/bowl-lk-mini-azul.webp?v=20261129']
+    },
+    {
+        id: 'bowl-lk-mini-verde',
+        name: 'Bowl LK Mini Verde',
+        shortName: 'Bowl LK Mini Verde',
+        category: 'bowls',
+        weight: 0.270,
+        img: 'images/cutouts/bowl-lk-mini-verde.webp?v=20261129',
+        images: ['images/cutouts/bowl-lk-mini-verde.webp?v=20261129']
+    },
+    {
+        id: 'bowl-wt-mate',
+        name: 'Bowl Wt Mate',
+        shortName: 'Bowl Wt Mate',
+        category: 'bowls',
+        weight: 0.410,
+        img: 'images/cutouts/bowl-wt-mate.webp?v=20261129',
+        images: ['images/cutouts/bowl-wt-mate.webp?v=20261129']
+    },
+    {
+        id: 'bowlcito-rayas-calidas',
+        name: 'Bowlcito a Rayas Cálidas',
+        shortName: 'Bowlcito Rayas Cálidas',
+        category: 'bowls',
+        weight: 0.210,
+        img: 'images/cutouts/bowlcito-rayas-calidas.webp?v=20261129',
+        images: ['images/cutouts/bowlcito-rayas-calidas.webp?v=20261129']
+    },
+    {
+        id: 'bowlcito-rayas-rosa',
+        name: 'Bowlcito a Rayas Rosa',
+        shortName: 'Bowlcito Rayas Rosa',
+        category: 'bowls',
+        weight: 0.210,
+        img: 'images/cutouts/bowlcito-rayas-rosa.webp?v=20261129',
+        images: ['images/cutouts/bowlcito-rayas-rosa.webp?v=20261129']
+    },
+    {
+        id: 'bowlcito-rayas-verdes',
+        name: 'Bowlcito a Rayas Verdes',
+        shortName: 'Bowlcito Rayas Verdes',
+        category: 'bowls',
+        weight: 0.210,
+        img: 'images/cutouts/bowlcito-rayas-verdes.webp?v=20261129',
+        images: ['images/cutouts/bowlcito-rayas-verdes.webp?v=20261129']
+    },
+    {
+        id: 'ensaladera-alta-circular',
+        name: 'Ensaladera Alta Circular',
+        shortName: 'Ensaladera Alta Circular',
+        category: 'ensaladeras',
+        weight: 1.455,
+        img: 'images/cutouts/ensaladera-alta-circular.webp?v=20261129',
+        images: ['images/cutouts/ensaladera-alta-circular.webp?v=20261129']
+    },
+    {
+        id: 'ensaladera-bordes-onda',
+        name: 'Ensaladera Bordes Onda',
+        shortName: 'Ensaladera Bordes Onda',
+        category: 'ensaladeras',
+        weight: 0.915,
+        img: 'images/cutouts/ensaladera-bordes-onda.webp?v=20261129',
+        images: ['images/cutouts/ensaladera-bordes-onda.webp?v=20261129']
+    },
+    {
+        id: 'ensaladera-relieves-esmaltada',
+        name: 'Ensaladera con Relieves Esmaltada',
+        shortName: 'Ensaladera Relieves Esm.',
+        category: 'ensaladeras',
+        weight: 1.010,
+        img: 'images/cutouts/ensaladera-relieves-esmaltada.webp?v=20261129',
+        images: ['images/cutouts/ensaladera-relieves-esmaltada.webp?v=20261129']
+    },
+    {
+        id: 'ensaladera-relieves-mate',
+        name: 'Ensaladera con Relieves Mate',
+        shortName: 'Ensaladera Relieves Mate',
+        category: 'ensaladeras',
+        weight: 1.035,
+        img: 'images/cutouts/ensaladera-relieves-mate.webp?v=20261129',
+        images: ['images/cutouts/ensaladera-relieves-mate.webp?v=20261129']
+    },
+    {
+        id: 'ensaladera-manchas',
+        name: 'Ensaladera de Manchas',
+        shortName: 'Ensaladera de Manchas',
+        category: 'ensaladeras',
+        weight: 1.105,
+        img: 'images/cutouts/ensaladera-manchas.webp?v=20261129',
+        images: ['images/cutouts/ensaladera-manchas.webp?v=20261129']
+    },
+    {
+        id: 'ensaladera-esmaltada',
+        name: 'Ensaladera Esmaltada',
+        shortName: 'Ensaladera Esmaltada',
+        category: 'ensaladeras',
+        weight: 1.410,
+        img: 'images/cutouts/ensaladera-esmaltada.webp?v=20261129',
+        images: ['images/cutouts/ensaladera-esmaltada.webp?v=20261129']
+    },
+    {
+        id: 'ensaladera-verde-mate',
+        name: 'Ensaladera Verde Mate',
+        shortName: 'Ensaladera Verde Mate',
+        category: 'ensaladeras',
+        weight: 1.010,
+        img: 'images/cutouts/ensaladera-verde-mate.webp?v=20261129',
+        images: ['images/cutouts/ensaladera-verde-mate.webp?v=20261129']
+    },
+    {
+        id: 'fuente-wt-perlada',
+        name: 'Fuente Wt Perlada',
+        shortName: 'Fuente Wt Perlada',
+        category: 'fuentes',
+        weight: 2.070,
+        img: 'images/cutouts/fuente-wt-perlada.webp?v=20261129',
+        images: ['images/cutouts/fuente-wt-perlada.webp?v=20261129']
+    },
+    {
+        id: 'plato-hondo-egipto',
+        name: 'Plato Hondo Egipto',
+        shortName: 'Plato Hondo Egipto',
+        category: 'platos',
+        weight: 0.786,
+        img: 'images/cutouts/plato-hondo-egipto.webp?v=20261129',
+        images: ['images/cutouts/plato-hondo-egipto.webp?v=20261129']
+    },
+    {
+        id: 'plato-hondo-verde-claro',
+        name: 'Plato Hondo Verde Claro',
+        shortName: 'Plato Hondo Verde Claro',
+        category: 'platos',
+        weight: 0.610,
+        shelfScale: 1.04,
+        img: 'images/cutouts/plato-hondo-verde-claro.webp?v=20261129',
+        images: ['images/cutouts/plato-hondo-verde-claro.webp?v=20261129']
     }
 ];
 
@@ -603,13 +768,13 @@ const getItemCollection = (item) => {
 
 const getPieceScaleTier = (item) => {
     if (item.category === 'ensaladeras' || item.category === 'fuentes') {
-        return item.weight >= 1.0 ? 'xl' : 'lg';
+        return item.weight >= 0.85 ? 'xl' : 'lg';
     }
     if (item.category === 'platos') {
         return item.weight >= 0.70 ? 'lg' : 'md';
     }
     if (item.category === 'bowls') {
-        if (item.weight >= 0.90) return 'lg';
+        if (item.weight >= 0.65) return 'lg';
         return item.weight >= 0.35 ? 'md' : 'sm';
     }
     return 'sm'; // tazas y vasos
@@ -669,6 +834,9 @@ const renderAlacenaShelves = () => {
             slot.setAttribute('data-id', item.id);
             slot.setAttribute('data-category', item.category);
             slot.setAttribute('data-scale-tier', scaleTier);
+            if (typeof item.shelfScale === 'number') {
+                slot.style.setProperty('--piece-scale', String(item.shelfScale));
+            }
             slot.setAttribute('role', 'button');
             slot.setAttribute('tabindex', '0');
             slot.setAttribute('aria-label', `Agregar ${item.name} a la báscula`);
@@ -2322,9 +2490,7 @@ const initFestiveCarousel = () => {
             card.innerHTML = `
                 <div class="polaroid-frame">
                     <div class="polaroid-photo-wrap">
-                        ${item.pricingType === 'fixed'
-                            ? `<span class="polaroid-price-pill" aria-label="Precio ${item.priceFormatted || `U$${item.price}`}">${item.priceFormatted || `U$${item.price}`}</span>`
-                            : createCardWeighButton(item)}
+                        ${item.pricingType === 'fixed' ? '' : createCardWeighButton(item)}
                         <img src="${item.img}" alt="${item.name} — BasKula Fiestas" class="polaroid-photo" loading="lazy" decoding="async" draggable="false" width="320" height="320">
                     </div>
                     <div class="polaroid-caption">${item.shortName || item.name}</div>
