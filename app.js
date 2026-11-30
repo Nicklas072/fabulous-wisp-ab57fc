@@ -198,8 +198,8 @@ const CATALOG_ITEMS = [
         shortName: 'Bowl Nevado Rojo',
         category: 'bowls',
         weight: 0.465,
-        img: 'images/cutouts/bowl-nevado-rojo.webp?v=20261129',
-        images: ['images/cutouts/bowl-nevado-rojo.webp?v=20261129']
+        img: 'images/cutouts/bowl-nevado-rojo.webp?v=20261129_b',
+        images: ['images/cutouts/bowl-nevado-rojo.webp?v=20261129_b']
     },
     {
         id: 'taza-nautica',
@@ -484,8 +484,8 @@ const CATALOG_ITEMS = [
         shortName: 'Bowl Caracola Ceniza',
         category: 'bowls',
         weight: 0.500,
-        img: 'images/cutouts/bowl-caracola-ceniza.webp?v=20261129',
-        images: ['images/cutouts/bowl-caracola-ceniza.webp?v=20261129']
+        img: 'images/cutouts/bowl-caracola-ceniza.webp?v=20261129_b',
+        images: ['images/cutouts/bowl-caracola-ceniza.webp?v=20261129_b']
     },
     {
         id: 'bowl-esmaltado-fino',
@@ -493,8 +493,8 @@ const CATALOG_ITEMS = [
         shortName: 'Bowl Esmaltado Fino',
         category: 'bowls',
         weight: 0.385,
-        img: 'images/cutouts/bowl-esmaltado-fino.webp?v=20261129',
-        images: ['images/cutouts/bowl-esmaltado-fino.webp?v=20261129']
+        img: 'images/cutouts/bowl-esmaltado-fino.webp?v=20261129_b',
+        images: ['images/cutouts/bowl-esmaltado-fino.webp?v=20261129_b']
     },
     {
         id: 'bowl-lk-mini-azul',
@@ -502,8 +502,8 @@ const CATALOG_ITEMS = [
         shortName: 'Bowl LK Mini Azul',
         category: 'bowls',
         weight: 0.270,
-        img: 'images/cutouts/bowl-lk-mini-azul.webp?v=20261129',
-        images: ['images/cutouts/bowl-lk-mini-azul.webp?v=20261129']
+        img: 'images/cutouts/bowl-lk-mini-azul.webp?v=20261129_b',
+        images: ['images/cutouts/bowl-lk-mini-azul.webp?v=20261129_b']
     },
     {
         id: 'bowl-lk-mini-verde',
@@ -511,8 +511,8 @@ const CATALOG_ITEMS = [
         shortName: 'Bowl LK Mini Verde',
         category: 'bowls',
         weight: 0.270,
-        img: 'images/cutouts/bowl-lk-mini-verde.webp?v=20261129',
-        images: ['images/cutouts/bowl-lk-mini-verde.webp?v=20261129']
+        img: 'images/cutouts/bowl-lk-mini-verde.webp?v=20261129_b',
+        images: ['images/cutouts/bowl-lk-mini-verde.webp?v=20261129_b']
     },
     {
         id: 'bowl-wt-mate',
@@ -520,8 +520,8 @@ const CATALOG_ITEMS = [
         shortName: 'Bowl Wt Mate',
         category: 'bowls',
         weight: 0.410,
-        img: 'images/cutouts/bowl-wt-mate.webp?v=20261129',
-        images: ['images/cutouts/bowl-wt-mate.webp?v=20261129']
+        img: 'images/cutouts/bowl-wt-mate.webp?v=20261129_b',
+        images: ['images/cutouts/bowl-wt-mate.webp?v=20261129_b']
     },
     {
         id: 'bowlcito-rayas-calidas',
@@ -529,8 +529,8 @@ const CATALOG_ITEMS = [
         shortName: 'Bowlcito Rayas Cálidas',
         category: 'bowls',
         weight: 0.210,
-        img: 'images/cutouts/bowlcito-rayas-calidas.webp?v=20261129',
-        images: ['images/cutouts/bowlcito-rayas-calidas.webp?v=20261129']
+        img: 'images/cutouts/bowlcito-rayas-calidas.webp?v=20261129_b',
+        images: ['images/cutouts/bowlcito-rayas-calidas.webp?v=20261129_b']
     },
     {
         id: 'bowlcito-rayas-rosa',
@@ -538,8 +538,8 @@ const CATALOG_ITEMS = [
         shortName: 'Bowlcito Rayas Rosa',
         category: 'bowls',
         weight: 0.210,
-        img: 'images/cutouts/bowlcito-rayas-rosa.webp?v=20261129',
-        images: ['images/cutouts/bowlcito-rayas-rosa.webp?v=20261129']
+        img: 'images/cutouts/bowlcito-rayas-rosa.webp?v=20261129_b',
+        images: ['images/cutouts/bowlcito-rayas-rosa.webp?v=20261129_b']
     },
     {
         id: 'bowlcito-rayas-verdes',
@@ -547,8 +547,8 @@ const CATALOG_ITEMS = [
         shortName: 'Bowlcito Rayas Verdes',
         category: 'bowls',
         weight: 0.210,
-        img: 'images/cutouts/bowlcito-rayas-verdes.webp?v=20261129',
-        images: ['images/cutouts/bowlcito-rayas-verdes.webp?v=20261129']
+        img: 'images/cutouts/bowlcito-rayas-verdes.webp?v=20261129_b',
+        images: ['images/cutouts/bowlcito-rayas-verdes.webp?v=20261129_b']
     },
     {
         id: 'ensaladera-alta-circular',
@@ -556,8 +556,8 @@ const CATALOG_ITEMS = [
         shortName: 'Ensaladera Alta Circular',
         category: 'ensaladeras',
         weight: 1.455,
-        img: 'images/cutouts/ensaladera-alta-circular.webp?v=20261129',
-        images: ['images/cutouts/ensaladera-alta-circular.webp?v=20261129']
+        img: 'images/cutouts/ensaladera-alta-circular.webp?v=20261129_b',
+        images: ['images/cutouts/ensaladera-alta-circular.webp?v=20261129_b']
     },
     {
         id: 'ensaladera-bordes-onda',
@@ -565,8 +565,8 @@ const CATALOG_ITEMS = [
         shortName: 'Ensaladera Bordes Onda',
         category: 'ensaladeras',
         weight: 0.915,
-        img: 'images/cutouts/ensaladera-bordes-onda.webp?v=20261129',
-        images: ['images/cutouts/ensaladera-bordes-onda.webp?v=20261129']
+        img: 'images/cutouts/ensaladera-bordes-onda.webp?v=20261129_b',
+        images: ['images/cutouts/ensaladera-bordes-onda.webp?v=20261129_b']
     },
     {
         id: 'ensaladera-relieves-esmaltada',
@@ -574,8 +574,8 @@ const CATALOG_ITEMS = [
         shortName: 'Ensaladera Relieves Esm.',
         category: 'ensaladeras',
         weight: 1.010,
-        img: 'images/cutouts/ensaladera-relieves-esmaltada.webp?v=20261129',
-        images: ['images/cutouts/ensaladera-relieves-esmaltada.webp?v=20261129']
+        img: 'images/cutouts/ensaladera-relieves-esmaltada.webp?v=20261129_b',
+        images: ['images/cutouts/ensaladera-relieves-esmaltada.webp?v=20261129_b']
     },
     {
         id: 'ensaladera-relieves-mate',
@@ -583,8 +583,8 @@ const CATALOG_ITEMS = [
         shortName: 'Ensaladera Relieves Mate',
         category: 'ensaladeras',
         weight: 1.035,
-        img: 'images/cutouts/ensaladera-relieves-mate.webp?v=20261129',
-        images: ['images/cutouts/ensaladera-relieves-mate.webp?v=20261129']
+        img: 'images/cutouts/ensaladera-relieves-mate.webp?v=20261129_b',
+        images: ['images/cutouts/ensaladera-relieves-mate.webp?v=20261129_b']
     },
     {
         id: 'ensaladera-manchas',
@@ -592,8 +592,8 @@ const CATALOG_ITEMS = [
         shortName: 'Ensaladera de Manchas',
         category: 'ensaladeras',
         weight: 1.105,
-        img: 'images/cutouts/ensaladera-manchas.webp?v=20261129',
-        images: ['images/cutouts/ensaladera-manchas.webp?v=20261129']
+        img: 'images/cutouts/ensaladera-manchas.webp?v=20261129_b',
+        images: ['images/cutouts/ensaladera-manchas.webp?v=20261129_b']
     },
     {
         id: 'ensaladera-esmaltada',
@@ -601,8 +601,8 @@ const CATALOG_ITEMS = [
         shortName: 'Ensaladera Esmaltada',
         category: 'ensaladeras',
         weight: 1.410,
-        img: 'images/cutouts/ensaladera-esmaltada.webp?v=20261129',
-        images: ['images/cutouts/ensaladera-esmaltada.webp?v=20261129']
+        img: 'images/cutouts/ensaladera-esmaltada.webp?v=20261129_b',
+        images: ['images/cutouts/ensaladera-esmaltada.webp?v=20261129_b']
     },
     {
         id: 'ensaladera-verde-mate',
@@ -610,8 +610,8 @@ const CATALOG_ITEMS = [
         shortName: 'Ensaladera Verde Mate',
         category: 'ensaladeras',
         weight: 1.010,
-        img: 'images/cutouts/ensaladera-verde-mate.webp?v=20261129',
-        images: ['images/cutouts/ensaladera-verde-mate.webp?v=20261129']
+        img: 'images/cutouts/ensaladera-verde-mate.webp?v=20261129_b',
+        images: ['images/cutouts/ensaladera-verde-mate.webp?v=20261129_b']
     },
     {
         id: 'fuente-wt-perlada',
@@ -619,8 +619,8 @@ const CATALOG_ITEMS = [
         shortName: 'Fuente Wt Perlada',
         category: 'fuentes',
         weight: 2.070,
-        img: 'images/cutouts/fuente-wt-perlada.webp?v=20261129',
-        images: ['images/cutouts/fuente-wt-perlada.webp?v=20261129']
+        img: 'images/cutouts/fuente-wt-perlada.webp?v=20261129_b',
+        images: ['images/cutouts/fuente-wt-perlada.webp?v=20261129_b']
     },
     {
         id: 'plato-hondo-egipto',
@@ -628,8 +628,8 @@ const CATALOG_ITEMS = [
         shortName: 'Plato Hondo Egipto',
         category: 'platos',
         weight: 0.786,
-        img: 'images/cutouts/plato-hondo-egipto.webp?v=20261129',
-        images: ['images/cutouts/plato-hondo-egipto.webp?v=20261129']
+        img: 'images/cutouts/plato-hondo-egipto.webp?v=20261129_b',
+        images: ['images/cutouts/plato-hondo-egipto.webp?v=20261129_b']
     },
     {
         id: 'plato-hondo-verde-claro',
@@ -638,8 +638,8 @@ const CATALOG_ITEMS = [
         category: 'platos',
         weight: 0.610,
         shelfScale: 1.04,
-        img: 'images/cutouts/plato-hondo-verde-claro.webp?v=20261129',
-        images: ['images/cutouts/plato-hondo-verde-claro.webp?v=20261129']
+        img: 'images/cutouts/plato-hondo-verde-claro.webp?v=20261129_b',
+        images: ['images/cutouts/plato-hondo-verde-claro.webp?v=20261129_b']
     }
 ];
 
