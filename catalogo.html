@@ -55,7 +55,7 @@
         rel="stylesheet">
 
     <!-- CSS -->
-    <link rel="stylesheet" href="styles.min.css?v=20261129_proporciones">
+    <link rel="stylesheet" href="styles.min.css?v=20261201_mobile_dock">
     <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
 
     <!-- Lucide Icons -->
@@ -516,9 +516,26 @@
         </div>
     </aside>
 
+    <!-- Barra inferior fija en móvil: feedback vivo de la báscula mientras recorre la alacena -->
+    <div class="mobile-scale-dock" id="mobile-scale-dock" aria-live="polite">
+        <div class="mobile-scale-dock__info">
+            <span class="mobile-scale-dock__icon" aria-hidden="true">
+                <i data-lucide="scale"></i>
+            </span>
+            <div class="mobile-scale-dock__text">
+                <strong class="mobile-scale-dock__title" id="mobile-scale-dock-title">Tocá cualquier pieza para pesarla</strong>
+                <span class="mobile-scale-dock__meta" id="mobile-scale-dock-meta">Se suma directo a tu báscula abajo</span>
+            </div>
+        </div>
+        <button type="button" class="mobile-scale-dock__btn" id="mobile-scale-dock-btn">
+            <span>Ver báscula</span>
+            <i data-lucide="arrow-down"></i>
+        </button>
+    </div>
+
     <!-- JS Scripts -->
     <script src="https://unpkg.com/aos@next/dist/aos.js" defer></script>
-    <script src="app.min.js?v=20261129_fix" defer></script>
+    <script src="app.min.js?v=20261201_mobile_dock_v2" defer></script>
 </body>
 
 </html>

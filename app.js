@@ -118,9 +118,9 @@ const CATALOG_ITEMS = [
         name: 'Ensaladera Náutica',
         shortName: 'Ensaladera Náutica',
         category: 'ensaladeras',
-        weight: 0.945,
-        img: 'images/cutouts/ensaladera-nautica.webp?v=20261125',
-        images: ['images/cutouts/ensaladera-nautica.webp?v=20261125'],
+        weight: 0.955,
+        img: 'images/cutouts/ensaladera-nautica.webp?v=20261201_b',
+        images: ['images/cutouts/ensaladera-nautica.webp?v=20261201_b'],
         dimensions: 'Ø 25 cm · Alto 9.5 cm',
         finish: 'Esmaltado Brillante Vítreo',
         story: 'Ensaladera artesanal portuguesa de perfil abierto con franjas azul marino pintadas a mano sobre base blanca.'
@@ -130,9 +130,9 @@ const CATALOG_ITEMS = [
         name: 'Plato Principal Coral',
         shortName: 'Plato Principal Coral',
         category: 'platos',
-        weight: 0.830,
-        img: 'images/cutouts/plato-principal-coral.webp?v=20261125',
-        images: ['images/cutouts/plato-principal-coral.webp?v=20261125'],
+        weight: 0.840,
+        img: 'images/cutouts/plato-principal-coral.webp?v=20261201_b',
+        images: ['images/cutouts/plato-principal-coral.webp?v=20261201_b'],
         dimensions: 'Ø 27 cm · Alto 2.2 cm',
         finish: 'Esmaltado Satinado Suave',
         story: 'Plato playo de inspiración mediterránea con corona floral pincelada a mano en tonos coral y terracota.'
@@ -314,9 +314,9 @@ const CATALOG_ITEMS = [
         name: 'Plato Postre Coral',
         shortName: 'Plato Postre Coral',
         category: 'platos',
-        weight: 0.530,
-        img: 'images/cutouts/plato-postre-coral.webp?v=20261125',
-        images: ['images/cutouts/plato-postre-coral.webp?v=20261125'],
+        weight: 0.490,
+        img: 'images/cutouts/plato-postre-coral.webp?v=20261201_b',
+        images: ['images/cutouts/plato-postre-coral.webp?v=20261201_b'],
         dimensions: 'Ø 21 cm · Alto 2 cm',
         finish: 'Esmaltado Satinado Suave',
         story: 'Plato de postre de inspiración mediterránea con flor central y trazos radiales pincelados a mano en tonos coral y terracota.'
@@ -345,8 +345,8 @@ const CATALOG_ITEMS = [
         shortName: 'Bowl Nevado Verde',
         category: 'bowls',
         weight: 0.445,
-        img: 'images/cutouts/bowl-nevado-verde.webp?v=20261127',
-        images: ['images/cutouts/bowl-nevado-verde.webp?v=20261127']
+        img: 'images/cutouts/bowl-nevado-verde.webp?v=20261201_b',
+        images: ['images/cutouts/bowl-nevado-verde.webp?v=20261201_b']
     },
     {
         id: 'frutero-coral-bicolor',
@@ -640,6 +640,274 @@ const CATALOG_ITEMS = [
         shelfScale: 1.04,
         img: 'images/cutouts/plato-hondo-verde-claro.webp?v=20261129_b',
         images: ['images/cutouts/plato-hondo-verde-claro.webp?v=20261129_b']
+    },
+    {
+        id: 'fuente-morberg',
+        name: 'Fuente Morberg',
+        shortName: 'Fuente Morberg',
+        category: 'fuentes',
+        weight: 0.935,
+        img: 'images/cutouts/fuente-morberg.webp?v=20261201',
+        images: ['images/cutouts/fuente-morberg.webp?v=20261201']
+    },
+    {
+        id: 'platito-i-love-u',
+        name: 'Platito I♥U',
+        shortName: 'Platito I♥U',
+        category: 'platos',
+        weight: 0.185,
+        shelfScale: 0.62,
+        img: 'images/cutouts/platito-i-love-u.webp?v=20261201',
+        images: ['images/cutouts/platito-i-love-u.webp?v=20261201']
+    },
+    {
+        id: 'platito-lineado',
+        name: 'Platito Lineado',
+        shortName: 'Platito Lineado',
+        category: 'platos',
+        weight: 0.220,
+        shelfScale: 0.62,
+        img: 'images/cutouts/platito-lineado.webp?v=20261201',
+        images: ['images/cutouts/platito-lineado.webp?v=20261201']
+    },
+    {
+        id: 'plato-postre-bicolor',
+        name: 'Plato Postre Bicolor',
+        shortName: 'Plato Postre Bicolor',
+        category: 'platos',
+        weight: 0.475,
+        img: 'images/cutouts/plato-postre-bicolor.webp?v=20261201',
+        images: ['images/cutouts/plato-postre-bicolor.webp?v=20261201']
+    },
+    {
+        id: 'taza-lineada-rosa',
+        name: 'Taza Lineada Rosa',
+        shortName: 'Taza Lineada Rosa',
+        category: 'tazas',
+        weight: 0.390,
+        img: 'images/cutouts/taza-lineada-rosa.webp?v=20261201',
+        images: ['images/cutouts/taza-lineada-rosa.webp?v=20261201']
+    },
+    {
+        id: 'taza-media-esmaltada',
+        name: 'Taza Media Esmaltada',
+        shortName: 'Taza Media Esmaltada',
+        category: 'tazas',
+        weight: 0.420,
+        img: 'images/cutouts/taza-media-esmaltada.webp?v=20261201',
+        images: ['images/cutouts/taza-media-esmaltada.webp?v=20261201']
+    },
+    {
+        id: 'taza-plato-cafe-rosa',
+        name: 'Taza y Plato Café Rosa',
+        shortName: 'Taza y Plato Café Rosa',
+        category: 'tazas',
+        weight: 0.380,
+        shelfScale: 0.70,
+        img: 'images/cutouts/taza-plato-cafe-rosa.webp?v=20261201',
+        images: ['images/cutouts/taza-plato-cafe-rosa.webp?v=20261201']
+    },
+    {
+        id: 'taza-plato-cafe-verde',
+        name: 'Taza y Plato Café Verde',
+        shortName: 'Taza y Plato Café Verde',
+        category: 'tazas',
+        weight: 0.385,
+        shelfScale: 0.70,
+        img: 'images/cutouts/taza-plato-cafe-verde.webp?v=20261201',
+        images: ['images/cutouts/taza-plato-cafe-verde.webp?v=20261201']
+    },
+    {
+        id: 'tazas-i-love-u',
+        name: 'Taza I♥U',
+        shortName: 'Taza I♥U',
+        category: 'tazas',
+        weight: 0.350,
+        img: 'images/cutouts/tazas-i-love-u.webp?v=20261201',
+        images: ['images/cutouts/tazas-i-love-u.webp?v=20261201']
+    },
+    {
+        id: 'vacito-cafe-blanco',
+        name: 'Vasito Café Blanco',
+        shortName: 'Vasito Café Blanco',
+        category: 'vasos',
+        weight: 0.115,
+        shelfScale: 0.48,
+        img: 'images/cutouts/vacito-cafe-blanco.webp?v=20261201',
+        images: ['images/cutouts/vacito-cafe-blanco.webp?v=20261201']
+    },
+    {
+        id: 'vacito-cafe-negro',
+        name: 'Vasito Café Negro',
+        shortName: 'Vasito Café Negro',
+        category: 'vasos',
+        weight: 0.115,
+        shelfScale: 0.48,
+        img: 'images/cutouts/vacito-cafe-negro.webp?v=20261201',
+        images: ['images/cutouts/vacito-cafe-negro.webp?v=20261201']
+    },
+    {
+        id: 'vaso-corazoncito',
+        name: 'Vaso Corazoncito ♥',
+        shortName: 'Vaso Corazoncito ♥',
+        category: 'vasos',
+        weight: 0.185,
+        img: 'images/cutouts/vaso-corazoncito.webp?v=20261201',
+        images: ['images/cutouts/vaso-corazoncito.webp?v=20261201']
+    },
+    {
+        id: 'bowl-bordes-azules-esmaltado',
+        name: 'Bowl Bordes Azules Esmaltado',
+        shortName: 'Bowl Bordes Azules',
+        category: 'bowls',
+        weight: 0.300,
+        img: 'images/cutouts/bowl-bordes-azules-esmaltado.webp?v=20261201_b',
+        images: ['images/cutouts/bowl-bordes-azules-esmaltado.webp?v=20261201_b']
+    },
+    {
+        id: 'plato-sitio-wt',
+        name: 'Plato de Sitio Wt',
+        shortName: 'Plato de Sitio Wt',
+        category: 'platos',
+        weight: 1.190,
+        shelfScale: 1.12,
+        img: 'images/cutouts/plato-sitio-wt.webp?v=20261201_b',
+        images: ['images/cutouts/plato-sitio-wt.webp?v=20261201_b']
+    },
+    {
+        id: 'plato-postre-bordes-irregulares',
+        name: 'Plato Postre Bordes Irregulares',
+        shortName: 'Plato Postre Irregulares',
+        category: 'platos',
+        weight: 0.495,
+        img: 'images/cutouts/plato-postre-bordes-irregulares.webp?v=20261201_b',
+        images: ['images/cutouts/plato-postre-bordes-irregulares.webp?v=20261201_b']
+    },
+    {
+        id: 'plato-postre-esmaltado-negro',
+        name: 'Plato Postre Esmaltado Negro',
+        shortName: 'Plato Postre Negro',
+        category: 'platos',
+        weight: 0.495,
+        img: 'images/cutouts/plato-postre-esmaltado-negro.webp?v=20261201_b',
+        images: ['images/cutouts/plato-postre-esmaltado-negro.webp?v=20261201_b']
+    },
+    {
+        id: 'plato-postre-perlado-fino',
+        name: 'Plato Postre Perlado Fino',
+        shortName: 'Plato Postre Perlado Fino',
+        category: 'platos',
+        weight: 0.540,
+        img: 'images/cutouts/plato-postre-perlado-fino.webp?v=20261201_b',
+        images: ['images/cutouts/plato-postre-perlado-fino.webp?v=20261201_b']
+    },
+    {
+        id: 'plato-principal-perlado-fino',
+        name: 'Plato Principal Perlado Fino',
+        shortName: 'Plato Principal Perlado Fino',
+        category: 'platos',
+        weight: 0.755,
+        img: 'images/cutouts/plato-principal-perlado-fino.webp?v=20261201_b',
+        images: ['images/cutouts/plato-principal-perlado-fino.webp?v=20261201_b']
+    },
+    {
+        id: 'taza-medio-esmaltar',
+        name: 'Taza Medio Esmaltar',
+        shortName: 'Taza Medio Esmaltar',
+        category: 'tazas',
+        weight: 0.420,
+        img: 'images/cutouts/taza-medio-esmaltar.webp?v=20261201_b',
+        images: ['images/cutouts/taza-medio-esmaltar.webp?v=20261201_b']
+    },
+    {
+        id: 'bowl-nautico',
+        name: 'Bowl Náutico',
+        shortName: 'Bowl Náutico',
+        category: 'bowls',
+        weight: 0.335,
+        img: 'images/cutouts/bowl-nautico.webp?v=20261201_b',
+        images: ['images/cutouts/bowl-nautico.webp?v=20261201_b']
+    },
+    {
+        id: 'plato-postre-nautico',
+        name: 'Plato Postre Náutico',
+        shortName: 'Plato Postre Náutico',
+        category: 'platos',
+        weight: 0.585,
+        img: 'images/cutouts/plato-postre-nautico.webp?v=20261201_b',
+        images: ['images/cutouts/plato-postre-nautico.webp?v=20261201_b']
+    },
+    {
+        id: 'plato-principal-nautico',
+        name: 'Plato Principal Náutico',
+        shortName: 'Plato Principal Náutico',
+        category: 'platos',
+        weight: 0.790,
+        img: 'images/cutouts/plato-principal-nautico.webp?v=20261201_b',
+        images: ['images/cutouts/plato-principal-nautico.webp?v=20261201_b']
+    },
+    {
+        id: 'bowl-biscocho-crema',
+        name: 'Bowl Biscocho Crema',
+        shortName: 'Bowl Biscocho Crema',
+        category: 'bowls',
+        weight: 0.710,
+        img: 'images/cutouts/bowl-biscocho-crema.webp?v=20261201_b',
+        images: ['images/cutouts/bowl-biscocho-crema.webp?v=20261201_b']
+    },
+    {
+        id: 'plato-principal-biscocho-crema',
+        name: 'Plato Principal Biscocho Crema',
+        shortName: 'Plato Biscocho Crema',
+        category: 'platos',
+        weight: 0.910,
+        img: 'images/cutouts/plato-principal-biscocho-crema.webp?v=20261201_b',
+        images: ['images/cutouts/plato-principal-biscocho-crema.webp?v=20261201_b']
+    },
+    {
+        id: 'frutero-coral-multicolor',
+        name: 'Frutero Coral Multicolor',
+        shortName: 'Frutero Coral Multicolor',
+        category: 'ensaladeras',
+        weight: 1.010,
+        img: 'images/cutouts/frutero-coral-multicolor.webp?v=20261201_b',
+        images: ['images/cutouts/frutero-coral-multicolor.webp?v=20261201_b']
+    },
+    {
+        id: 'plato-hondo-hat-principal',
+        name: 'Plato Hondo Hat Principal',
+        shortName: 'Plato Hondo Hat',
+        category: 'platos',
+        weight: 1.010,
+        img: 'images/cutouts/plato-hondo-hat-principal.webp?v=20261201_b',
+        images: ['images/cutouts/plato-hondo-hat-principal.webp?v=20261201_b']
+    },
+    {
+        id: 'plato-hondo-hat-postre',
+        name: 'Plato Hondo Hat Postre',
+        shortName: 'Plato Hondo Hat Postre',
+        category: 'platos',
+        weight: 0.460,
+        img: 'images/cutouts/plato-hondo-hat-postre.webp?v=20261201_b',
+        images: ['images/cutouts/plato-hondo-hat-postre.webp?v=20261201_b']
+    },
+    {
+        id: 'plato-postre-nevado-verde',
+        name: 'Plato Postre Nevado Verde',
+        shortName: 'Plato Postre Nevado Verde',
+        category: 'platos',
+        weight: 0.650,
+        img: 'images/cutouts/plato-postre-nevado-verde.webp?v=20261201_b',
+        images: ['images/cutouts/plato-postre-nevado-verde.webp?v=20261201_b']
+    },
+    {
+        id: 'plato-principal-nevado-verde',
+        name: 'Plato Principal Nevado Verde',
+        shortName: 'Plato Principal Nevado Verde',
+        category: 'platos',
+        weight: 0.955,
+        img: 'images/cutouts/plato-principal-nevado-verde.webp?v=20261201_b',
+        images: ['images/cutouts/plato-principal-nevado-verde.webp?v=20261201_b']
     }
 ];
 
@@ -684,6 +952,13 @@ const btnCheckout = document.getElementById('btn-checkout');
 const navScaleWidget = document.getElementById('nav-scale-widget');
 const navScaleCount = document.getElementById('nav-scale-count');
 const navScaleWeight = document.getElementById('nav-scale-weight');
+
+// Mobile Sticky Mini-Báscula Dock (catalogo.html)
+const mobileScaleDock = document.getElementById('mobile-scale-dock');
+const mobileScaleDockTitle = document.getElementById('mobile-scale-dock-title');
+const mobileScaleDockMeta = document.getElementById('mobile-scale-dock-meta');
+const mobileScaleDockBtn = document.getElementById('mobile-scale-dock-btn');
+let lastMobileDockCount = -1;
 
 // Alacena Elements
 const alacenaShelvesStage = document.getElementById('alacena-shelves-stage');
@@ -1124,6 +1399,33 @@ if (navScaleWidget && navScaleWidget.tagName === 'BUTTON') {
     });
 }
 
+// Mobile Sticky Mini-Báscula Dock: scroll suave a la tarjeta de la báscula y auto-ocultado cuando ya está visible
+if (mobileScaleDock) {
+    const scrollToScaleDashboard = () => {
+        const scaleCard = document.querySelector('#scale-dashboard .scale-console-card') || document.getElementById('analog-scale-widget') || document.getElementById('scale-dashboard');
+        if (!scaleCard) return;
+        const navOffset = 82;
+        const targetY = Math.max(0, scaleCard.getBoundingClientRect().top + window.scrollY - navOffset);
+        window.scrollTo({ top: targetY, behavior: 'smooth' });
+    };
+    if (mobileScaleDockBtn) {
+        mobileScaleDockBtn.addEventListener('click', scrollToScaleDashboard);
+    }
+    const dockInfo = mobileScaleDock.querySelector('.mobile-scale-dock__info');
+    if (dockInfo) {
+        dockInfo.addEventListener('click', scrollToScaleDashboard);
+    }
+    const scaleDashboardEl = document.getElementById('scale-dashboard');
+    if (scaleDashboardEl && typeof IntersectionObserver !== 'undefined') {
+        const dockObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                mobileScaleDock.classList.toggle('is-hidden-near-scale', entry.isIntersecting);
+            });
+        }, { threshold: 0.12 });
+        dockObserver.observe(scaleDashboardEl);
+    }
+}
+
 // Renderizado ordenado en columnas sobre el platillo de la báscula (apilado por artículo)
 const renderStackedTrayItems = () => {
     if (!scaleStackedItems) return;
@@ -1220,6 +1522,26 @@ const updateScale = () => {
     }
     if (navScaleWidget) {
         navScaleWidget.classList.toggle('has-items', totalPieces > 0);
+    }
+
+    // Update Mobile Sticky Mini-Báscula Dock
+    if (mobileScaleDock) {
+        mobileScaleDock.classList.toggle('has-items', totalPieces > 0);
+        if (mobileScaleDockTitle && mobileScaleDockMeta) {
+            if (totalPieces === 0) {
+                mobileScaleDockTitle.textContent = 'Tocá cualquier pieza para pesarla';
+                mobileScaleDockMeta.textContent = 'Se suma directo a tu báscula abajo';
+            } else {
+                mobileScaleDockTitle.textContent = `${totalPieces === 1 ? '1 pieza' : `${totalPieces} piezas`} · ${totalWeight.toFixed(2)} kg`;
+                mobileScaleDockMeta.textContent = `Estimado ${formatCurrency(totalPrice)}`;
+            }
+        }
+        if (lastMobileDockCount !== -1 && totalPieces > lastMobileDockCount) {
+            mobileScaleDock.classList.remove('mobile-scale-dock--pulse');
+            void mobileScaleDock.offsetWidth;
+            mobileScaleDock.classList.add('mobile-scale-dock--pulse');
+        }
+        lastMobileDockCount = totalPieces;
     }
 
     // If we are on index.html (no scale DOM), we're done
