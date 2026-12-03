@@ -1,0 +1,2763 @@
+<!DOCTYPE html>
+<html lang="es-UY">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>BasKula · Edición Editorial: Colecciones de Platos</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Lora:ital,wght@0,400..700;1,400..700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Base luminosa y editorial de la Versión 1 */
+            --cream-bg: #FAF7F2;
+            --cream-soft: #F3EDE2;
+            --cream-card: #FFFFFF;
+            --charcoal: #1E1C1A;
+            --charcoal-soft: #4A453E;
+            --charcoal-muted: #7A7369;
+            --border-warm: #E4DDD0;
+
+            /* Paleta de Branding BasKula (variación armónica y sutil) */
+            --brand-mustard: #C88A1E;
+            --brand-mustard-light: #E2A727;
+            --brand-mustard-pale: #F7EFE0;
+            --brand-mustard-ink: #8F5E0A;
+
+            --brand-terracotta: #C66B4E;
+            --brand-terracotta-pale: #F9EEE9;
+            --brand-terracotta-ink: #99482F;
+
+            --brand-olive: #6E8058;
+            --brand-olive-pale: #EFF3EA;
+            --brand-olive-ink: #4A5A37;
+
+            --brand-wood: #8B5A2B;
+            --brand-avena: #EDE3D5;
+            --brand-avena-pale: #F6F0E7;
+            --brand-wood-ink: #6B431E;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-print-color-adjust: exact !important;
+            print-color-adjust: exact !important;
+        }
+
+        @page {
+            size: A4 portrait;
+            margin: 0;
+        }
+
+        body {
+            background-color: #2A2724;
+            color: var(--charcoal);
+            font-family: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.45;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 28px;
+            padding: 28px 0;
+        }
+
+        /* ==========================================================
+           BARRA FLOTANTE EN PANTALLA Y MODO EDICIÓN
+           ========================================================== */
+        .screen-toolbar {
+            position: fixed;
+            top: 18px;
+            right: 24px;
+            z-index: 999;
+            display: flex;
+            gap: 10px;
+            background: rgba(30, 28, 26, 0.92);
+            backdrop-filter: blur(10px);
+            padding: 10px 16px;
+            border-radius: 999px;
+            border: 1px solid rgba(226, 167, 39, 0.35);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+        }
+
+        .screen-toolbar button,
+        .screen-toolbar a {
+            background: var(--brand-mustard-light);
+            color: #1E1C1A;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 600;
+            font-size: 0.84rem;
+            border: none;
+            padding: 8px 18px;
+            border-radius: 999px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: transform 0.15s ease, background 0.15s ease;
+        }
+
+        .screen-toolbar button:hover,
+        .screen-toolbar a:hover {
+            background: #f0b636;
+            transform: translateY(-1px);
+        }
+
+        .screen-toolbar a.secondary,
+        .screen-toolbar button.secondary {
+            background: transparent;
+            color: #FAF7F2;
+            border: 1px solid rgba(250, 247, 242, 0.25);
+        }
+
+        .screen-toolbar button.edit-btn.active {
+            background: var(--brand-olive);
+            color: #FFFFFF;
+            box-shadow: 0 0 0 3px rgba(110, 128, 88, 0.3);
+        }
+
+        .edit-mode-banner {
+            position: fixed;
+            bottom: 18px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 999;
+            background: rgba(30, 28, 26, 0.96);
+            backdrop-filter: blur(12px);
+            color: #FAF7F2;
+            border: 1px solid rgba(226, 167, 39, 0.55);
+            padding: 10px 18px;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.5);
+            display: none;
+            align-items: center;
+            gap: 14px;
+            white-space: nowrap;
+            max-width: 96vw;
+            overflow-x: auto;
+        }
+
+        body.is-editing .edit-mode-banner {
+            display: flex;
+        }
+
+        .editor-group {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .editor-divider {
+            width: 1px;
+            height: 20px;
+            background: rgba(250, 247, 242, 0.2);
+            flex-shrink: 0;
+        }
+
+        .editor-label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #F4C458;
+            letter-spacing: 0.04em;
+        }
+
+        .editor-target-badge {
+            font-size: 0.72rem;
+            background: rgba(250, 247, 242, 0.12);
+            color: #FAF7F2;
+            padding: 3px 9px;
+            border-radius: 999px;
+            max-width: 150px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .color-swatch-btn {
+            width: 19px;
+            height: 19px;
+            border-radius: 50%;
+            border: 1.5px solid rgba(255, 255, 255, 0.45);
+            cursor: pointer;
+            transition: transform 0.12s ease, border-color 0.12s ease;
+            flex-shrink: 0;
+        }
+
+        .color-swatch-btn:hover {
+            transform: scale(1.18);
+            border-color: #FFFFFF;
+        }
+
+        .color-picker-input {
+            width: 24px;
+            height: 22px;
+            padding: 0;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            border-radius: 6px;
+            background: transparent;
+            cursor: pointer;
+        }
+
+        .editor-mini-btn {
+            background: rgba(250, 247, 242, 0.12);
+            color: #FAF7F2;
+            border: 1px solid rgba(250, 247, 242, 0.22);
+            border-radius: 999px;
+            padding: 4px 10px;
+            font-size: 0.72rem;
+            font-family: 'Outfit', sans-serif;
+            cursor: pointer;
+            transition: background 0.15s ease;
+        }
+
+        .editor-mini-btn:hover {
+            background: rgba(250, 247, 242, 0.24);
+        }
+
+        body.is-editing [contenteditable="true"] {
+            outline: 1.5px dashed rgba(200, 138, 30, 0.55);
+            outline-offset: 2px;
+            border-radius: 3px;
+            cursor: text;
+        }
+
+        body.is-editing [contenteditable="true"]:hover {
+            outline-color: var(--brand-mustard);
+        }
+
+        body.is-editing [contenteditable="true"]:focus {
+            outline: 2px solid var(--brand-olive);
+        }
+
+        body.is-editing .editor-selected-box {
+            outline: 2px solid #E2A727 !important;
+            outline-offset: 2px;
+        }
+
+        body.is-editing .editor-selected-text {
+            outline: 2px solid #6E8058 !important;
+            outline-offset: 2px;
+        }
+
+        @media print {
+            body {
+                background: none;
+                padding: 0;
+                gap: 0;
+                display: block;
+            }
+            .screen-toolbar,
+            .edit-mode-banner {
+                display: none !important;
+            }
+            [contenteditable="true"],
+            .editor-selected-box,
+            .editor-selected-text {
+                outline: none !important;
+            }
+            .mag-page {
+                box-shadow: none !important;
+                margin: 0 !important;
+                page-break-after: always;
+                break-after: page;
+            }
+            .mag-page:last-child {
+                page-break-after: auto;
+                break-after: auto;
+            }
+        }
+
+        /* ==========================================================
+           ESTRUCTURA DE PÁGINA A4 (ESTÉTICA VERSIÓN 1 + MATICES DE MARCA)
+           ========================================================== */
+        .mag-page {
+            width: 210mm;
+            height: 297mm;
+            background-color: var(--cream-bg);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 22px 60px rgba(0, 0, 0, 0.45);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        /* Sutileza de fondos cálidos alternados dentro de la familia Crema/Avena */
+        .mag-page--warm-avena {
+            background: linear-gradient(180deg, #F8F3EB 0%, #FAF7F2 50%, #F6EFE5 100%);
+        }
+
+        .mag-page--soft-sage {
+            background: linear-gradient(180deg, #F6F8F3 0%, #FAF7F2 45%, #FAF7F2 100%);
+        }
+
+        .mag-page--soft-blush {
+            background: linear-gradient(180deg, #FBF5F2 0%, #FAF7F2 45%, #FAF7F2 100%);
+        }
+
+        /* Toldo sutil editorial arriba (clásico BasKula) */
+        .awning-strip {
+            width: 100%;
+            height: 4.5mm;
+            background: repeating-linear-gradient(
+                90deg,
+                #1E1C1A 0mm,
+                #1E1C1A 9mm,
+                #FAF7F2 9mm,
+                #FAF7F2 18mm
+            );
+            border-bottom: 0.5mm solid var(--brand-mustard);
+            flex-shrink: 0;
+        }
+
+        .awning-strip--terracotta {
+            border-bottom-color: var(--brand-terracotta);
+        }
+
+        .awning-strip--olive {
+            border-bottom-color: var(--brand-olive);
+        }
+
+        /* Cabecera de revista en páginas interiores */
+        .page-running-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 4.5mm 13mm 3.5mm;
+            border-bottom: 0.3mm solid var(--border-warm);
+            font-size: 7pt;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--charcoal-muted);
+            flex-shrink: 0;
+            white-space: nowrap;
+        }
+
+        .page-running-header .brand-mini {
+            font-family: 'Lora', serif;
+            font-weight: 600;
+            color: var(--charcoal);
+            letter-spacing: 0.12em;
+        }
+
+        .page-running-header .rate-pill {
+            background: var(--brand-mustard-pale);
+            color: var(--brand-mustard-ink);
+            border: 0.3mm solid rgba(200, 138, 30, 0.35);
+            padding: 1mm 3.2mm;
+            border-radius: 999px;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+        }
+
+        .rate-pill--terracotta {
+            background: var(--brand-terracotta-pale) !important;
+            color: var(--brand-terracotta-ink) !important;
+            border-color: rgba(198, 107, 78, 0.35) !important;
+        }
+
+        .rate-pill--olive {
+            background: var(--brand-olive-pale) !important;
+            color: var(--brand-olive-ink) !important;
+            border-color: rgba(110, 128, 88, 0.35) !important;
+        }
+
+        /* Pie de revista en páginas interiores */
+        .page-running-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 3.5mm 13mm 4.5mm;
+            border-top: 0.3mm solid var(--border-warm);
+            font-size: 7.2pt;
+            color: var(--charcoal-muted);
+            letter-spacing: 0.06em;
+            flex-shrink: 0;
+        }
+
+        .page-running-footer .page-num {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 11.5pt;
+            font-weight: 700;
+            color: var(--charcoal);
+        }
+
+        /* ==========================================================
+           PÁGINA 1: PORTADA DE REVISTA & MANIFIESTO (FIEL A VERSIÓN 1)
+           ========================================================== */
+        .cover-body {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            padding: 8.5mm 14mm 6.5mm;
+            justify-content: space-between;
+        }
+
+        .cover-masthead {
+            text-align: center;
+            border-bottom: 0.4mm solid var(--charcoal);
+            padding-bottom: 4.2mm;
+        }
+
+        .cover-issue-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 7.2pt;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--charcoal-soft);
+            margin-bottom: 3.5mm;
+            border-bottom: 0.25mm solid var(--border-warm);
+            padding-bottom: 2.2mm;
+        }
+
+        .cover-logo {
+            height: 15.5mm;
+            width: auto;
+            margin: 0.5mm auto 1.8mm;
+            display: block;
+        }
+
+        .cover-journal-sub {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 12.2pt;
+            color: var(--charcoal-soft);
+            letter-spacing: 0.04em;
+        }
+
+        /* Hero Editorial Frame */
+        .cover-hero-frame {
+            position: relative;
+            height: 108mm;
+            border-radius: 3mm;
+            overflow: hidden;
+            border: 0.4mm solid var(--border-warm);
+            margin: 4mm 0;
+            background: #1E1C1A;
+        }
+
+        .cover-hero-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 42%;
+            opacity: 0.88;
+        }
+
+        .cover-hero-gradient {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                180deg,
+                rgba(20, 18, 16, 0.12) 0%,
+                rgba(20, 18, 16, 0.44) 48%,
+                rgba(20, 18, 16, 0.88) 100%
+            );
+        }
+
+        .cover-hero-overlay {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 8.5mm 10mm;
+            color: #FAF7F2;
+        }
+
+        .cover-kicker {
+            display: inline-block;
+            align-self: flex-start;
+            background: var(--brand-mustard-light);
+            color: #1E1C1A;
+            font-size: 7.2pt;
+            font-weight: 700;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            padding: 1.4mm 3.8mm;
+            border-radius: 999px;
+            margin-bottom: 3mm;
+        }
+
+        .cover-main-headline {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 32pt;
+            font-weight: 600;
+            line-height: 1.02;
+            letter-spacing: -0.01em;
+            margin-bottom: 2.5mm;
+        }
+
+        .cover-main-headline em {
+            font-style: italic;
+            color: #F4C458;
+            font-weight: 500;
+        }
+
+        .cover-lead {
+            font-size: 9.4pt;
+            font-weight: 300;
+            color: rgba(250, 247, 242, 0.92);
+            max-width: 150mm;
+            line-height: 1.45;
+        }
+
+        /* Editorial Inferior en Portada: Filosofía + Sumario Completo */
+        .cover-editorial-grid {
+            display: grid;
+            grid-template-columns: 0.92fr 1.28fr;
+            gap: 6.5mm;
+            align-items: stretch;
+            background: var(--cream-soft);
+            border: 0.3mm solid var(--border-warm);
+            border-radius: 3mm;
+            padding: 5.2mm 6.2mm;
+        }
+
+        .manifesto-col {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding-right: 5mm;
+            border-right: 0.3mm solid var(--border-warm);
+        }
+
+        .manifesto-eyebrow {
+            font-size: 6.8pt;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--brand-terracotta);
+            font-weight: 700;
+            margin-bottom: 1.2mm;
+            display: block;
+        }
+
+        .manifesto-title {
+            font-family: 'Lora', serif;
+            font-size: 12.8pt;
+            font-weight: 600;
+            color: var(--charcoal);
+            margin-bottom: 2mm;
+            line-height: 1.2;
+        }
+
+        .manifesto-text {
+            font-size: 8.1pt;
+            color: var(--charcoal-soft);
+            line-height: 1.48;
+            margin-bottom: 3mm;
+        }
+
+        /* Pastillas de colores de marca sutiles */
+        .brand-color-bar {
+            display: flex;
+            gap: 1.6mm;
+            margin-bottom: 3mm;
+        }
+
+        .brand-color-chip {
+            height: 1.4mm;
+            flex: 1;
+            border-radius: 99px;
+        }
+
+        .rate-callout-box {
+            background: var(--charcoal);
+            color: var(--cream-bg);
+            padding: 3.2mm 4mm;
+            border-radius: 2mm;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-left: 1.2mm solid var(--brand-mustard-light);
+        }
+
+        .rate-callout-box .rate-label {
+            font-size: 7pt;
+            text-transform: uppercase;
+            letter-spacing: 0.13em;
+            color: rgba(250, 247, 242, 0.8);
+            display: block;
+        }
+
+        .rate-callout-box .rate-sub {
+            font-size: 6.6pt;
+            color: rgba(250, 247, 242, 0.6);
+        }
+
+        .rate-callout-box .rate-number {
+            font-family: 'Lora', serif;
+            font-size: 13.8pt;
+            font-weight: 700;
+            color: #F4C458;
+            white-space: nowrap;
+        }
+
+        /* Sumario en 2 sub-columnas limpias */
+        .toc-col {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .toc-header-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            border-bottom: 0.3mm solid var(--charcoal);
+            padding-bottom: 1.4mm;
+            margin-bottom: 2.4mm;
+        }
+
+        .toc-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 11.5pt;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--charcoal);
+        }
+
+        .toc-subtitle {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 9.5pt;
+            color: var(--charcoal-muted);
+        }
+
+        .toc-grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            column-gap: 4.5mm;
+            row-gap: 1.4mm;
+            list-style: none;
+        }
+
+        .toc-item {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            font-size: 7.4pt;
+            border-bottom: 0.22mm dotted rgba(122, 115, 105, 0.35);
+            padding-bottom: 0.9mm;
+            gap: 1.5mm;
+        }
+
+        .toc-item-left {
+            display: flex;
+            align-items: baseline;
+            gap: 1.5mm;
+            min-width: 0;
+        }
+
+        .toc-num {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 700;
+            font-style: italic;
+            color: var(--brand-mustard);
+            font-size: 8.8pt;
+            width: 4.2mm;
+            flex-shrink: 0;
+        }
+
+        .toc-name {
+            font-weight: 600;
+            color: var(--charcoal);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .toc-count {
+            font-size: 6.7pt;
+            color: var(--charcoal-muted);
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        /* ==========================================================
+           SECCIONES DE COLECCIÓN (PÁGINAS INTERIORES — ESTILO V1)
+           ========================================================== */
+        .spread-content {
+            flex: 1;
+            padding: 4.8mm 13mm;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 4mm;
+        }
+
+        .collection-block {
+            background: var(--cream-card);
+            border: 0.35mm solid var(--border-warm);
+            border-radius: 3mm;
+            padding: 4.6mm 5.8mm;
+            display: flex;
+            flex-direction: column;
+            gap: 3.6mm;
+            position: relative;
+            box-shadow: 0 3px 14px rgba(30, 28, 26, 0.03);
+
+            /* Variables por defecto del tema de colección (Mostaza) */
+            --col-accent: var(--brand-mustard);
+            --col-Tint: var(--brand-mustard-pale);
+            --col-Ink: var(--brand-mustard-ink);
+            --col-CardBg: var(--cream-bg);
+        }
+
+        /* Temas cromáticos sutiles de la marca BasKula */
+        .theme-mustard {
+            --col-accent: var(--brand-mustard);
+            --col-Tint: var(--brand-mustard-pale);
+            --col-Ink: var(--brand-mustard-ink);
+            --col-CardBg: #FAF7F2;
+        }
+
+        .theme-terracotta {
+            --col-accent: var(--brand-terracotta);
+            --col-Tint: var(--brand-terracotta-pale);
+            --col-Ink: var(--brand-terracotta-ink);
+            --col-CardBg: #FBF7F5;
+            border-color: #E8D8D0;
+        }
+
+        .theme-olive {
+            --col-accent: var(--brand-olive);
+            --col-Tint: var(--brand-olive-pale);
+            --col-Ink: var(--brand-olive-ink);
+            --col-CardBg: #F7F9F5;
+            border-color: #DCE2D5;
+        }
+
+        .theme-wood {
+            --col-accent: var(--brand-wood);
+            --col-Tint: var(--brand-avena-pale);
+            --col-Ink: var(--brand-wood-ink);
+            --col-CardBg: #FAF6F0;
+            border-color: #E3D8C8;
+        }
+
+        .collection-block::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 5.8mm;
+            width: 20mm;
+            height: 1.1mm;
+            background: var(--col-accent);
+            border-radius: 0 0 2px 2px;
+        }
+
+        .collection-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            border-bottom: 0.3mm solid var(--cream-soft);
+            padding-bottom: 2.5mm;
+            gap: 5mm;
+        }
+
+        .collection-title-group {
+            max-width: 126mm;
+        }
+
+        .collection-chapter {
+            font-size: 6.8pt;
+            font-weight: 700;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--col-accent);
+            display: block;
+            margin-bottom: 0.6mm;
+        }
+
+        .collection-name {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 19.5pt;
+            font-weight: 700;
+            line-height: 1.04;
+            color: var(--charcoal);
+            letter-spacing: -0.01em;
+        }
+
+        .collection-name em {
+            font-style: italic;
+            font-weight: 500;
+            color: var(--charcoal-soft);
+            font-size: 15.5pt;
+        }
+
+        .collection-desc {
+            font-size: 8pt;
+            color: var(--charcoal-soft);
+            margin-top: 1.1mm;
+            line-height: 1.38;
+        }
+
+        .collection-palette-pill {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            text-align: right;
+            flex-shrink: 0;
+        }
+
+        .swatch-dots {
+            display: flex;
+            gap: 1.5mm;
+            margin-bottom: 1.2mm;
+        }
+
+        .swatch-dot {
+            width: 3.6mm;
+            height: 3.6mm;
+            border-radius: 50%;
+            border: 0.25mm solid rgba(0,0,0,0.16);
+        }
+
+        .collection-finish-tag {
+            font-size: 6.8pt;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: var(--col-Ink);
+            background: var(--col-Tint);
+            padding: 0.9mm 2.8mm;
+            border-radius: 999px;
+            border: 0.25mm solid rgba(0, 0, 0, 0.08);
+            font-weight: 600;
+        }
+
+        /* ==========================================================
+           TARJETAS DE PLATOS LIMPIAS (SIN PÁRRAFO DEBAJO DEL NOMBRE)
+           ========================================================== */
+        .plates-grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 4.5mm;
+        }
+
+        .plates-grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 5mm;
+        }
+
+        /* Tarjeta Vertical (en grillas de 3 platos) */
+        .plate-card {
+            background: var(--col-CardBg);
+            border: 0.3mm solid var(--border-warm);
+            border-radius: 2.5mm;
+            padding: 3.6mm 4mm 3.8mm;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-width: 0;
+        }
+
+        .plate-stage {
+            position: relative;
+            width: 100%;
+            height: 46mm;
+            background: transparent;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 3mm;
+            border: none;
+            overflow: visible;
+        }
+
+        .plate-type-badge {
+            position: absolute;
+            top: 2.2mm;
+            left: 2.2mm;
+            font-size: 6pt;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.13em;
+            color: var(--charcoal-soft);
+            background: rgba(255, 255, 255, 0.92);
+            padding: 0.6mm 2.2mm;
+            border-radius: 999px;
+            border: 0.2mm solid var(--border-warm);
+            z-index: 2;
+        }
+
+        .plate-type-badge--unit {
+            background: var(--brand-terracotta-pale);
+            color: var(--brand-terracotta-ink);
+            border-color: rgba(198, 107, 78, 0.35);
+        }
+
+        .plate-img {
+            max-width: 84%;
+            max-height: 84%;
+            object-fit: contain;
+            filter: drop-shadow(0 5px 9px rgba(30, 28, 26, 0.15));
+        }
+
+        .plate-title {
+            font-family: 'Lora', serif;
+            font-size: 9.8pt;
+            font-weight: 600;
+            color: var(--charcoal);
+            line-height: 1.24;
+        }
+
+        .plate-metrics {
+            margin-top: 2.4mm;
+            padding-top: 2.2mm;
+            border-top: 0.25mm solid var(--border-warm);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 2mm;
+        }
+
+        .metric-weight {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .metric-caption {
+            font-size: 5.8pt;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: var(--charcoal-muted);
+            white-space: nowrap;
+        }
+
+        .metric-weight-val {
+            font-size: 8.3pt;
+            font-weight: 600;
+            color: var(--charcoal);
+            white-space: nowrap;
+        }
+
+        .metric-price {
+            text-align: right;
+            background: var(--col-Tint);
+            border: 0.25mm solid rgba(0, 0, 0, 0.1);
+            padding: 1mm 2.6mm;
+            border-radius: 1.6mm;
+            flex-shrink: 0;
+        }
+
+        .metric-price .metric-caption {
+            color: var(--col-Ink);
+            display: block;
+            opacity: 0.85;
+        }
+
+        .metric-price-val {
+            font-family: 'Lora', serif;
+            font-size: 9.4pt;
+            font-weight: 700;
+            color: var(--col-Ink);
+            white-space: nowrap;
+            display: block;
+        }
+
+        /* Tarjeta Horizontal (en páginas de dúos 2 columnas — fiel a Pág. 3 de Versión 1 pero sin texto largo) */
+        .plate-card--horizontal {
+            flex-direction: row;
+            align-items: center;
+            gap: 4.2mm;
+            padding: 3.2mm 3.8mm;
+        }
+
+        .plate-card--horizontal .plate-stage {
+            width: 34mm;
+            height: 34mm;
+            margin-bottom: 0;
+            flex-shrink: 0;
+        }
+
+        .plate-card--horizontal .plate-body-col {
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .plate-role-kicker {
+            font-size: 6pt;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--col-accent);
+            margin-bottom: 0.8mm;
+            display: block;
+        }
+
+        .plate-card--horizontal .plate-title {
+            font-size: 10pt;
+            margin-bottom: 0.4mm;
+        }
+
+        .plate-card--horizontal .plate-metrics {
+            margin-top: 2.6mm;
+            padding-top: 2mm;
+        }
+
+        /* Bloques compactos cuando entran 3 colecciones por página */
+        .compact-spread {
+            gap: 3.6mm;
+        }
+
+        .compact-spread .collection-block {
+            padding: 3.8mm 5.2mm 4.2mm;
+            gap: 3mm;
+        }
+
+        .compact-spread .collection-name {
+            font-size: 17.5pt;
+        }
+
+        /* Franja de cita editorial / nota de estilo entre colecciones */
+        .editorial-pullquote {
+            background: var(--cream-soft);
+            border-left: 1.1mm solid var(--brand-mustard);
+            border-radius: 0 2mm 2mm 0;
+            padding: 3.2mm 5mm;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6mm;
+        }
+
+        .editorial-pullquote--terracotta {
+            background: var(--brand-terracotta-pale);
+            border-left-color: var(--brand-terracotta);
+        }
+
+        .editorial-pullquote--olive {
+            background: var(--brand-olive-pale);
+            border-left-color: var(--brand-olive);
+        }
+
+        .editorial-pullquote p {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 11pt;
+            color: var(--charcoal);
+            line-height: 1.3;
+        }
+
+        .editorial-pullquote span {
+            font-family: 'Outfit', sans-serif;
+            font-style: normal;
+            font-size: 6.8pt;
+            text-transform: uppercase;
+            letter-spacing: 0.16em;
+            color: var(--charcoal-soft);
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        /* Fila combinada 2 + 1 para Perlado Fino + Biscocho */
+        .split-row-2-1 {
+            display: grid;
+            grid-template-columns: 1.98fr 1fr;
+            gap: 4.5mm;
+        }
+
+        /* ==========================================================
+           BLOQUE DE CIERRE / CONTRATAPA EDITORIAL (FIEL A VERSIÓN 1)
+           ========================================================== */
+        .closing-colophon {
+            background: var(--charcoal);
+            color: var(--cream-bg);
+            border-radius: 3mm;
+            padding: 5.8mm 7mm;
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 6.5mm;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .closing-colophon::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1.2mm;
+            background: linear-gradient(
+                90deg,
+                var(--brand-terracotta) 0%,
+                var(--brand-mustard-light) 50%,
+                var(--brand-olive) 100%
+            );
+        }
+
+        .colophon-left h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 18pt;
+            font-weight: 600;
+            color: #F4C458;
+            margin-bottom: 1.8mm;
+            line-height: 1.1;
+        }
+
+        .colophon-left p {
+            font-size: 8.1pt;
+            color: rgba(250, 247, 242, 0.85);
+            line-height: 1.46;
+            margin-bottom: 3.4mm;
+        }
+
+        .care-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2mm;
+        }
+
+        .care-badge {
+            font-size: 6.6pt;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            background: rgba(250, 247, 242, 0.1);
+            border: 0.25mm solid rgba(250, 247, 242, 0.22);
+            color: #FAF7F2;
+            padding: 1mm 2.8mm;
+            border-radius: 999px;
+        }
+
+        .colophon-right {
+            background: rgba(250, 247, 242, 0.06);
+            border: 0.3mm solid rgba(244, 196, 88, 0.35);
+            border-radius: 2.5mm;
+            padding: 4mm 4.8mm;
+            display: flex;
+            flex-direction: column;
+            gap: 1.8mm;
+        }
+
+        .colophon-right .contact-tag {
+            font-size: 6.8pt;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            color: #F4C458;
+            font-weight: 700;
+        }
+
+        .colophon-right .contact-row {
+            font-size: 8.3pt;
+            color: #FAF7F2;
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 0.2mm solid rgba(250, 247, 242, 0.12);
+            padding-bottom: 1.1mm;
+        }
+
+        .colophon-right .contact-row:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .colophon-right .contact-row strong {
+            color: #F4C458;
+            font-weight: 600;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Barra flotante en navegador (oculta al imprimir o exportar a PDF) -->
+    <div class="screen-toolbar">
+        <button type="button" id="toggleEditBtn" class="edit-btn" onclick="toggleEditMode()">✏️ Editar textos y colores</button>
+        <button type="button" id="resetEditsBtn" class="secondary" onclick="resetEdits()" style="display: none;" title="Volver a los textos y colores originales">↺ Restaurar original</button>
+        <button type="button" onclick="printCleanPDF()">🖨️ Imprimir / Guardar PDF</button>
+        <a href="Catalogo_Platos_BasKula_Revista.pdf" download class="secondary">Descargar PDF listo</a>
+    </div>
+
+    <div class="edit-mode-banner" id="editModeBanner">
+        <div class="editor-group">
+            <span class="editor-target-badge" id="editorTargetBadge">Hacé clic en un texto o caja</span>
+        </div>
+        <div class="editor-divider"></div>
+        <div class="editor-group" title="Color de la letra seleccionada">
+            <span class="editor-label">Letra:</span>
+            <button type="button" class="color-swatch-btn" style="background:#1E1C1A;" onclick="applyTextColor('#1E1C1A')" title="Carbón"></button>
+            <button type="button" class="color-swatch-btn" style="background:#C88A1E;" onclick="applyTextColor('#C88A1E')" title="Mostaza"></button>
+            <button type="button" class="color-swatch-btn" style="background:#C66B4E;" onclick="applyTextColor('#C66B4E')" title="Terracota"></button>
+            <button type="button" class="color-swatch-btn" style="background:#6E8058;" onclick="applyTextColor('#6E8058')" title="Verde Oliva"></button>
+            <button type="button" class="color-swatch-btn" style="background:#8B5A2B;" onclick="applyTextColor('#8B5A2B')" title="Madera"></button>
+            <button type="button" class="color-swatch-btn" style="background:#FFFFFF;" onclick="applyTextColor('#FFFFFF')" title="Blanco"></button>
+            <input type="color" id="customTextColor" class="color-picker-input" value="#1E1C1A" oninput="applyTextColor(this.value)" title="Elegir cualquier color de letra">
+        </div>
+        <div class="editor-divider"></div>
+        <div class="editor-group" title="Color de fondo del bloque o tarjeta seleccionada">
+            <span class="editor-label">Fondo:</span>
+            <button type="button" class="color-swatch-btn" style="background:#FFFFFF;" onclick="applyBoxColor('#FFFFFF')" title="Blanco"></button>
+            <button type="button" class="color-swatch-btn" style="background:#FAF7F2;" onclick="applyBoxColor('#FAF7F2')" title="Crema"></button>
+            <button type="button" class="color-swatch-btn" style="background:#F7EFE0;" onclick="applyBoxColor('#F7EFE0')" title="Mostaza Suave"></button>
+            <button type="button" class="color-swatch-btn" style="background:#F9EEE9;" onclick="applyBoxColor('#F9EEE9')" title="Terracota Suave"></button>
+            <button type="button" class="color-swatch-btn" style="background:#EFF3EA;" onclick="applyBoxColor('#EFF3EA')" title="Oliva Suave"></button>
+            <button type="button" class="color-swatch-btn" style="background:#1E1C1A;" onclick="applyBoxColor('#1E1C1A')" title="Carbón"></button>
+            <input type="color" id="customBoxColor" class="color-picker-input" value="#FFFFFF" oninput="applyBoxColor(this.value)" title="Elegir cualquier color de fondo">
+        </div>
+        <div class="editor-divider"></div>
+        <button type="button" class="editor-mini-btn" onclick="clearSelectedColors()" title="Quitar color personalizado del elemento seleccionado">↺ Quitar color</button>
+    </div>
+
+    <!-- ===================================================================
+         PÁGINA 01 · PORTADA EDITORIAL & SUMARIO DE COLECCIONES
+         =================================================================== -->
+    <section class="mag-page">
+        <div class="awning-strip"></div>
+
+        <div class="cover-body">
+            <!-- Masthead de Revista -->
+            <header class="cover-masthead">
+                <div class="cover-issue-meta">
+                    <span>Edición Especial · Platos por Colección</span>
+                    <span>Punta Piedras · Manantiales · Uruguay</span>
+                    <span>Temporada 2026 / 2027</span>
+                </div>
+                <img src="images/logo.png" alt="BasKula" class="cover-logo">
+                <p class="cover-journal-sub">Revista de Cerámica Artesanal Portuguesa al Peso — Selección Completa de Platos</p>
+            </header>
+
+            <!-- Imagen Editorial Protagonista -->
+            <div class="cover-hero-frame">
+                <img src="images/hero-desktop-mesa.webp" alt="Mesa puesta con cerámica portuguesa BasKula" class="cover-hero-img">
+                <div class="cover-hero-gradient"></div>
+                <div class="cover-hero-overlay">
+                    <span class="cover-kicker">Catálogo de Platos · 34 Piezas Seleccionadas</span>
+                    <h1 class="cover-main-headline">El Arte de Vestir la Mesa<br><em>Pieza por Pieza, Kilo a Kilo.</em></h1>
+                    <p class="cover-lead">
+                        Doce colecciones de gres portugués y hallazgos singulares horneados a alta temperatura. Combiná platos de sitio, principales, hondos, de postre y de pan con sello propio.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Doble Columna Inferior: Filosofía + Sumario Completo -->
+            <div class="cover-editorial-grid">
+                <div class="manifesto-col">
+                    <div>
+                        <span class="manifesto-eyebrow">Filosofía BasKula</span>
+                        <h2 class="manifesto-title">Elegí. Pesá. Llevate lo que te enamora.</h2>
+                        <p class="manifesto-text">
+                            En BasKula nuestros platos se venden por peso. Cada pieza es torneada y esmaltada en talleres de Portugal, pudiendo presentar sutiles variaciones propias del oficio artesanal.
+                        </p>
+                        <div class="brand-color-bar" aria-hidden="true">
+                            <span class="brand-color-chip" style="background: var(--brand-mustard-light);"></span>
+                            <span class="brand-color-chip" style="background: var(--brand-terracotta);"></span>
+                            <span class="brand-color-chip" style="background: var(--brand-olive);"></span>
+                            <span class="brand-color-chip" style="background: var(--brand-wood);"></span>
+                        </div>
+                    </div>
+                    <div class="rate-callout-box">
+                        <div>
+                            <span class="rate-label">Tarifa Única Platos</span>
+                            <span class="rate-sub">Según peso real en balanza</span>
+                        </div>
+                        <span class="rate-number">USD 16.50 / kg</span>
+                    </div>
+                </div>
+
+                <div class="toc-col">
+                    <div class="toc-header-row">
+                        <h3 class="toc-title">Sumario de Colecciones</h3>
+                        <span class="toc-subtitle">34 platos · 7 páginas</span>
+                    </div>
+                    <ul class="toc-grid-2">
+                        <li class="toc-item">
+                            <span class="toc-item-left"><span class="toc-num">01</span><span class="toc-name">Oliva Perlado</span></span>
+                            <span class="toc-count">3 pzs · Pág. 02</span>
+                        </li>
+                        <li class="toc-item">
+                            <span class="toc-item-left"><span class="toc-num">08</span><span class="toc-name">Nevado Rojo</span></span>
+                            <span class="toc-count">2 pzs · Pág. 05</span>
+                        </li>
+                        <li class="toc-item">
+                            <span class="toc-item-left"><span class="toc-num">02</span><span class="toc-name">Coral Mediterráneo</span></span>
+                            <span class="toc-count">3 pzs · Pág. 02</span>
+                        </li>
+                        <li class="toc-item">
+                            <span class="toc-item-left"><span class="toc-num">09</span><span class="toc-name">Nevado Verde</span></span>
+                            <span class="toc-count">2 pzs · Pág. 05</span>
+                        </li>
+                        <li class="toc-item">
+                            <span class="toc-item-left"><span class="toc-num">03</span><span class="toc-name">Ave Vintage</span></span>
+                            <span class="toc-count">3 pzs · Pág. 03</span>
+                        </li>
+                        <li class="toc-item">
+                            <span class="toc-item-left"><span class="toc-num">10</span><span class="toc-name">Hat Gourmet</span></span>
+                            <span class="toc-count">2 pzs · Pág. 05</span>
+                        </li>
+                        <li class="toc-item">
+                            <span class="toc-item-left"><span class="toc-num">04</span><span class="toc-name">Egipto</span></span>
+                            <span class="toc-count">3 pzs · Pág. 03</span>
+                        </li>
+                        <li class="toc-item">
+                            <span class="toc-item-left"><span class="toc-num">11</span><span class="toc-name">Perlado Fino</span></span>
+                            <span class="toc-count">2 pzs · Pág. 06</span>
+                        </li>
+                        <li class="toc-item">
+                            <span class="toc-item-left"><span class="toc-num">05</span><span class="toc-name">Náutico</span></span>
+                            <span class="toc-count">2 pzs · Pág. 04</span>
+                        </li>
+                        <li class="toc-item">
+                            <span class="toc-item-left"><span class="toc-num">12</span><span class="toc-name">Biscocho Crema</span></span>
+                            <span class="toc-count">1 pza · Pág. 06</span>
+                        </li>
+                        <li class="toc-item">
+                            <span class="toc-item-left"><span class="toc-num">06</span><span class="toc-name">Tiramisú</span></span>
+                            <span class="toc-count">2 pzs · Pág. 04</span>
+                        </li>
+                        <li class="toc-item">
+                            <span class="toc-item-left"><span class="toc-num">13</span><span class="toc-name">Singulares Neutros</span></span>
+                            <span class="toc-count">3 pzs · Pág. 06</span>
+                        </li>
+                        <li class="toc-item">
+                            <span class="toc-item-left"><span class="toc-num">07</span><span class="toc-name">Burdeos Perlado</span></span>
+                            <span class="toc-count">2 pzs · Pág. 04</span>
+                        </li>
+                        <li class="toc-item">
+                            <span class="toc-item-left"><span class="toc-num">14</span><span class="toc-name">Singulares Color</span></span>
+                            <span class="toc-count">4 pzs · Pág. 07</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <footer class="page-running-footer">
+            <span>BasKula · Ruta 10, Punta Piedras · Uruguay</span>
+            <span>WhatsApp +598 93 658 477 · www.baskula.com</span>
+            <span class="page-num">01</span>
+        </footer>
+    </section>
+
+    <!-- ===================================================================
+         PÁGINA 02 · TRILOGÍAS I: OLIVA PERLADO (3) & CORAL MEDITERRÁNEO (3)
+         =================================================================== -->
+    <section class="mag-page mag-page--soft-sage">
+        <div class="awning-strip awning-strip--olive"></div>
+        <header class="page-running-header">
+            <span class="brand-mini">BasKula · Lookbook de Platos</span>
+            <span>Capítulo I · Trilogías de Mesa</span>
+            <span class="rate-pill rate-pill--olive">Tarifa Platos: USD 16.50 / kg</span>
+        </header>
+
+        <div class="spread-content">
+            <!-- COLECCIÓN 01: OLIVA PERLADO -->
+            <article class="collection-block theme-olive">
+                <div class="collection-header">
+                    <div class="collection-title-group">
+                        <span class="collection-chapter">Colección 01 · Clasicismo Portugués</span>
+                        <h2 class="collection-name">Oliva Perlado <em>· Verde Salvia en Relieve</em></h2>
+                        <p class="collection-desc">
+                            Inspirada en las quintas tradicionales lusitanas, con esmalte vítreo verde oliva y delicada guarda de perlas esculpidas en el borde.
+                        </p>
+                    </div>
+                    <div class="collection-palette-pill">
+                        <div class="swatch-dots">
+                            <span class="swatch-dot" style="background: #58785A;"></span>
+                            <span class="swatch-dot" style="background: #8AA689;"></span>
+                            <span class="swatch-dot" style="background: #DCE5D8;"></span>
+                        </div>
+                        <span class="collection-finish-tag">Esmalte Vítreo &amp; Perlas</span>
+                    </div>
+                </div>
+
+                <div class="plates-grid-3">
+                    <div class="plate-card">
+                        <div>
+                            <div class="plate-stage">
+                                <span class="plate-type-badge">Hondo</span>
+                                <img src="images/revista-platos/oliva-hondo.webp" alt="Plato Hondo Oliva Perlado" class="plate-img">
+                            </div>
+                            <h3 class="plate-title">Plato Hondo Oliva Perlado</h3>
+                        </div>
+                        <div class="plate-metrics">
+                            <div class="metric-weight">
+                                <span class="metric-caption">Peso aprox.</span>
+                                <span class="metric-weight-val">995 g · 1.00 kg</span>
+                            </div>
+                            <div class="metric-price">
+                                <span class="metric-caption">Estimado</span>
+                                <span class="metric-price-val">USD 16.42</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="plate-card">
+                        <div>
+                            <div class="plate-stage">
+                                <span class="plate-type-badge">Postre / Entrada</span>
+                                <img src="images/revista-platos/oliva-postre.webp" alt="Plato Postre Oliva Perlado" class="plate-img">
+                            </div>
+                            <h3 class="plate-title">Plato Postre Oliva Perlado</h3>
+                        </div>
+                        <div class="plate-metrics">
+                            <div class="metric-weight">
+                                <span class="metric-caption">Peso aprox.</span>
+                                <span class="metric-weight-val">507 g · 0.51 kg</span>
+                            </div>
+                            <div class="metric-price">
+                                <span class="metric-caption">Estimado</span>
+                                <span class="metric-price-val">USD 8.37</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="plate-card">
+                        <div>
+                            <div class="plate-stage">
+                                <span class="plate-type-badge">Plato de Pan</span>
+                                <img src="images/revista-platos/oliva-pan.webp" alt="Plato de Pan Oliva Perlado" class="plate-img">
+                            </div>
+                            <h3 class="plate-title">Plato de Pan Oliva Perlado</h3>
+                        </div>
+                        <div class="plate-metrics">
+                            <div class="metric-weight">
+                                <span class="metric-caption">Peso aprox.</span>
+                                <span class="metric-weight-val">445 g · 0.45 kg</span>
+                            </div>
+                            <div class="metric-price">
+                                <span class="metric-caption">Estimado</span>
+                                <span class="metric-price-val">USD 7.34</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Cita Editorial en Terracota Suave -->
+            <div class="editorial-pullquote editorial-pullquote--terracotta">
+                <p>«Combinar relieves perlados con piezas pintadas a mano aporta calidez y conversación a cualquier mesa.»</p>
+                <span>✦ Tip de Estilismo BasKula</span>
+            </div>
+
+            <!-- COLECCIÓN 02: CORAL MEDITERRÁNEO -->
+            <article class="collection-block theme-terracotta">
+                <div class="collection-header">
+                    <div class="collection-title-group">
+                        <span class="collection-chapter">Colección 02 · Botánica Cálida</span>
+                        <h2 class="collection-name">Coral Mediterráneo <em>· Pinceladas Terracota &amp; Sol</em></h2>
+                        <p class="collection-desc">
+                            Motivos solares, coronas florales y guardas radiales pintadas a mano en tonos coral, rubor y arcilla tostada sobre base marfil.
+                        </p>
+                    </div>
+                    <div class="collection-palette-pill">
+                        <div class="swatch-dots">
+                            <span class="swatch-dot" style="background: #C66B4E;"></span>
+                            <span class="swatch-dot" style="background: #9E6B55;"></span>
+                            <span class="swatch-dot" style="background: #F4EFEA;"></span>
+                        </div>
+                        <span class="collection-finish-tag">Satinado Pintado a Mano</span>
+                    </div>
+                </div>
+
+                <div class="plates-grid-3">
+                    <div class="plate-card">
+                        <div>
+                            <div class="plate-stage">
+                                <span class="plate-type-badge plate-type-badge--unit">Plato de Sitio · Unidad</span>
+                                <img src="images/revista-platos/coral-sitio-sol.webp" alt="Plato Sitio Sol Coral" class="plate-img">
+                            </div>
+                            <h3 class="plate-title">Plato Sitio Sol Coral</h3>
+                        </div>
+                        <div class="plate-metrics">
+                            <div class="metric-weight">
+                                <span class="metric-caption">Modalidad</span>
+                                <span class="metric-weight-val">Por unidad</span>
+                            </div>
+                            <div class="metric-price">
+                                <span class="metric-caption">Precio Fijo</span>
+                                <span class="metric-price-val">USD 30.00</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="plate-card">
+                        <div>
+                            <div class="plate-stage">
+                                <span class="plate-type-badge">Principal</span>
+                                <img src="images/revista-platos/coral-principal.webp" alt="Plato Principal Coral" class="plate-img">
+                            </div>
+                            <h3 class="plate-title">Plato Principal Coral</h3>
+                        </div>
+                        <div class="plate-metrics">
+                            <div class="metric-weight">
+                                <span class="metric-caption">Peso aprox.</span>
+                                <span class="metric-weight-val">840 g · 0.84 kg</span>
+                            </div>
+                            <div class="metric-price">
+                                <span class="metric-caption">Estimado</span>
+                                <span class="metric-price-val">USD 13.86</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="plate-card">
+                        <div>
+                            <div class="plate-stage">
+                                <span class="plate-type-badge">Postre / Entrada</span>
+                                <img src="images/revista-platos/coral-postre.webp" alt="Plato Postre Coral" class="plate-img">
+                            </div>
+                            <h3 class="plate-title">Plato Postre Coral</h3>
+                        </div>
+                        <div class="plate-metrics">
+                            <div class="metric-weight">
+                                <span class="metric-caption">Peso aprox.</span>
+                                <span class="metric-weight-val">490 g · 0.49 kg</span>
+                            </div>
+                            <div class="metric-price">
+                                <span class="metric-caption">Estimado</span>
+                                <span class="metric-price-val">USD 8.09</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </article>
+        </div>
+
+        <footer class="page-running-footer">
+            <span>Los pesos son de referencia y pueden variar levemente por su naturaleza artesanal.</span>
+            <span>Catálogo de Platos · BasKula</span>
+            <span class="page-num">02</span>
+        </footer>
+    </section>
+
+    <!-- ===================================================================
+         PÁGINA 03 · TRILOGÍAS II: AVE VINTAGE (3) & EGIPTO (3)
+         =================================================================== -->
+    <section class="mag-page mag-page--warm-avena">
+        <div class="awning-strip"></div>
+        <header class="page-running-header">
+            <span class="brand-mini">BasKula · Lookbook de Platos</span>
+            <span>Capítulo II · Trilogías Ilustradas</span>
+            <span class="rate-pill">Tarifa Platos: USD 16.50 / kg</span>
+        </header>
+
+        <div class="spread-content">
+            <!-- COLECCIÓN 03: AVE VINTAGE -->
+            <article class="collection-block theme-wood">
+                <div class="collection-header">
+                    <div class="collection-title-group">
+                        <span class="collection-chapter">Colección 03 · Herencia Alentejana</span>
+                        <h2 class="collection-name">Ave Vintage <em>· Pintura Tradicional a Mano</em></h2>
+                        <p class="collection-desc">
+                            Evoca la alfarería histórica de Portugal con ilustraciones de aves y ramas botánicas trazadas a pincel sobre gres crema moteado.
+                        </p>
+                    </div>
+                    <div class="collection-palette-pill">
+                        <div class="swatch-dots">
+                            <span class="swatch-dot" style="background: #48698E;"></span>
+                            <span class="swatch-dot" style="background: #6B653B;"></span>
+                            <span class="swatch-dot" style="background: #EAE3D2;"></span>
+                        </div>
+                        <span class="collection-finish-tag">Gres Moteado Ilustrado</span>
+                    </div>
+                </div>
+
+                <div class="plates-grid-3">
+                    <div class="plate-card">
+                        <div>
+                            <div class="plate-stage">
+                                <span class="plate-type-badge">Principal</span>
+                                <img src="images/revista-platos/ave-principal.webp" alt="Plato Principal Ave Vintage" class="plate-img">
+                            </div>
+                            <h3 class="plate-title">Plato Principal Ave Vintage</h3>
+                        </div>
+                        <div class="plate-metrics">
+                            <div class="metric-weight">
+                                <span class="metric-caption">Peso aprox.</span>
+                                <span class="metric-weight-val">772 g · 0.77 kg</span>
+                            </div>
+                            <div class="metric-price">
+                                <span class="metric-caption">Estimado</span>
+                                <span class="metric-price-val">USD 12.74</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="plate-card">
+                        <div>
+                            <div class="plate-stage">
+                                <span class="plate-type-badge">Hondo</span>
+                                <img src="images/revista-platos/ave-hondo.webp" alt="Plato Hondo Ave Vintage" class="plate-img">
+                            </div>
+                            <h3 class="plate-title">Plato Hondo Ave Vintage</h3>
+                        </div>
+                        <div class="plate-metrics">
+                            <div class="metric-weight">
+                                <span class="metric-caption">Peso aprox.</span>
+                                <span class="metric-weight-val">585 g · 0.59 kg</span>
+                            </div>
+                            <div class="metric-price">
+                                <span class="metric-caption">Estimado</span>
+                                <span class="metric-price-val">USD 9.65</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="plate-card">
+                        <div>
+                            <div class="plate-stage">
+                                <span class="plate-type-badge">Postre / Entrada</span>
+                                <img src="images/revista-platos/ave-postre.webp" alt="Plato Postre Ave Vintage" class="plate-img">
+                            </div>
+                            <h3 class="plate-title">Plato Postre Ave Vintage</h3>
+                        </div>
+                        <div class="plate-metrics">
+                            <div class="metric-weight">
+                                <span class="metric-caption">Peso aprox.</span>
+                                <span class="metric-weight-val">530 g · 0.53 kg</span>
+                            </div>
+                            <div class="metric-price">
+                                <span class="metric-caption">Estimado</span>
+                                <span class="metric-price-val">USD 8.75</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Cita Editorial en Mostaza BasKula -->
+            <div class="editorial-pullquote">
+                <p>«Desde talleres cerámicos de Portugal hasta Punta Piedras: gres noble horneado a más de 1.200 °C.»</p>
+                <span>✦ Origen Portugués</span>
+            </div>
+
+            <!-- COLECCIÓN 04: EGIPTO -->
+            <article class="collection-block theme-mustard">
+                <div class="collection-header">
+                    <div class="collection-title-group">
+                        <span class="collection-chapter">Colección 04 · Sol &amp; Oasis</span>
+                        <h2 class="collection-name">Egipto <em>· Turquesa, Miel &amp; Trazo Viajero</em></h2>
+                        <p class="collection-desc">
+                            Frescura luminosa para mesas de verano, combinando filetes turquesa al torno, cuenco miel cálido y viñeta ilustrada en postre.
+                        </p>
+                    </div>
+                    <div class="collection-palette-pill">
+                        <div class="swatch-dots">
+                            <span class="swatch-dot" style="background: #4696AD;"></span>
+                            <span class="swatch-dot" style="background: #E2A727;"></span>
+                            <span class="swatch-dot" style="background: #C77E43;"></span>
+                        </div>
+                        <span class="collection-finish-tag">Esmalte Luminoso Ilustrado</span>
+                    </div>
+                </div>
+
+                <div class="plates-grid-3">
+                    <div class="plate-card">
+                        <div>
+                            <div class="plate-stage">
+                                <span class="plate-type-badge">Principal</span>
+                                <img src="images/revista-platos/egipto-principal.webp" alt="Plato Principal Egipto" class="plate-img">
+                            </div>
+                            <h3 class="plate-title">Plato Principal Egipto</h3>
+                        </div>
+                        <div class="plate-metrics">
+                            <div class="metric-weight">
+                                <span class="metric-caption">Peso aprox.</span>
+                                <span class="metric-weight-val">770 g · 0.77 kg</span>
+                            </div>
+                            <div class="metric-price">
+                                <span class="metric-caption">Estimado</span>
+                                <span class="metric-price-val">USD 12.71</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="plate-card">
+                        <div>
+                            <div class="plate-stage">
+                                <span class="plate-type-badge">Hondo</span>
+                                <img src="images/revista-platos/egipto-hondo.webp" alt="Plato Hondo Egipto" class="plate-img" style="transform: scale(1.12);">
+                            </div>
+                            <h3 class="plate-title">Plato Hondo Egipto</h3>
+                        </div>
+                        <div class="plate-metrics">
+                            <div class="metric-weight">
+                                <span class="metric-caption">Peso aprox.</span>
+                                <span class="metric-weight-val">786 g · 0.79 kg</span>
+                            </div>
+                            <div class="metric-price">
+                                <span class="metric-caption">Estimado</span>
+                                <span class="metric-price-val">USD 12.97</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="plate-card">
+                        <div>
+                            <div class="plate-stage">
+                                <span class="plate-type-badge">Postre / Entrada</span>
+                                <img src="images/revista-platos/egipto-postre.webp" alt="Plato Postre Egipto" class="plate-img">
+                            </div>
+                            <h3 class="plate-title">Plato Postre Egipto</h3>
+                        </div>
+                        <div class="plate-metrics">
+                            <div class="metric-weight">
+                                <span class="metric-caption">Peso aprox.</span>
+                                <span class="metric-weight-val">510 g · 0.51 kg</span>
+                            </div>
+                            <div class="metric-price">
+                                <span class="metric-caption">Estimado</span>
+                                <span class="metric-price-val">USD 8.42</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </article>
+        </div>
+
+        <footer class="page-running-footer">
+            <span>Los pesos son de referencia y pueden variar levemente por su naturaleza artesanal.</span>
+            <span>Catálogo de Platos · BasKula</span>
+            <span class="page-num">03</span>
+        </footer>
+    </section>
+
+    <!-- ===================================================================
+         PÁGINA 04 · DÚOS I: NÁUTICO (2), TIRAMISÚ (2) & BURDEOS PERLADO (2)
+         =================================================================== -->
+    <section class="mag-page mag-page--soft-blush">
+        <div class="awning-strip awning-strip--terracotta"></div>
+        <header class="page-running-header">
+            <span class="brand-mini">BasKula · Lookbook de Platos</span>
+            <span>Capítulo III · Dúos de Principal &amp; Postre</span>
+            <span class="rate-pill rate-pill--terracotta">Tarifa Platos: USD 16.50 / kg</span>
+        </header>
+
+        <div class="spread-content compact-spread">
+            <!-- COLECCIÓN 05: NÁUTICO -->
+            <article class="collection-block theme-mustard">
+                <div class="collection-header">
+                    <div class="collection-title-group">
+                        <span class="collection-chapter">Colección 05 · Brisa Atlántica</span>
+                        <h2 class="collection-name">Náutico <em>· Franjas Azul Índigo Pintadas a Mano</em></h2>
+                        <p class="collection-desc">
+                            Estética marinera fresca y atemporal con líneas orgánicas azul profundo sobre fondo blanco luminoso.
+                        </p>
+                    </div>
+                    <div class="collection-palette-pill">
+                        <div class="swatch-dots">
+                            <span class="swatch-dot" style="background: #1F3F73;"></span>
+                            <span class="swatch-dot" style="background: #5376A8;"></span>
+                            <span class="swatch-dot" style="background: #F6F7F9;"></span>
+                        </div>
+                        <span class="collection-finish-tag">Esmaltado Brillante Vítreo</span>
+                    </div>
+                </div>
+
+                <div class="plates-grid-2">
+                    <div class="plate-card plate-card--horizontal">
+                        <div class="plate-stage">
+                            <img src="images/revista-platos/nautico-principal.webp" alt="Plato Principal Náutico" class="plate-img">
+                        </div>
+                        <div class="plate-body-col">
+                            <span class="plate-role-kicker">Plato Principal</span>
+                            <h3 class="plate-title">Plato Principal Náutico</h3>
+                            <div class="plate-metrics">
+                                <div class="metric-weight">
+                                    <span class="metric-caption">Peso aprox.</span>
+                                    <span class="metric-weight-val">790 g · 0.79 kg</span>
+                                </div>
+                                <div class="metric-price">
+                                    <span class="metric-caption">Estimado</span>
+                                    <span class="metric-price-val">USD 13.04</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="plate-card plate-card--horizontal">
+                        <div class="plate-stage">
+                            <img src="images/revista-platos/nautico-postre.webp" alt="Plato Postre Náutico" class="plate-img">
+                        </div>
+                        <div class="plate-body-col">
+                            <span class="plate-role-kicker">Postre / Entrada</span>
+                            <h3 class="plate-title">Plato Postre Náutico</h3>
+                            <div class="plate-metrics">
+                                <div class="metric-weight">
+                                    <span class="metric-caption">Peso aprox.</span>
+                                    <span class="metric-weight-val">585 g · 0.59 kg</span>
+                                </div>
+                                <div class="metric-price">
+                                    <span class="metric-caption">Estimado</span>
+                                    <span class="metric-price-val">USD 9.65</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- COLECCIÓN 06: TIRAMISÚ -->
+            <article class="collection-block theme-wood">
+                <div class="collection-header">
+                    <div class="collection-title-group">
+                        <span class="collection-chapter">Colección 06 · Esmaltes Reactivos</span>
+                        <h2 class="collection-name">Tiramisú <em>· Cacao &amp; Caramelo Tostado</em></h2>
+                        <p class="collection-desc">
+                            Profundidad de esmalte espejo en tonos espresso y cacao con bordes orgánicos crema tostada únicos en cada cocción.
+                        </p>
+                    </div>
+                    <div class="collection-palette-pill">
+                        <div class="swatch-dots">
+                            <span class="swatch-dot" style="background: #422B1D;"></span>
+                            <span class="swatch-dot" style="background: #9B7553;"></span>
+                            <span class="swatch-dot" style="background: #E8D5B7;"></span>
+                        </div>
+                        <span class="collection-finish-tag">Reactivo Alto Brillo</span>
+                    </div>
+                </div>
+
+                <div class="plates-grid-2">
+                    <div class="plate-card plate-card--horizontal">
+                        <div class="plate-stage">
+                            <img src="images/revista-platos/tiramisu-principal.webp" alt="Plato Principal Tiramisú" class="plate-img">
+                        </div>
+                        <div class="plate-body-col">
+                            <span class="plate-role-kicker">Plato Principal</span>
+                            <h3 class="plate-title">Plato Principal Tiramisú</h3>
+                            <div class="plate-metrics">
+                                <div class="metric-weight">
+                                    <span class="metric-caption">Peso aprox.</span>
+                                    <span class="metric-weight-val">715 g · 0.72 kg</span>
+                                </div>
+                                <div class="metric-price">
+                                    <span class="metric-caption">Estimado</span>
+                                    <span class="metric-price-val">USD 11.80</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="plate-card plate-card--horizontal">
+                        <div class="plate-stage">
+                            <img src="images/revista-platos/tiramisu-postre.webp" alt="Plato Postre Tiramisú" class="plate-img">
+                        </div>
+                        <div class="plate-body-col">
+                            <span class="plate-role-kicker">Postre / Entrada</span>
+                            <h3 class="plate-title">Plato Postre Tiramisú</h3>
+                            <div class="plate-metrics">
+                                <div class="metric-weight">
+                                    <span class="metric-caption">Peso aprox.</span>
+                                    <span class="metric-weight-val">490 g · 0.49 kg</span>
+                                </div>
+                                <div class="metric-price">
+                                    <span class="metric-caption">Estimado</span>
+                                    <span class="metric-price-val">USD 8.09</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- COLECCIÓN 07: BURDEOS PERLADO -->
+            <article class="collection-block theme-terracotta">
+                <div class="collection-header">
+                    <div class="collection-title-group">
+                        <span class="collection-chapter">Colección 07 · Gala &amp; Carácter</span>
+                        <h2 class="collection-name">Burdeos Perlado <em>· Vino Tinto &amp; Perlas</em></h2>
+                        <p class="collection-desc">
+                            Hermana cromática de la línea Oliva Perlado: intenso esmalte color vino burdeos enmarcado por esferas en relieve artesanal.
+                        </p>
+                    </div>
+                    <div class="collection-palette-pill">
+                        <div class="swatch-dots">
+                            <span class="swatch-dot" style="background: #7D263A;"></span>
+                            <span class="swatch-dot" style="background: #A84A5E;"></span>
+                            <span class="swatch-dot" style="background: #E8C5CC;"></span>
+                        </div>
+                        <span class="collection-finish-tag">Esmalte Vítreo &amp; Perlas</span>
+                    </div>
+                </div>
+
+                <div class="plates-grid-2">
+                    <div class="plate-card plate-card--horizontal">
+                        <div class="plate-stage">
+                            <img src="images/revista-platos/burdeos-principal.webp" alt="Plato Principal Burdeos Perlado" class="plate-img">
+                        </div>
+                        <div class="plate-body-col">
+                            <span class="plate-role-kicker">Plato Principal</span>
+                            <h3 class="plate-title">Plato Principal Burdeos Perlado</h3>
+                            <div class="plate-metrics">
+                                <div class="metric-weight">
+                                    <span class="metric-caption">Peso aprox.</span>
+                                    <span class="metric-weight-val">900 g · 0.90 kg</span>
+                                </div>
+                                <div class="metric-price">
+                                    <span class="metric-caption">Estimado</span>
+                                    <span class="metric-price-val">USD 14.85</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="plate-card plate-card--horizontal">
+                        <div class="plate-stage">
+                            <img src="images/revista-platos/burdeos-postre.webp" alt="Plato Postre Burdeos Perlado" class="plate-img">
+                        </div>
+                        <div class="plate-body-col">
+                            <span class="plate-role-kicker">Postre / Entrada</span>
+                            <h3 class="plate-title">Plato Postre Burdeos Perlado</h3>
+                            <div class="plate-metrics">
+                                <div class="metric-weight">
+                                    <span class="metric-caption">Peso aprox.</span>
+                                    <span class="metric-weight-val">515 g · 0.52 kg</span>
+                                </div>
+                                <div class="metric-price">
+                                    <span class="metric-caption">Estimado</span>
+                                    <span class="metric-price-val">USD 8.50</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </article>
+        </div>
+
+        <footer class="page-running-footer">
+            <span>Los pesos son de referencia y pueden variar levemente por su naturaleza artesanal.</span>
+            <span>Catálogo de Platos · BasKula</span>
+            <span class="page-num">04</span>
+        </footer>
+    </section>
+
+    <!-- ===================================================================
+         PÁGINA 05 · DÚOS II: NEVADO ROJO (2), NEVADO VERDE (2) & HAT GOURMET (2)
+         =================================================================== -->
+    <section class="mag-page mag-page--soft-sage">
+        <div class="awning-strip awning-strip--olive"></div>
+        <header class="page-running-header">
+            <span class="brand-mini">BasKula · Lookbook de Platos</span>
+            <span>Capítulo IV · Texturas &amp; Relieves</span>
+            <span class="rate-pill rate-pill--olive">Tarifa Platos: USD 16.50 / kg</span>
+        </header>
+
+        <div class="spread-content compact-spread">
+            <!-- COLECCIÓN 08: NEVADO ROJO -->
+            <article class="collection-block theme-terracotta">
+                <div class="collection-header">
+                    <div class="collection-title-group">
+                        <span class="collection-chapter">Colección 08 · Textura &amp; Relieve</span>
+                        <h2 class="collection-name">Nevado Rojo <em>· Ala Facetada &amp; Efecto Escarcha</em></h2>
+                        <p class="collection-desc">
+                            Gres moldurado con gajos acanalados en el ala y esmalte reactivo carmín con fino puntillé mineral blanco.
+                        </p>
+                    </div>
+                    <div class="collection-palette-pill">
+                        <div class="swatch-dots">
+                            <span class="swatch-dot" style="background: #A43540;"></span>
+                            <span class="swatch-dot" style="background: #C96B74;"></span>
+                            <span class="swatch-dot" style="background: #EFEAE6;"></span>
+                        </div>
+                        <span class="collection-finish-tag">Ala Acanalada · Nevado</span>
+                    </div>
+                </div>
+
+                <div class="plates-grid-2">
+                    <div class="plate-card plate-card--horizontal">
+                        <div class="plate-stage">
+                            <img src="images/revista-platos/nevado-rojo-principal.webp" alt="Plato Principal Nevado Rojo" class="plate-img">
+                        </div>
+                        <div class="plate-body-col">
+                            <span class="plate-role-kicker">Plato Principal</span>
+                            <h3 class="plate-title">Plato Principal Nevado Rojo</h3>
+                            <div class="plate-metrics">
+                                <div class="metric-weight">
+                                    <span class="metric-caption">Peso aprox.</span>
+                                    <span class="metric-weight-val">710 g · 0.71 kg</span>
+                                </div>
+                                <div class="metric-price">
+                                    <span class="metric-caption">Estimado</span>
+                                    <span class="metric-price-val">USD 11.72</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="plate-card plate-card--horizontal">
+                        <div class="plate-stage">
+                            <img src="images/revista-platos/nevado-rojo-postre.webp" alt="Plato Postre Nevado Rojo" class="plate-img">
+                        </div>
+                        <div class="plate-body-col">
+                            <span class="plate-role-kicker">Postre / Entrada</span>
+                            <h3 class="plate-title">Plato Postre Nevado Rojo</h3>
+                            <div class="plate-metrics">
+                                <div class="metric-weight">
+                                    <span class="metric-caption">Peso aprox.</span>
+                                    <span class="metric-weight-val">650 g · 0.65 kg</span>
+                                </div>
+                                <div class="metric-price">
+                                    <span class="metric-caption">Estimado</span>
+                                    <span class="metric-price-val">USD 10.73</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- COLECCIÓN 09: NEVADO VERDE -->
+            <article class="collection-block theme-olive">
+                <div class="collection-header">
+                    <div class="collection-title-group">
+                        <span class="collection-chapter">Colección 09 · Calma Mineral</span>
+                        <h2 class="collection-name">Nevado Verde <em>· Bruma de Mar &amp; Gajos en Relieve</em></h2>
+                        <p class="collection-desc">
+                            Versión verde agua y salvia escarchada que combina en armonía natural tanto sola como junto a Nevado Rojo.
+                        </p>
+                    </div>
+                    <div class="collection-palette-pill">
+                        <div class="swatch-dots">
+                            <span class="swatch-dot" style="background: #5E877F;"></span>
+                            <span class="swatch-dot" style="background: #8FB2AA;"></span>
+                            <span class="swatch-dot" style="background: #E8F0EE;"></span>
+                        </div>
+                        <span class="collection-finish-tag">Ala Acanalada · Nevado</span>
+                    </div>
+                </div>
+
+                <div class="plates-grid-2">
+                    <div class="plate-card plate-card--horizontal">
+                        <div class="plate-stage">
+                            <img src="images/revista-platos/nevado-verde-principal.webp" alt="Plato Principal Nevado Verde" class="plate-img">
+                        </div>
+                        <div class="plate-body-col">
+                            <span class="plate-role-kicker">Plato Principal</span>
+                            <h3 class="plate-title">Plato Principal Nevado Verde</h3>
+                            <div class="plate-metrics">
+                                <div class="metric-weight">
+                                    <span class="metric-caption">Peso aprox.</span>
+                                    <span class="metric-weight-val">955 g · 0.96 kg</span>
+                                </div>
+                                <div class="metric-price">
+                                    <span class="metric-caption">Estimado</span>
+                                    <span class="metric-price-val">USD 15.76</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="plate-card plate-card--horizontal">
+                        <div class="plate-stage">
+                            <img src="images/revista-platos/nevado-verde-postre.webp" alt="Plato Postre Nevado Verde" class="plate-img">
+                        </div>
+                        <div class="plate-body-col">
+                            <span class="plate-role-kicker">Postre / Entrada</span>
+                            <h3 class="plate-title">Plato Postre Nevado Verde</h3>
+                            <div class="plate-metrics">
+                                <div class="metric-weight">
+                                    <span class="metric-caption">Peso aprox.</span>
+                                    <span class="metric-weight-val">650 g · 0.65 kg</span>
+                                </div>
+                                <div class="metric-price">
+                                    <span class="metric-caption">Estimado</span>
+                                    <span class="metric-price-val">USD 10.73</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- COLECCIÓN 10: HAT GOURMET -->
+            <article class="collection-block theme-wood">
+                <div class="collection-header">
+                    <div class="collection-title-group">
+                        <span class="collection-chapter">Colección 10 · Alta Gastronomía</span>
+                        <h2 class="collection-name">Hat Gourmet <em>· Hondos de Ala Arquitectónica</em></h2>
+                        <p class="collection-desc">
+                            Silueta contemporánea blanca de copa central profunda y ala extra ancha para emplatar pastas, risottos y postres de autor.
+                        </p>
+                    </div>
+                    <div class="collection-palette-pill">
+                        <div class="swatch-dots">
+                            <span class="swatch-dot" style="background: #FFFFFF;"></span>
+                            <span class="swatch-dot" style="background: #EAE6DF;"></span>
+                            <span class="swatch-dot" style="background: #CFC8BC;"></span>
+                        </div>
+                        <span class="collection-finish-tag">Blanco Puro Satinado</span>
+                    </div>
+                </div>
+
+                <div class="plates-grid-2">
+                    <div class="plate-card plate-card--horizontal">
+                        <div class="plate-stage">
+                            <img src="images/revista-platos/hat-principal.webp" alt="Plato Hondo Principal Hat" class="plate-img" style="transform: scale(1.18);">
+                        </div>
+                        <div class="plate-body-col">
+                            <span class="plate-role-kicker">Hondo Principal</span>
+                            <h3 class="plate-title">Plato Hondo Principal Hat</h3>
+                            <div class="plate-metrics">
+                                <div class="metric-weight">
+                                    <span class="metric-caption">Peso aprox.</span>
+                                    <span class="metric-weight-val">1.010 g · 1.01 kg</span>
+                                </div>
+                                <div class="metric-price">
+                                    <span class="metric-caption">Estimado</span>
+                                    <span class="metric-price-val">USD 16.67</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="plate-card plate-card--horizontal">
+                        <div class="plate-stage">
+                            <img src="images/revista-platos/hat-postre.webp" alt="Plato Hondo Postre Hat" class="plate-img" style="transform: scale(1.18);">
+                        </div>
+                        <div class="plate-body-col">
+                            <span class="plate-role-kicker">Hondo Postre</span>
+                            <h3 class="plate-title">Plato Hondo Postre Hat</h3>
+                            <div class="plate-metrics">
+                                <div class="metric-weight">
+                                    <span class="metric-caption">Peso aprox.</span>
+                                    <span class="metric-weight-val">460 g · 0.46 kg</span>
+                                </div>
+                                <div class="metric-price">
+                                    <span class="metric-caption">Estimado</span>
+                                    <span class="metric-price-val">USD 7.59</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </article>
+        </div>
+
+        <footer class="page-running-footer">
+            <span>Los pesos son de referencia y pueden variar levemente por su naturaleza artesanal.</span>
+            <span>Catálogo de Platos · BasKula</span>
+            <span class="page-num">05</span>
+        </footer>
+    </section>
+
+    <!-- ===================================================================
+         PÁGINA 06 · PERLADO FINO (2), BISCOCHO (1) & SINGULARES NEUTROS (3)
+         =================================================================== -->
+    <section class="mag-page mag-page--warm-avena">
+        <div class="awning-strip"></div>
+        <header class="page-running-header">
+            <span class="brand-mini">BasKula · Lookbook de Platos</span>
+            <span>Capítulo V · Blancos &amp; Orgánicos</span>
+            <span class="rate-pill">Tarifa Platos: USD 16.50 / kg</span>
+        </header>
+
+        <div class="spread-content">
+            <!-- FILA COMBINADA: 11 PERLADO FINO (2) + 12 BISCOCHO CREMA (1) -->
+            <div class="split-row-2-1">
+                <!-- COLECCIÓN 11: PERLADO FINO -->
+                <article class="collection-block theme-wood">
+                    <div class="collection-header">
+                        <div class="collection-title-group">
+                            <span class="collection-chapter">Colección 11 · Romántica</span>
+                            <h2 class="collection-name" style="font-size: 18pt;">Perlado Fino <em>· Ondas</em></h2>
+                        </div>
+                        <span class="collection-finish-tag" style="white-space: nowrap;">Blanco Marfil</span>
+                    </div>
+
+                    <div class="plates-grid-2" style="gap: 4mm;">
+                        <div class="plate-card">
+                            <div>
+                                <div class="plate-stage" style="height: 43mm;">
+                                    <span class="plate-type-badge">Principal</span>
+                                    <img src="images/revista-platos/perlado-fino-principal.webp" alt="Plato Principal Perlado Fino" class="plate-img">
+                                </div>
+                                <h3 class="plate-title">Plato Principal Perlado Fino</h3>
+                            </div>
+                            <div class="plate-metrics">
+                                <div class="metric-weight">
+                                    <span class="metric-caption">Peso aprox.</span>
+                                    <span class="metric-weight-val">755 g · 0.76 kg</span>
+                                </div>
+                                <div class="metric-price">
+                                    <span class="metric-caption">Estimado</span>
+                                    <span class="metric-price-val">USD 12.46</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="plate-card">
+                            <div>
+                                <div class="plate-stage" style="height: 43mm;">
+                                    <span class="plate-type-badge">Postre</span>
+                                    <img src="images/revista-platos/perlado-fino-postre.webp" alt="Plato Postre Perlado Fino" class="plate-img">
+                                </div>
+                                <h3 class="plate-title">Plato Postre Perlado Fino</h3>
+                            </div>
+                            <div class="plate-metrics">
+                                <div class="metric-weight">
+                                    <span class="metric-caption">Peso aprox.</span>
+                                    <span class="metric-weight-val">540 g · 0.54 kg</span>
+                                </div>
+                                <div class="metric-price">
+                                    <span class="metric-caption">Estimado</span>
+                                    <span class="metric-price-val">USD 8.91</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- COLECCIÓN 12: BISCOCHO -->
+                <article class="collection-block theme-mustard" style="padding-left: 4.6mm; padding-right: 4.6mm;">
+                    <div class="collection-header" style="gap: 2mm;">
+                        <div class="collection-title-group">
+                            <span class="collection-chapter" style="white-space: nowrap;">Colección 12</span>
+                            <h2 class="collection-name" style="font-size: 17.5pt;">Biscocho</h2>
+                        </div>
+                        <span class="collection-finish-tag" style="white-space: nowrap; padding: 0.8mm 2.2mm; font-size: 6.2pt;">Labio Alto</span>
+                    </div>
+
+                    <div class="plate-card" style="flex: 1;">
+                        <div>
+                            <div class="plate-stage" style="height: 43mm;">
+                                <span class="plate-type-badge">Principal</span>
+                                <img src="images/revista-platos/biscocho-principal.webp" alt="Plato Principal Biscocho Crema" class="plate-img">
+                            </div>
+                            <h3 class="plate-title">Plato Principal Biscocho Crema</h3>
+                        </div>
+                        <div class="plate-metrics">
+                            <div class="metric-weight">
+                                <span class="metric-caption">Peso aprox.</span>
+                                <span class="metric-weight-val">910 g · 0.91 kg</span>
+                            </div>
+                            <div class="metric-price">
+                                <span class="metric-caption">Estimado</span>
+                                <span class="metric-price-val">USD 15.02</span>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <!-- Cita Editorial en Verde Oliva Suave -->
+            <div class="editorial-pullquote editorial-pullquote--olive">
+                <p>«Los tonos hueso, blanco perlado y grafito funcionan como lienzo neutro para resaltar cualquier vajilla estampada.»</p>
+                <span>✦ Mix &amp; Match BasKula</span>
+            </div>
+
+            <!-- SECCIÓN 13: SINGULARES NEUTROS & ORGÁNICOS (3 PLATOS) -->
+            <article class="collection-block theme-olive">
+                <div class="collection-header">
+                    <div class="collection-title-group">
+                        <span class="collection-chapter">Selección 13 · Piezas Singulares I</span>
+                        <h2 class="collection-name">Neutros &amp; Formas Orgánicas <em>· Sin Familia</em></h2>
+                        <p class="collection-desc">
+                            Piezas sueltas de estantería pensadas para usar como plato base de sitio o sumar contrastes contemporáneos en postres y entradas.
+                        </p>
+                    </div>
+                    <div class="collection-palette-pill">
+                        <div class="swatch-dots">
+                            <span class="swatch-dot" style="background: #F4F2EE;"></span>
+                            <span class="swatch-dot" style="background: #DDD8D2;"></span>
+                            <span class="swatch-dot" style="background: #535A60;"></span>
+                        </div>
+                        <span class="collection-finish-tag">Piezas para Combinar</span>
+                    </div>
+                </div>
+
+                <div class="plates-grid-3">
+                    <div class="plate-card">
+                        <div>
+                            <div class="plate-stage">
+                                <span class="plate-type-badge">Plato de Sitio</span>
+                                <img src="images/revista-platos/sitio-wt.webp" alt="Plato de Sitio Blanco" class="plate-img">
+                            </div>
+                            <h3 class="plate-title">Plato de Sitio Blanco Facetado</h3>
+                        </div>
+                        <div class="plate-metrics">
+                            <div class="metric-weight">
+                                <span class="metric-caption">Peso aprox.</span>
+                                <span class="metric-weight-val">1.190 g · 1.19 kg</span>
+                            </div>
+                            <div class="metric-price">
+                                <span class="metric-caption">Estimado</span>
+                                <span class="metric-price-val">USD 19.64</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="plate-card">
+                        <div>
+                            <div class="plate-stage">
+                                <span class="plate-type-badge">Postre</span>
+                                <img src="images/revista-platos/postre-bordes-irregulares.webp" alt="Plato Postre Bordes Irregulares" class="plate-img">
+                            </div>
+                            <h3 class="plate-title">Plato Postre Bordes Irregulares</h3>
+                        </div>
+                        <div class="plate-metrics">
+                            <div class="metric-weight">
+                                <span class="metric-caption">Peso aprox.</span>
+                                <span class="metric-weight-val">495 g · 0.50 kg</span>
+                            </div>
+                            <div class="metric-price">
+                                <span class="metric-caption">Estimado</span>
+                                <span class="metric-price-val">USD 8.17</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="plate-card">
+                        <div>
+                            <div class="plate-stage">
+                                <span class="plate-type-badge">Postre</span>
+                                <img src="images/revista-platos/postre-esmaltado-negro.webp" alt="Plato Postre Esmaltado Negro" class="plate-img">
+                            </div>
+                            <h3 class="plate-title">Plato Postre Esmaltado Negro</h3>
+                        </div>
+                        <div class="plate-metrics">
+                            <div class="metric-weight">
+                                <span class="metric-caption">Peso aprox.</span>
+                                <span class="metric-weight-val">495 g · 0.50 kg</span>
+                            </div>
+                            <div class="metric-price">
+                                <span class="metric-caption">Estimado</span>
+                                <span class="metric-price-val">USD 8.17</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </article>
+        </div>
+
+        <footer class="page-running-footer">
+            <span>Los pesos son de referencia y pueden variar levemente por su naturaleza artesanal.</span>
+            <span>Catálogo de Platos · BasKula</span>
+            <span class="page-num">06</span>
+        </footer>
+    </section>
+
+    <!-- ===================================================================
+         PÁGINA 07 · SINGULARES DE COLOR & PLATITOS (4) + COLOFÓN DE CIERRE
+         =================================================================== -->
+    <section class="mag-page mag-page--soft-blush">
+        <div class="awning-strip awning-strip--terracotta"></div>
+        <header class="page-running-header">
+            <span class="brand-mini">BasKula · Lookbook de Platos</span>
+            <span>Capítulo VI · Acentos de Color &amp; Reserva</span>
+            <span class="rate-pill rate-pill--terracotta">Tarifa Platos: USD 16.50 / kg</span>
+        </header>
+
+        <div class="spread-content">
+            <!-- SECCIÓN 14: SINGULARES COLOR & PLATITOS (4 PLATOS EN GRILLA 2x2 HORIZONTAL) -->
+            <article class="collection-block theme-terracotta" style="gap: 4.5mm;">
+                <div class="collection-header">
+                    <div class="collection-title-group">
+                        <span class="collection-chapter">Selección 14 · Piezas Singulares II</span>
+                        <h2 class="collection-name">Acentos de Color &amp; Platitos <em>· Detalles con Encanto</em></h2>
+                        <p class="collection-desc">
+                            Hallazgos alegres pintados a mano para vestir desayunos, meriendas, mesas de verano o hacer un regalo especial.
+                        </p>
+                    </div>
+                    <div class="collection-palette-pill">
+                        <div class="swatch-dots">
+                            <span class="swatch-dot" style="background: #BDD16E;"></span>
+                            <span class="swatch-dot" style="background: #6B8EC2;"></span>
+                            <span class="swatch-dot" style="background: #CC4B63;"></span>
+                        </div>
+                        <span class="collection-finish-tag">Ediciones Singulares</span>
+                    </div>
+                </div>
+
+                <div class="plates-grid-2" style="row-gap: 4.5mm;">
+                    <!-- 1. Plato Hondo Verde Claro -->
+                    <div class="plate-card plate-card--horizontal">
+                        <div class="plate-stage">
+                            <img src="images/revista-platos/hondo-verde-claro.webp" alt="Plato Hondo Verde Claro" class="plate-img">
+                        </div>
+                        <div class="plate-body-col">
+                            <span class="plate-role-kicker">Plato Hondo</span>
+                            <h3 class="plate-title">Plato Hondo Verde Claro</h3>
+                            <div class="plate-metrics">
+                                <div class="metric-weight">
+                                    <span class="metric-caption">Peso aprox.</span>
+                                    <span class="metric-weight-val">610 g · 0.61 kg</span>
+                                </div>
+                                <div class="metric-price">
+                                    <span class="metric-caption">Estimado</span>
+                                    <span class="metric-price-val">USD 10.07</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 2. Plato Postre Bicolor -->
+                    <div class="plate-card plate-card--horizontal">
+                        <div class="plate-stage">
+                            <img src="images/revista-platos/postre-bicolor.webp" alt="Plato Postre Bicolor" class="plate-img">
+                        </div>
+                        <div class="plate-body-col">
+                            <span class="plate-role-kicker">Postre / Entrada</span>
+                            <h3 class="plate-title">Plato Postre Rayas Bicolor</h3>
+                            <div class="plate-metrics">
+                                <div class="metric-weight">
+                                    <span class="metric-caption">Peso aprox.</span>
+                                    <span class="metric-weight-val">475 g · 0.48 kg</span>
+                                </div>
+                                <div class="metric-price">
+                                    <span class="metric-caption">Estimado</span>
+                                    <span class="metric-price-val">USD 7.84</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 3. Platito Lineado -->
+                    <div class="plate-card plate-card--horizontal">
+                        <div class="plate-stage">
+                            <img src="images/revista-platos/platito-lineado.webp" alt="Platito Lineado" class="plate-img">
+                        </div>
+                        <div class="plate-body-col">
+                            <span class="plate-role-kicker">Platito / Masas</span>
+                            <h3 class="plate-title">Platito Lineado Rosa</h3>
+                            <div class="plate-metrics">
+                                <div class="metric-weight">
+                                    <span class="metric-caption">Peso aprox.</span>
+                                    <span class="metric-weight-val">220 g · 0.22 kg</span>
+                                </div>
+                                <div class="metric-price">
+                                    <span class="metric-caption">Estimado</span>
+                                    <span class="metric-price-val">USD 3.63</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 4. Platito I Love U -->
+                    <div class="plate-card plate-card--horizontal">
+                        <div class="plate-stage">
+                            <img src="images/revista-platos/platito-ilu.webp" alt="Platito I Love U" class="plate-img">
+                        </div>
+                        <div class="plate-body-col">
+                            <span class="plate-role-kicker">Platito / Regalo</span>
+                            <h3 class="plate-title">Platito Corazones I ♥ U</h3>
+                            <div class="plate-metrics">
+                                <div class="metric-weight">
+                                    <span class="metric-caption">Peso aprox.</span>
+                                    <span class="metric-weight-val">185 g · 0.19 kg</span>
+                                </div>
+                                <div class="metric-price">
+                                    <span class="metric-caption">Estimado</span>
+                                    <span class="metric-price-val">USD 3.05</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Cita Breve Intermedia -->
+            <div class="editorial-pullquote">
+                <p>«Cada pieza es única al tacto: podés combinar distintas colecciones y llevar exactamente la cantidad que quieras.»</p>
+                <span>✦ Venta Libre al Peso</span>
+            </div>
+
+            <!-- COLOFÓN / CONTRATAPA EDITORIAL (FIEL A VERSIÓN 1) -->
+            <div class="closing-colophon">
+                <div class="colophon-left">
+                    <h3>¿Armamos tu selección en la Báscula?</h3>
+                    <p>
+                        Todas nuestras piezas son de gres portugués legítimo de alta densidad. Podés simular tu pesaje en vivo desde nuestra Báscula Online o escribirnos por WhatsApp con las colecciones que te gustaron para apartarlas y retirarlas en nuestra tienda de Punta Piedras.
+                    </p>
+                    <div class="care-badges">
+                        <span class="care-badge">✦ Gres Portugués 100%</span>
+                        <span class="care-badge">✦ Apto Lavavajillas</span>
+                        <span class="care-badge">✦ Apto Microondas</span>
+                        <span class="care-badge">✦ Apto Horno</span>
+                    </div>
+                </div>
+
+                <div class="colophon-right">
+                    <span class="contact-tag">Atención &amp; Reservas</span>
+                    <div class="contact-row">
+                        <span>Tienda Física</span>
+                        <strong>Ruta 10, Punta Piedras</strong>
+                    </div>
+                    <div class="contact-row">
+                        <span>WhatsApp Directo</span>
+                        <strong>+598 93 658 477</strong>
+                    </div>
+                    <div class="contact-row">
+                        <span>Báscula Interactiva</span>
+                        <strong>baskula.com/catalogo.html</strong>
+                    </div>
+                    <div class="contact-row">
+                        <span>Instagram</span>
+                        <strong>@baskula.uy</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer class="page-running-footer">
+            <span>BasKula — Elegí. Pesá. Llevate lo que te enamora.</span>
+            <span>Punta Piedras · Manantiales · Maldonado · Uruguay</span>
+            <span class="page-num">07</span>
+        </footer>
+    </section>
+
+    <!-- ===================================================================
+         SCRIPT DE MODO EDICIÓN EN PANTALLA (TEXTOS + COLORES)
+         =================================================================== -->
+    <script>
+        const STORAGE_KEY = 'baskula_revista_platos_v4_full';
+        const EDITABLE_SELECTORS = [
+            '.cover-issue-meta span',
+            '.cover-journal-sub',
+            '.cover-kicker',
+            '.cover-main-headline',
+            '.cover-lead',
+            '.manifesto-eyebrow',
+            '.manifesto-title',
+            '.manifesto-text',
+            '.rate-label',
+            '.rate-sub',
+            '.rate-number',
+            '.toc-title',
+            '.toc-subtitle',
+            '.toc-name',
+            '.toc-count',
+            '.page-running-header span',
+            '.collection-chapter',
+            '.collection-name',
+            '.collection-desc',
+            '.collection-finish-tag',
+            '.plate-type-badge',
+            '.plate-role-kicker',
+            '.plate-title',
+            '.metric-caption',
+            '.metric-weight-val',
+            '.metric-price-val',
+            '.editorial-pullquote p',
+            '.editorial-pullquote span',
+            '.colophon-left h3',
+            '.colophon-left p',
+            '.care-badge',
+            '.contact-tag',
+            '.contact-row span',
+            '.contact-row strong',
+            '.page-running-footer span'
+        ].join(', ');
+
+        const BOX_SELECTORS = [
+            '.plate-card',
+            '.collection-block',
+            '.metric-price',
+            '.plate-type-badge',
+            '.collection-finish-tag',
+            '.editorial-pullquote',
+            '.rate-callout-box',
+            '.cover-editorial-grid',
+            '.cover-kicker',
+            '.page-running-header .rate-pill',
+            '.closing-colophon',
+            '.care-badge',
+            '.mag-page'
+        ].join(', ');
+
+        let isEditing = false;
+        let selectedTextEl = null;
+        let selectedBoxEl = null;
+
+        function getEditableNodes() {
+            return Array.from(document.querySelectorAll(EDITABLE_SELECTORS));
+        }
+
+        function getBoxNodes() {
+            return Array.from(document.querySelectorAll(BOX_SELECTORS));
+        }
+
+        function saveCurrentEdits() {
+            const textNodes = getEditableNodes();
+            const boxNodes = getBoxNodes();
+            const payload = {
+                texts: textNodes.map(n => n.innerHTML),
+                textColors: textNodes.map(n => n.style.color || ''),
+                boxBgs: boxNodes.map(n => n.style.background || n.style.backgroundColor || ''),
+                boxBorders: boxNodes.map(n => n.style.borderColor || '')
+            };
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+                updateResetButtonVisibility();
+            } catch (e) {
+                console.warn('No se pudo guardar en localStorage:', e);
+            }
+        }
+
+        function loadSavedEdits() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) return;
+                const payload = JSON.parse(raw);
+                const textNodes = getEditableNodes();
+                const boxNodes = getBoxNodes();
+
+                if (Array.isArray(payload.texts) && payload.texts.length === textNodes.length) {
+                    textNodes.forEach((n, i) => { n.innerHTML = payload.texts[i]; });
+                }
+                if (Array.isArray(payload.textColors) && payload.textColors.length === textNodes.length) {
+                    textNodes.forEach((n, i) => { if (payload.textColors[i]) n.style.color = payload.textColors[i]; });
+                }
+                if (Array.isArray(payload.boxBgs) && payload.boxBgs.length === boxNodes.length) {
+                    boxNodes.forEach((n, i) => { if (payload.boxBgs[i]) n.style.background = payload.boxBgs[i]; });
+                }
+                if (Array.isArray(payload.boxBorders) && payload.boxBorders.length === boxNodes.length) {
+                    boxNodes.forEach((n, i) => { if (payload.boxBorders[i]) n.style.borderColor = payload.boxBorders[i]; });
+                }
+            } catch (e) {
+                console.warn('No se pudieron cargar los cambios guardados:', e);
+            }
+            updateResetButtonVisibility();
+        }
+
+        function updateResetButtonVisibility() {
+            const resetBtn = document.getElementById('resetEditsBtn');
+            if (!resetBtn) return;
+            const hasSaved = !!localStorage.getItem(STORAGE_KEY);
+            resetBtn.style.display = (isEditing || hasSaved) ? 'inline-block' : 'none';
+        }
+
+        function clearSelectionHighlight() {
+            if (selectedTextEl) selectedTextEl.classList.remove('editor-selected-text');
+            if (selectedBoxEl) selectedBoxEl.classList.remove('editor-selected-box');
+        }
+
+        function describeBox(el) {
+            if (!el) return 'Ninguno';
+            if (el.classList.contains('plate-card')) return 'Tarjeta de plato';
+            if (el.classList.contains('collection-block')) return 'Bloque colección';
+            if (el.classList.contains('metric-price')) return 'Recuadro precio';
+            if (el.classList.contains('plate-type-badge')) return 'Etiqueta tipo';
+            if (el.classList.contains('collection-finish-tag')) return 'Etiqueta acabado';
+            if (el.classList.contains('editorial-pullquote')) return 'Cita editorial';
+            if (el.classList.contains('closing-colophon')) return 'Cierre oscuro';
+            if (el.classList.contains('mag-page')) return 'Fondo de página';
+            return 'Elemento';
+        }
+
+        function updateTargetBadge() {
+            const badge = document.getElementById('editorTargetBadge');
+            if (!badge) return;
+            if (selectedTextEl && selectedBoxEl) {
+                badge.textContent = `Editando: ${describeBox(selectedBoxEl)}`;
+            } else if (selectedBoxEl) {
+                badge.textContent = `Caja: ${describeBox(selectedBoxEl)}`;
+            } else {
+                badge.textContent = 'Hacé clic en un texto o caja';
+            }
+        }
+
+        function applyTextColor(color) {
+            if (!isEditing) return;
+            if (selectedTextEl) {
+                selectedTextEl.style.color = color;
+                saveCurrentEdits();
+            } else if (selectedBoxEl) {
+                selectedBoxEl.style.color = color;
+                saveCurrentEdits();
+            }
+        }
+
+        function applyBoxColor(color) {
+            if (!isEditing || !selectedBoxEl) return;
+            selectedBoxEl.style.background = color;
+            saveCurrentEdits();
+        }
+
+        function clearSelectedColors() {
+            if (!isEditing) return;
+            if (selectedTextEl) selectedTextEl.style.color = '';
+            if (selectedBoxEl) {
+                selectedBoxEl.style.background = '';
+                selectedBoxEl.style.borderColor = '';
+            }
+            saveCurrentEdits();
+        }
+
+        function toggleEditMode(forceState) {
+            isEditing = typeof forceState === 'boolean' ? forceState : !isEditing;
+            document.body.classList.toggle('is-editing', isEditing);
+
+            const btn = document.getElementById('toggleEditBtn');
+            if (btn) {
+                btn.classList.toggle('active', isEditing);
+                btn.innerHTML = isEditing ? '✓ Finalizar edición' : '✏️ Editar textos y colores';
+            }
+
+            const nodes = getEditableNodes();
+            nodes.forEach(node => {
+                if (isEditing) {
+                    node.setAttribute('contenteditable', 'true');
+                    node.setAttribute('spellcheck', 'false');
+                } else {
+                    node.removeAttribute('contenteditable');
+                }
+            });
+
+            if (!isEditing) {
+                clearSelectionHighlight();
+                selectedTextEl = null;
+                selectedBoxEl = null;
+                saveCurrentEdits();
+            } else {
+                updateTargetBadge();
+            }
+            updateResetButtonVisibility();
+        }
+
+        function resetEdits() {
+            if (!confirm('¿Querés restaurar todos los textos, pesos, precios y colores a su versión original?')) return;
+            localStorage.removeItem(STORAGE_KEY);
+            window.location.reload();
+        }
+
+        function printCleanPDF() {
+            if (isEditing) {
+                toggleEditMode(false);
+            }
+            setTimeout(() => {
+                window.print();
+            }, 80);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            loadSavedEdits();
+
+            document.addEventListener('click', (e) => {
+                if (!isEditing) return;
+                if (e.target.closest('.screen-toolbar, .edit-mode-banner')) return;
+
+                clearSelectionHighlight();
+
+                const textEl = e.target.closest('[contenteditable="true"]');
+                const boxEl = e.target.closest(BOX_SELECTORS);
+
+                selectedTextEl = textEl || null;
+                selectedBoxEl = boxEl || null;
+
+                if (selectedTextEl) selectedTextEl.classList.add('editor-selected-text');
+                if (selectedBoxEl) selectedBoxEl.classList.add('editor-selected-box');
+                updateTargetBadge();
+            });
+
+            document.addEventListener('input', (e) => {
+                if (isEditing && e.target && e.target.isContentEditable) {
+                    saveCurrentEdits();
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>
