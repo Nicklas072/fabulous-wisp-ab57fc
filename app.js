@@ -2448,6 +2448,32 @@ const FESTIVE_CAROUSEL_ITEMS = [
         story: 'Fuente rectangular de cerámica portuguesa con detalle de perlas en relieve y cómodas asas laterales. Ideal para horno, pastas, asados o para servir al centro de la mesa con elegancia.'
     },
     {
+        id: 'plato-arbol-navideno-rojo',
+        name: 'Plato Arbol Navideño Rojo',
+        shortName: 'Plato Arbol Navideño Rojo',
+        category: 'platos',
+        weight: 0.580,
+        weightFormatted: 'Pieza única',
+        pricingType: 'fixed',
+        img: 'images/festive/plato-arbol-navideno-rojo.webp?v=20261206',
+        dimensions: 'Pieza festiva de cerámica',
+        finish: 'Esmalte Rojo Festivo con Relieve',
+        story: 'Plato con silueta de árbol navideño en tono rojo festivo y detalles en relieve. Ideal para mesas de celebración o para regalar.'
+    },
+    {
+        id: 'plato-arbol-navideno-verde',
+        name: 'Plato Arbol Navideño Verde',
+        shortName: 'Plato Arbol Navideño Verde',
+        category: 'platos',
+        weight: 0.580,
+        weightFormatted: 'Pieza única',
+        pricingType: 'fixed',
+        img: 'images/festive/plato-arbol-navideno-verde.webp?v=20261206',
+        dimensions: 'Pieza festiva de cerámica',
+        finish: 'Esmalte Verde Pino con Relieve',
+        story: 'Plato con silueta de árbol navideño en esmalte verde pino y textura artesanal. Un clásico festivo para compartir en familia.'
+    },
+    {
         id: 'jarra-bicolor-azul',
         name: 'Jarra Bicolor Blanca & Azul',
         shortName: 'Jarra Bicolor Blanca & Azul',
@@ -2616,32 +2642,6 @@ const FESTIVE_CAROUSEL_ITEMS = [
         dimensions: 'Pieza artesanal de cerámica',
         finish: 'Esmalte Blanco con Detalles Coral',
         story: 'Jarra amplia con trazo artesanal en tonos coral. Pensada tanto para servir bebidas como para lucirse con flores frescas.'
-    },
-    {
-        id: 'plato-arbol-navideno-rojo',
-        name: 'Plato Arbol Navideño Rojo',
-        shortName: 'Plato Arbol Navideño Rojo',
-        category: 'platos',
-        weight: 0.580,
-        weightFormatted: 'Pieza única',
-        pricingType: 'fixed',
-        img: 'images/festive/plato-arbol-navideno-rojo.webp?v=20261206',
-        dimensions: 'Pieza festiva de cerámica',
-        finish: 'Esmalte Rojo Festivo con Relieve',
-        story: 'Plato con silueta de árbol navideño en tono rojo festivo y detalles en relieve. Ideal para mesas de celebración o para regalar.'
-    },
-    {
-        id: 'plato-arbol-navideno-verde',
-        name: 'Plato Arbol Navideño Verde',
-        shortName: 'Plato Arbol Navideño Verde',
-        category: 'platos',
-        weight: 0.580,
-        weightFormatted: 'Pieza única',
-        pricingType: 'fixed',
-        img: 'images/festive/plato-arbol-navideno-verde.webp?v=20261206',
-        dimensions: 'Pieza festiva de cerámica',
-        finish: 'Esmalte Verde Pino con Relieve',
-        story: 'Plato con silueta de árbol navideño en esmalte verde pino y textura artesanal. Un clásico festivo para compartir en familia.'
     },
     {
         id: 'plato-de-sitio',
@@ -3350,7 +3350,6 @@ const initFestiveCarousel = () => {
                 'plato-postre-egipto',
                 'plato-hondo-egipto',
                 'plato-principal-biscocho-crema',
-                'bowl-lk-mini-azul',
                 'bowlcito-rayas-calidas',
                 'bowlcito-rayas-rosa',
                 'taza-lineada-rosa',
@@ -3406,18 +3405,12 @@ const initFestiveCarousel = () => {
                     attrs: { cx: 146, cy: 304, rx: 124, ry: 56, transform: 'rotate(-4 146 304)' },
                     labelPos: { x: 18, y: 26 }
                 },
-                // 6. Plato Principal Biscocho Crema abajo + Bowl LK Mini Azul apilado encima
+                // 6. Plato Principal Biscocho Crema
                 {
                     itemId: 'plato-principal-biscocho-crema',
                     tag: 'ellipse',
                     attrs: { cx: 234, cy: 554, rx: 130, ry: 82, transform: 'rotate(-6 234 554)' },
                     labelPos: { x: 28, y: 62 }
-                },
-                {
-                    itemId: 'bowl-lk-mini-azul',
-                    tag: 'path',
-                    attrs: { d: 'M 130 446 L 215 422 L 302 442 L 292 558 L 224 578 L 146 554 Z' },
-                    labelPos: { x: 26, y: 42 }
                 },
                 // 7. Taza Lineada Rosa al fondo
                 {
