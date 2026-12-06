@@ -4899,8 +4899,12 @@ function updateWishlistUI() {
             if (btnExplore) {
                 btnExplore.addEventListener('click', () => {
                     closeWishlistDrawer();
-                    const galeria = document.getElementById('galeria');
-                    if (galeria) galeria.scrollIntoView({ behavior: 'smooth' });
+                    if (window.location.pathname.endsWith('catalogo.html')) {
+                        const shelf = document.querySelector('main');
+                        if (shelf) shelf.scrollIntoView({ behavior: 'smooth' });
+                    } else {
+                        window.location.href = 'catalogo.html';
+                    }
                 });
             }
         } else {
