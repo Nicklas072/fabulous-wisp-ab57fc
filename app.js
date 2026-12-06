@@ -303,8 +303,8 @@ const CATALOG_ITEMS = [
         shortName: 'Bowl Tiramisú',
         category: 'bowls',
         weight: 0.380,
-        img: 'images/cutouts/bowl-tiramisu.webp?v=20261125',
-        images: ['images/cutouts/bowl-tiramisu.webp?v=20261125'],
+        img: 'images/cutouts/bowl-tiramisu.webp?v=20261204',
+        images: ['images/cutouts/bowl-tiramisu.webp?v=20261204'],
         dimensions: 'Ø 14.5 cm · Alto 7 cm',
         finish: 'Esmaltado Brillante Vítreo',
         story: 'Bowl cerámico de tonos cacao y crema con trazo ondulado artesanal en contraste, cálido y acogedor para desayunos o postres.'
@@ -1788,7 +1788,7 @@ const showBaskulaToast = (message, isError = false) => {
     }, 4200);
 };
 
-// --- Postcard Form Logic (Netlify Forms via AJAX) ---
+// --- Postcard Form Logic (Web3Forms via AJAX) ---
 const contactForm = document.getElementById('contact-form');
 if (contactForm) {
     contactForm.addEventListener('submit', (e) => {
@@ -1802,15 +1802,19 @@ if (contactForm) {
         btnSubmit.disabled = true;
         lucide.createIcons();
 
-        // Serialize form data (encodes "form-name" + honeypot + fields)
         const formData = new FormData(contactForm);
 
-        fetch('/', {
+        fetch('https://api.web3forms.com/submit', {
             method: 'POST',
-            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-            body: new URLSearchParams(formData).toString()
+            headers: { Accept: 'application/json' },
+            body: formData
         })
-            .then(() => {
+            .then(async (response) => {
+                const data = await response.json().catch(() => ({}));
+                if (!response.ok || !data.success) {
+                    throw new Error(data.message || `HTTP ${response.status}`);
+                }
+
                 btnSubmit.innerHTML = `<i data-lucide="check"></i> ¡Enviado!`;
                 btnSubmit.style.backgroundColor = 'var(--color-olive)';
                 btnSubmit.style.boxShadow = 'none';
@@ -1821,8 +1825,8 @@ if (contactForm) {
                 setTimeout(() => {
                     contactForm.reset();
                     btnSubmit.innerHTML = originalContent;
-                    btnSubmit.style.backgroundColor = 'var(--color-mustard)';
-                    btnSubmit.style.boxShadow = '0 4px 15px rgba(226, 167, 39, 0.3)';
+                    btnSubmit.style.backgroundColor = '';
+                    btnSubmit.style.boxShadow = '';
                     btnSubmit.disabled = false;
                     lucide.createIcons();
                 }, 2000);
@@ -2532,6 +2536,140 @@ const FESTIVE_CAROUSEL_ITEMS = [
         dimensions: 'Con pie pedestal',
         finish: 'Esmalte Blanco con Rayas Coral & Terracota',
         story: 'Frutera elevada con pedestal y franjas verticales en tonos coral y terracota. Pensada para lucir frutas, tortas o mesas festivas con altura.'
+    },
+    {
+        id: 'calabaza-con-tapa',
+        name: 'Calabaza Con Tapa',
+        shortName: 'Calabaza Con Tapa',
+        category: 'especial',
+        weight: 0.900,
+        weightFormatted: 'Pieza única',
+        price: 28,
+        priceFormatted: 'U$28',
+        pricingType: 'fixed',
+        img: 'images/festive/calabaza-con-tapa.webp?v=20261206',
+        dimensions: 'Pieza artesanal de cerámica',
+        finish: 'Esmalte Brillante con Relieve',
+        story: 'Sopera o recipiente con forma de calabaza y tapa moldeada. Un detalle artesanal cálido y original para servir o decorar la mesa.'
+    },
+    {
+        id: 'ensaladera-bicolor-azul',
+        name: 'Ensaladera Bicolor',
+        shortName: 'Ensaladera Bicolor',
+        category: 'ensaladeras',
+        weight: 0.950,
+        weightFormatted: 'Pieza única',
+        pricingType: 'fixed',
+        img: 'images/festive/ensaladera-bicolor-1.webp?v=20261206',
+        dimensions: 'Pieza artesanal de cerámica',
+        finish: 'Esmalte Bicolor Blanco & Azul',
+        story: 'Ensaladera bicolor con baño esmaltado en azul intenso y borde blanco luminoso. Versátil y moderna para vestir la mesa.'
+    },
+    {
+        id: 'ensaladera-bicolor-mostaza',
+        name: 'Ensaladera Bicolor',
+        shortName: 'Ensaladera Bicolor',
+        category: 'ensaladeras',
+        weight: 0.950,
+        weightFormatted: 'Pieza única',
+        pricingType: 'fixed',
+        img: 'images/festive/ensaladera-bicolor-2.webp?v=20261206',
+        dimensions: 'Pieza artesanal de cerámica',
+        finish: 'Esmalte Bicolor Blanco & Mostaza',
+        story: 'Ensaladera bicolor con baño esmaltado en tono mostaza cálido y blanco luminoso. Ideal para servir ensaladas o guarniciones.'
+    },
+    {
+        id: 'ensaladera-bicolor-celeste',
+        name: 'Ensaladera Bicolor',
+        shortName: 'Ensaladera Bicolor',
+        category: 'ensaladeras',
+        weight: 0.950,
+        weightFormatted: 'Pieza única',
+        pricingType: 'fixed',
+        img: 'images/festive/ensaladera-bicolor-3.webp?v=20261206',
+        dimensions: 'Pieza artesanal de cerámica',
+        finish: 'Esmalte Bicolor Blanco & Celeste Grisáceo',
+        story: 'Ensaladera bicolor con baño esmaltado en tono celeste suave y blanco luminoso. Frescura y equilibrio en la mesa.'
+    },
+    {
+        id: 'fuente-oval-regalar',
+        name: 'Fuente Oval',
+        shortName: 'Fuente Oval',
+        category: 'fuentes',
+        weight: 1.250,
+        weightFormatted: 'Pieza única',
+        pricingType: 'fixed',
+        img: 'images/festive/fuente-oval.webp?v=20261206',
+        dimensions: 'Pieza artesanal de cerámica',
+        finish: 'Esmalte Artesanal Portugués',
+        story: 'Fuente ovalada amplia de cerámica artesanal, ideal para presentar platos principales, asados o compartir al centro de la mesa.'
+    },
+    {
+        id: 'jarra-grande-coral',
+        name: 'Jarra Grande Coral',
+        shortName: 'Jarra Grande Coral',
+        category: 'especial',
+        weight: 1.050,
+        weightFormatted: 'Pieza única',
+        pricingType: 'fixed',
+        img: 'images/festive/jarra-grande-coral.webp?v=20261206',
+        dimensions: 'Pieza artesanal de cerámica',
+        finish: 'Esmalte Blanco con Detalles Coral',
+        story: 'Jarra amplia con trazo artesanal en tonos coral. Pensada tanto para servir bebidas como para lucirse con flores frescas.'
+    },
+    {
+        id: 'plato-arbol-navideno-rojo',
+        name: 'Plato Arbol Navideño Rojo',
+        shortName: 'Plato Arbol Navideño Rojo',
+        category: 'platos',
+        weight: 0.580,
+        weightFormatted: 'Pieza única',
+        pricingType: 'fixed',
+        img: 'images/festive/plato-arbol-navideno-rojo.webp?v=20261206',
+        dimensions: 'Pieza festiva de cerámica',
+        finish: 'Esmalte Rojo Festivo con Relieve',
+        story: 'Plato con silueta de árbol navideño en tono rojo festivo y detalles en relieve. Ideal para mesas de celebración o para regalar.'
+    },
+    {
+        id: 'plato-arbol-navideno-verde',
+        name: 'Plato Arbol Navideño Verde',
+        shortName: 'Plato Arbol Navideño Verde',
+        category: 'platos',
+        weight: 0.580,
+        weightFormatted: 'Pieza única',
+        pricingType: 'fixed',
+        img: 'images/festive/plato-arbol-navideno-verde.webp?v=20261206',
+        dimensions: 'Pieza festiva de cerámica',
+        finish: 'Esmalte Verde Pino con Relieve',
+        story: 'Plato con silueta de árbol navideño en esmalte verde pino y textura artesanal. Un clásico festivo para compartir en familia.'
+    },
+    {
+        id: 'plato-de-sitio',
+        name: 'Plato de Sitio',
+        shortName: 'Plato de Sitio',
+        category: 'platos',
+        weight: 0.850,
+        weightFormatted: 'Pieza única',
+        price: 30,
+        priceFormatted: 'U$30',
+        pricingType: 'fixed',
+        img: 'images/festive/plato-de-sitio.webp?v=20261206',
+        dimensions: 'Pieza artesanal de cerámica',
+        finish: 'Esmalte Artesanal Portugués',
+        story: 'Plato de sitio amplio para enmarcar la vajilla y darle jerarquía y calidez a cada lugar de la mesa.'
+    },
+    {
+        id: 'tabla-amplia-con-asa',
+        name: 'Tabla Amplia con Asa',
+        shortName: 'Tabla Amplia con Asa',
+        category: 'fuentes',
+        weight: 1.150,
+        weightFormatted: 'Pieza única',
+        pricingType: 'fixed',
+        img: 'images/festive/tabla-amplia-con-asa.webp?v=20261206',
+        dimensions: 'Pieza artesanal de cerámica',
+        finish: 'Esmalte Artesanal con Asa Integrada',
+        story: 'Tabla amplia de cerámica con asa ergonómica para servir quesos, panes o entradas directo a la mesa.'
     }
 ];
 
@@ -2816,6 +2954,7 @@ const initFestiveCarousel = () => {
                         <img src="${item.img}" alt="${item.name} — BasKula Fiestas" class="polaroid-photo" loading="lazy" decoding="async" draggable="false" width="320" height="320">
                     </div>
                     <div class="polaroid-caption">${item.shortName || item.name}</div>
+                    <span class="polaroid-hint">Ver detalle</span>
                 </div>
             `;
 
@@ -2931,7 +3070,10 @@ const initFestiveCarousel = () => {
                 'plato-postre-oliva-perlado',
                 'plato-pan-oliva-perlado',
                 'bowl-oliva-perlado',
-                'panera-verde-perlada'
+                'panera-verde-perlada',
+                'bowl-wt-mate',
+                'vacito-cafe-blanco',
+                'sopera-blanca-ingles'
             ],
             // Ordenados de abajo hacia arriba en z-order para que los platos apilados detecten el ala exterior vs el plato superior
             contours: [
@@ -2990,6 +3132,31 @@ const initFestiveCarousel = () => {
                     tag: 'path',
                     attrs: { d: 'M 79 240 C 105 224, 175 224, 197 243 L 184 295 C 160 305, 110 304, 92 293 Z' },
                     labelPos: { x: 20, y: 21 }
+                },
+                // Blancos: Bowl Wt Mate (suelto a la derecha y apilado a la izquierda) + Vasito Café Blanco
+                {
+                    itemId: 'bowl-wt-mate',
+                    tag: 'ellipse',
+                    attrs: { cx: 556, cy: 512, rx: 92, ry: 60, transform: 'rotate(4 556 512)' },
+                    labelPos: { x: 75, y: 46 }
+                },
+                {
+                    itemId: 'bowl-wt-mate',
+                    tag: 'path',
+                    attrs: { d: 'M 196 262 L 272 250 L 312 268 L 306 336 L 254 348 L 206 336 Z' }
+                },
+                {
+                    itemId: 'vacito-cafe-blanco',
+                    tag: 'path',
+                    attrs: { d: 'M 510 384 L 550 378 L 592 386 L 584 454 L 548 458 L 514 452 Z' },
+                    labelPos: { x: 74, y: 36 }
+                },
+                // Sopera Blanca estilo inglés al centro
+                {
+                    itemId: 'sopera-blanca-ingles',
+                    tag: 'path',
+                    attrs: { d: 'M 256 412 L 270 350 L 336 304 L 366 304 L 436 348 L 448 408 L 436 488 L 352 494 L 268 464 Z' },
+                    labelPos: { x: 48, y: 36 }
                 }
             ]
         },
@@ -3002,11 +3169,20 @@ const initFestiveCarousel = () => {
             items: [
                 'plato-principal-burdeos-perlado',
                 'plato-postre-burdeos-perlado',
-                'bowl-burdeos-perlado'
+                'bowl-burdeos-perlado',
+                'plato-sitio-wt',
+                'fuente-wt-perlada',
+                'vacito-cafe-blanco'
             ],
-            // Los 2 lugares puestos en la mesa (primer plano + segundo plano derecha), apilados de abajo hacia arriba
+            // Los 2 lugares puestos en la mesa (Plato Sitio Wt -> Principal -> Postre -> Bowl) + Fuentes y Vasitos Blancos
             contours: [
-                // Lugar 1 (Primer plano): Principal -> Postre -> Bowl
+                // Lugar 1 (Primer plano): Plato de Sitio Wt -> Principal -> Postre -> Bowl
+                {
+                    itemId: 'plato-sitio-wt',
+                    tag: 'ellipse',
+                    attrs: { cx: 688, cy: 694, rx: 288, ry: 134, transform: 'rotate(2 688 694)' },
+                    labelPos: { x: 46, y: 88 }
+                },
                 {
                     itemId: 'plato-principal-burdeos-perlado',
                     tag: 'ellipse',
@@ -3025,7 +3201,12 @@ const initFestiveCarousel = () => {
                     attrs: { d: 'M 516 594 A 180 62 0 1 1 874 612 C 858 666, 804 700, 694 696 C 584 692, 534 652, 516 594 Z' },
                     labelPos: { x: 70, y: 63 }
                 },
-                // Lugar 2 (Segundo plano a la derecha): Principal -> Postre -> Bowl
+                // Lugar 2 (Segundo plano a la derecha): Plato de Sitio Wt -> Principal -> Postre -> Bowl
+                {
+                    itemId: 'plato-sitio-wt',
+                    tag: 'ellipse',
+                    attrs: { cx: 842, cy: 488, rx: 174, ry: 58, transform: 'rotate(2 842 488)' }
+                },
                 {
                     itemId: 'plato-principal-burdeos-perlado',
                     tag: 'ellipse',
@@ -3040,6 +3221,30 @@ const initFestiveCarousel = () => {
                     itemId: 'bowl-burdeos-perlado',
                     tag: 'path',
                     attrs: { d: 'M 722 404 C 760 388, 905 390, 940 412 L 912 454 C 865 470, 775 466, 742 444 Z' }
+                },
+                // Fuente Wt Perlada (pila izquierda)
+                {
+                    itemId: 'fuente-wt-perlada',
+                    tag: 'path',
+                    attrs: { d: 'M 0 486 L 340 480 L 394 492 L 384 650 L 368 772 L 326 836 L 230 846 L 0 846 Z' },
+                    labelPos: { x: 20, y: 64 }
+                },
+                // Los 3 Vasitos Café Blanco en el centro de la mesa
+                {
+                    itemId: 'vacito-cafe-blanco',
+                    tag: 'path',
+                    attrs: { d: 'M 478 510 L 524 502 L 568 510 L 560 582 L 520 588 L 484 582 Z' },
+                    labelPos: { x: 52, y: 58 }
+                },
+                {
+                    itemId: 'vacito-cafe-blanco',
+                    tag: 'path',
+                    attrs: { d: 'M 610 462 L 666 454 L 722 464 L 712 538 L 666 544 L 614 538 Z' }
+                },
+                {
+                    itemId: 'vacito-cafe-blanco',
+                    tag: 'path',
+                    attrs: { d: 'M 580 404 L 612 398 L 644 406 L 638 476 L 608 480 L 584 474 Z' }
                 }
             ]
         },
@@ -3056,7 +3261,9 @@ const initFestiveCarousel = () => {
                 'bowl-tiramisu',
                 'bowl-mini-tiramisu',
                 'taza-tiramisu',
-                'ensaladera-tiramisu'
+                'ensaladera-tiramisu',
+                'bowl-wt-mate',
+                'calabaza-con-tapa'
             ],
             contours: [
                 // Individual derecho: Plato Principal -> Plato Postre -> Bowl Hondo
@@ -3115,6 +3322,20 @@ const initFestiveCarousel = () => {
                     tag: 'path',
                     attrs: { d: 'M 109 356 A 80 22 0 1 1 268 362 L 260 404 C 234 422, 142 422, 114 404 Z' },
                     labelPos: { x: 20, y: 33 }
+                },
+                // Pila de Bowls Wt Mate blancos en el centro
+                {
+                    itemId: 'bowl-wt-mate',
+                    tag: 'path',
+                    attrs: { d: 'M 228 408 L 330 395 L 424 408 L 414 512 L 345 534 L 258 520 Z' },
+                    labelPos: { x: 34, y: 41 }
+                },
+                // Calabaza con Tapa en primer plano a la izquierda
+                {
+                    itemId: 'calabaza-con-tapa',
+                    tag: 'path',
+                    attrs: { d: 'M 6 574 L 32 504 L 110 468 L 148 452 L 228 494 L 266 556 L 254 634 L 172 668 L 64 668 L 10 628 Z' },
+                    labelPos: { x: 15, y: 50 }
                 }
             ]
         },
@@ -3126,9 +3347,16 @@ const initFestiveCarousel = () => {
             aspectRatio: '816 / 1024',
             items: [
                 'plato-principal-egipto',
-                'plato-postre-egipto'
+                'plato-postre-egipto',
+                'plato-hondo-egipto',
+                'plato-principal-biscocho-crema',
+                'bowl-lk-mini-azul',
+                'bowlcito-rayas-calidas',
+                'bowlcito-rayas-rosa',
+                'taza-lineada-rosa',
+                'jarra-grande-coral'
             ],
-            // Incluye los platos apilados en el individual y las demás repeticiones de la colección Egipto en la mesa y estante
+            // Incluye la colección Egipto + las piezas Mix & Match recién catalogadas
             contours: [
                 // 1. Individual de yute: Plato Principal (rombos amarillos) abajo + Plato Postre (camello) encima
                 {
@@ -3170,6 +3398,58 @@ const initFestiveCarousel = () => {
                     itemId: 'plato-postre-egipto',
                     tag: 'ellipse',
                     attrs: { cx: 738, cy: 752, rx: 104, ry: 98, transform: 'rotate(-5 738 752)' }
+                },
+                // 5. Pila terracota arriba izquierda: Plato Hondo Egipto
+                {
+                    itemId: 'plato-hondo-egipto',
+                    tag: 'ellipse',
+                    attrs: { cx: 146, cy: 304, rx: 124, ry: 56, transform: 'rotate(-4 146 304)' },
+                    labelPos: { x: 18, y: 26 }
+                },
+                // 6. Plato Principal Biscocho Crema abajo + Bowl LK Mini Azul apilado encima
+                {
+                    itemId: 'plato-principal-biscocho-crema',
+                    tag: 'ellipse',
+                    attrs: { cx: 234, cy: 554, rx: 130, ry: 82, transform: 'rotate(-6 234 554)' },
+                    labelPos: { x: 28, y: 62 }
+                },
+                {
+                    itemId: 'bowl-lk-mini-azul',
+                    tag: 'path',
+                    attrs: { d: 'M 130 446 L 215 422 L 302 442 L 292 558 L 224 578 L 146 554 Z' },
+                    labelPos: { x: 26, y: 42 }
+                },
+                // 7. Taza Lineada Rosa al fondo
+                {
+                    itemId: 'taza-lineada-rosa',
+                    tag: 'path',
+                    attrs: { d: 'M 320 214 L 366 208 L 412 218 L 408 314 L 364 322 L 326 310 Z' },
+                    labelPos: { x: 45, y: 20 }
+                },
+                // 8. Bowlcito a Rayas Cálidas (pila centro) y Bowlcito a Rayas Rosa (abajo centro)
+                {
+                    itemId: 'bowlcito-rayas-calidas',
+                    tag: 'path',
+                    attrs: { d: 'M 384 606 L 472 584 L 546 608 L 534 712 L 464 728 L 396 704 Z' },
+                    labelPos: { x: 56, y: 58 }
+                },
+                {
+                    itemId: 'bowlcito-rayas-rosa',
+                    tag: 'ellipse',
+                    attrs: { cx: 434, cy: 820, rx: 100, ry: 96 },
+                    labelPos: { x: 53, y: 74 }
+                },
+                // 9. Jarras Grandes Coral al fondo sobre la mesa
+                {
+                    itemId: 'jarra-grande-coral',
+                    tag: 'path',
+                    attrs: { d: 'M 458 136 L 504 116 L 556 120 L 596 144 L 578 200 L 556 288 L 464 290 L 470 174 Z' },
+                    labelPos: { x: 64, y: 18 }
+                },
+                {
+                    itemId: 'jarra-grande-coral',
+                    tag: 'path',
+                    attrs: { d: 'M 598 2 L 644 2 L 690 8 L 682 160 L 604 162 Z' }
                 }
             ]
         },
@@ -3184,9 +3464,12 @@ const initFestiveCarousel = () => {
                 'plato-postre-coral',
                 'ensaladera-coral-bicolor',
                 'frutero-coral-bicolor',
-                'vaso-coral'
+                'frutero-coral-multicolor',
+                'vaso-coral',
+                'plato-de-sitio',
+                'jarrita-coral-floreada'
             ],
-            // Incluye los platos apilados en los individuales, la pila central y los 3 vasos coral
+            // Incluye los platos apilados en los individuales, la pila central, los 3 vasos coral y ambos fruteros
             contours: [
                 // Individual derecho: Plato Principal Coral abajo + Plato Postre Coral encima
                 {
@@ -3226,6 +3509,13 @@ const initFestiveCarousel = () => {
                     attrs: { d: 'M 0 534 C 75 530, 146 568, 150 628 L 156 674 C 132 736, 76 774, 0 792 Z' },
                     labelPos: { x: 18, y: 58 }
                 },
+                // Frutero Coral Multicolor con base (arriba a la izquierda)
+                {
+                    itemId: 'frutero-coral-multicolor',
+                    tag: 'path',
+                    attrs: { d: 'M 64 96 L 148 88 L 234 96 L 230 138 L 180 144 L 194 200 L 136 202 L 144 144 L 70 136 Z' },
+                    labelPos: { x: 22, y: 8 }
+                },
                 // Los 3 Vasos Coral en la mesa
                 {
                     itemId: 'vaso-coral',
@@ -3242,6 +3532,25 @@ const initFestiveCarousel = () => {
                     itemId: 'vaso-coral',
                     tag: 'path',
                     attrs: { d: 'M 424 158 C 446 148, 474 150, 482 162 L 470 232 C 458 238, 448 236, 442 235 Z' }
+                },
+                // Plato de Sitio (Sol terracota en primer plano y pila al fondo)
+                {
+                    itemId: 'plato-de-sitio',
+                    tag: 'ellipse',
+                    attrs: { cx: 442, cy: 798, rx: 232, ry: 200, transform: 'rotate(-8 442 798)' },
+                    labelPos: { x: 64, y: 78 }
+                },
+                {
+                    itemId: 'plato-de-sitio',
+                    tag: 'ellipse',
+                    attrs: { cx: 306, cy: 228, rx: 92, ry: 38, transform: 'rotate(-2 306 228)' }
+                },
+                // Jarrita Coral floreada con las flores blancas
+                {
+                    itemId: 'jarrita-coral-floreada',
+                    tag: 'path',
+                    attrs: { d: 'M 98 298 L 152 294 L 204 298 L 204 420 L 162 440 L 112 434 L 102 402 Z' },
+                    labelPos: { x: 24, y: 36 }
                 }
             ]
         },
@@ -3275,10 +3584,18 @@ const initFestiveCarousel = () => {
         let selectedItemId = null;
         let hoveredItemId = null;
 
+        const findLookbookItemById = (id) => {
+            return (
+                CATALOG_ITEMS.find(item => item.id === id) ||
+                (typeof FESTIVE_CAROUSEL_ITEMS !== 'undefined' ? FESTIVE_CAROUSEL_ITEMS.find(item => item.id === id) : null) ||
+                null
+            );
+        };
+
         const getMesaCatalogItems = (mesa) => {
             if (!mesa || !Array.isArray(mesa.items)) return [];
             return mesa.items
-                .map(id => CATALOG_ITEMS.find(item => item.id === id))
+                .map(id => findLookbookItemById(id))
                 .filter(Boolean);
         };
 
@@ -3313,10 +3630,13 @@ const initFestiveCarousel = () => {
 
             if (lbFloatingTag && m) {
                 const contour = (m.contours || []).find(c => c.itemId === activeId);
-                const item = CATALOG_ITEMS.find(i => i.id === activeId);
+                const item = findLookbookItemById(activeId);
                 if (contour && item && contour.labelPos) {
                     const weightGrams = Math.round((item.weight || 0) * 1000);
-                    lbFloatingTag.innerHTML = `<span class="lb-float-star">✦</span> <span>${item.shortName || item.name}</span> <small>${weightGrams}g</small>`;
+                    const tagDetail = item.pricingType === 'fixed'
+                        ? (item.priceFormatted || 'Pieza única')
+                        : `${weightGrams}g`;
+                    lbFloatingTag.innerHTML = `<span class="lb-float-star">✦</span> <span>${item.shortName || item.name}</span> <small>${tagDetail}</small>`;
                     lbFloatingTag.style.left = `${contour.labelPos.x}%`;
                     lbFloatingTag.style.top = `${contour.labelPos.y}%`;
                     lbFloatingTag.classList.add('is-visible');
@@ -3397,7 +3717,7 @@ const initFestiveCarousel = () => {
 
             // Siluetas interactivas (ordenadas de abajo hacia arriba para platos apilados)
             (m.contours || []).forEach((contour, cIdx) => {
-                const item = CATALOG_ITEMS.find(i => i.id === contour.itemId);
+                const item = findLookbookItemById(contour.itemId);
                 const g = document.createElementNS(NS, 'g');
                 g.setAttribute('class', 'lb-contour-group is-intro');
                 g.setAttribute('data-item-id', contour.itemId);
@@ -3451,8 +3771,9 @@ const initFestiveCarousel = () => {
 
         const adjustSingleItemInBasket = (catalogItem, delta, sourceEl = null) => {
             if (!catalogItem || !delta) return;
-            const rate = getRateForCategory(catalogItem.category);
-            const unitPrice = (catalogItem.weight || 0.5) * rate;
+            const isFixed = catalogItem.pricingType === 'fixed';
+            const rate = isFixed ? 0 : getRateForCategory(catalogItem.category);
+            const unitPrice = isFixed ? (catalogItem.price || 35) : ((catalogItem.weight || 0.5) * rate);
             const existingIdx = basket.findIndex(b => b.id === catalogItem.id);
 
             if (existingIdx > -1) {
@@ -3470,11 +3791,11 @@ const initFestiveCarousel = () => {
                     shortName: catalogItem.shortName || catalogItem.name,
                     category: catalogItem.category,
                     weight: catalogItem.weight,
-                    weightFormatted: catalogItem.weight >= 1 ? `${catalogItem.weight.toFixed(2)} kg` : `${Math.round(catalogItem.weight * 1000)}g`,
+                    weightFormatted: catalogItem.weightFormatted || (catalogItem.weight >= 1 ? `${catalogItem.weight.toFixed(2)} kg` : `${Math.round(catalogItem.weight * 1000)}g`),
                     rate: rate,
                     price: unitPrice,
-                    priceFormatted: `$${unitPrice.toFixed(2)}`,
-                    pricingType: 'weight',
+                    priceFormatted: catalogItem.priceFormatted || `$${unitPrice.toFixed(2)}`,
+                    pricingType: catalogItem.pricingType || 'weight',
                     img: catalogItem.img,
                     qty: delta
                 });
@@ -3496,8 +3817,9 @@ const initFestiveCarousel = () => {
             if (!mesaItems.length || !delta) return;
 
             mesaItems.forEach((catalogItem) => {
-                const rate = getRateForCategory(catalogItem.category);
-                const unitPrice = (catalogItem.weight || 0.5) * rate;
+                const isFixed = catalogItem.pricingType === 'fixed';
+                const rate = isFixed ? 0 : getRateForCategory(catalogItem.category);
+                const unitPrice = isFixed ? (catalogItem.price || 35) : ((catalogItem.weight || 0.5) * rate);
                 const existingIdx = basket.findIndex(b => b.id === catalogItem.id);
 
                 if (existingIdx > -1) {
@@ -3515,11 +3837,11 @@ const initFestiveCarousel = () => {
                         shortName: catalogItem.shortName || catalogItem.name,
                         category: catalogItem.category,
                         weight: catalogItem.weight,
-                        weightFormatted: catalogItem.weight >= 1 ? `${catalogItem.weight.toFixed(2)} kg` : `${Math.round(catalogItem.weight * 1000)}g`,
+                        weightFormatted: catalogItem.weightFormatted || (catalogItem.weight >= 1 ? `${catalogItem.weight.toFixed(2)} kg` : `${Math.round(catalogItem.weight * 1000)}g`),
                         rate: rate,
                         price: unitPrice,
-                        priceFormatted: `$${unitPrice.toFixed(2)}`,
-                        pricingType: 'weight',
+                        priceFormatted: catalogItem.priceFormatted || `$${unitPrice.toFixed(2)}`,
+                        pricingType: catalogItem.pricingType || 'weight',
                         img: catalogItem.img,
                         qty: delta
                     });
@@ -3628,8 +3950,12 @@ const initFestiveCarousel = () => {
                 mesaItems.forEach((item) => {
                     const inBasket = basket.find(b => b.id === item.id);
                     const qty = inBasket ? (inBasket.qty || 0) : 0;
-                    const rate = getRateForCategory(item.category);
+                    const isFixed = item.pricingType === 'fixed';
+                    const rate = isFixed ? 0 : getRateForCategory(item.category);
                     const weightGrams = Math.round((item.weight || 0) * 1000);
+                    const metaText = isFixed
+                        ? (item.priceFormatted ? `Pieza única · ${item.priceFormatted}` : 'Pieza única · Para regalar')
+                        : `${weightGrams}g · $${rate.toFixed(2)}/kg`;
 
                     const pieceCard = document.createElement('div');
                     pieceCard.className = `lookbook-piece-card${qty > 0 ? ' is-in-scale' : ''}`;
@@ -3643,7 +3969,7 @@ const initFestiveCarousel = () => {
                         </div>
                         <div class="lookbook-piece-card__info">
                             <span class="lookbook-piece-card__name" title="${item.name}">${item.shortName || item.name}</span>
-                            <span class="lookbook-piece-card__meta">${weightGrams}g · $${rate.toFixed(2)}/kg</span>
+                            <span class="lookbook-piece-card__meta">${metaText}</span>
                         </div>
                         <div class="lookbook-piece-card__actions">
                             ${qty <= 0 ? `

@@ -66,7 +66,7 @@
         rel="stylesheet">
 
     <!-- CSS -->
-    <link rel="stylesheet" href="styles.min.css?v=20261128_lookbook_mobile_v1">
+    <link rel="stylesheet" href="styles.min.css?v=20261206_footer_regalar">
     <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
 
     <!-- Lucide Icons (versión fijada + SRI hash para validar integridad del CDN + defer) -->
@@ -489,6 +489,7 @@
                             <span class="holiday-ribbon-wing holiday-ribbon-wing--right" aria-hidden="true"></span>
                         </div>
                         <h3 class="holiday-ribbon-title">Para Regalar</h3>
+                        <p class="holiday-ribbon-subtitle">Piezas para sorprender</p>
                     </div>
 
                     <!-- Carrusel Apilado sobre Pedestal de Lino y Roble -->
@@ -682,15 +683,18 @@
 
                 <!-- Right Column: The Postcard Form -->
                 <div class="postcard-form-wrapper">
-                    <form class="postcard-form" id="contact-form" name="contacto" method="POST" data-netlify="true"
-                        netlify-honeypot="bot-field">
+                    <form class="postcard-form" id="contact-form" name="contacto"
+                        action="https://api.web3forms.com/submit" method="POST">
                         <div class="form-stamp">
                             <div class="stamp-zig-zag"></div>
                             <i data-lucide="heart" class="stamp-icon"></i>
                         </div>
-                        <input type="hidden" name="form-name" value="contacto">
+                        <input type="hidden" name="access_key" value="940ca963-890f-4030-8598-f38b7ccddd9d">
+                        <input type="hidden" name="subject" value="Nueva consulta desde la postal de BasKula">
+                        <input type="hidden" name="from_name" value="BasKula Web">
                         <p class="hidden-honeypot">
-                            <label>No llenar este campo: <input name="bot-field"></label>
+                            <label>No llenar este campo: <input type="checkbox" name="botcheck" tabindex="-1"
+                                    autocomplete="off"></label>
                         </p>
                         <div class="form-row">
                             <label for="name">¡Hola! Mi nombre es</label>
@@ -720,17 +724,53 @@
     </main>
 
     <!-- Footer -->
-    <footer class="main-footer">
-        <div class="footer-container">
+    <footer class="main-footer main-footer--editorial">
+        <div class="footer-accent-bar" aria-hidden="true"></div>
+        <div class="footer-grid">
             <div class="footer-brand">
                 <div class="logo-area">
                     <img src="images/logo-white.png" alt="BasKula Logo" class="nav-logo" width="169" height="60">
                 </div>
                 <p class="footer-slogan">Elegí. Pesá. Llevate lo que te enamora.</p>
+                <p class="footer-tagline">Cerámica artesanal por kilo · Uruguay</p>
             </div>
-            <div class="footer-copy">
-                &copy; BasKula. Todos los derechos reservados. Diseñado con ❤️ para conectar.
+
+            <nav class="footer-nav" aria-label="Navegación del pie de página">
+                <h3 class="footer-heading">Explorar</h3>
+                <ul class="footer-nav-list">
+                    <li><a href="catalogo.html">Catálogo</a></li>
+                    <li><a href="revista-platos.html">Revista de Platos</a></li>
+                    <li><a href="b2b.html">Hoteles &amp; Restaurantes</a></li>
+                    <li><a href="#" class="footer-top-link">Volver arriba <i data-lucide="arrow-up"></i></a></li>
+                </ul>
+            </nav>
+
+            <div class="footer-connect">
+                <h3 class="footer-heading">Hablemos</h3>
+                <div class="footer-social-pills">
+                    <a href="https://wa.me/59893658477" target="_blank" rel="noopener noreferrer"
+                        class="footer-pill footer-pill--whatsapp">
+                        <span class="footer-pill-dot" aria-hidden="true"></span>
+                        WhatsApp
+                    </a>
+                    <a href="https://www.instagram.com/baskula.uy/" target="_blank" rel="noopener noreferrer"
+                        class="footer-pill footer-pill--instagram">
+                        <i data-lucide="instagram"></i>
+                        @baskula.uy
+                    </a>
+                </div>
+                <a href="mailto:info@baskula.com" class="footer-email">
+                    <i data-lucide="mail"></i>
+                    info@baskula.com
+                </a>
             </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p class="footer-copy">&copy; 2026 BasKula. Todos los derechos reservados.</p>
+            <p class="footer-made">
+                Hecho con <i data-lucide="heart" class="footer-heart" aria-hidden="true"></i> para tu mesa.
+            </p>
         </div>
     </footer>
 
@@ -1005,7 +1045,7 @@
 
     <!-- JS Scripts -->
     <script src="https://unpkg.com/aos@next/dist/aos.js" defer></script>
-    <script src="app.min.js?v=20261128_lookbook_mobile_v1" defer></script>
+    <script src="app.min.js?v=20261206_footer_regalar" defer></script>
 
 
 </body>
